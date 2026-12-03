@@ -1,14 +1,15 @@
 // Delivery gate for luodiye-zhenshe pages.  Run with:
-//   ego-browser nodejs < page-metrics.mjs        (edit URL below or pass via sed)
+//   node page-metrics.mjs [URL]        (or set QA_URL env var)
 // Prints JSON + PASS/FAIL per rule. A page that FAILs any HARD rule must not be delivered.
-const URL = "http://127.0.0.1:8796/index.html";
-const entry = (await listTaskSpaces()).find((s) => s.name === "page-metrics");
-const task = entry ? await taskSpace(entry.id) : await taskSpace("page-metrics");
-const page = (await task.pages())[0] ?? (await task.adopt((await task.tabs())[0].page));
+import { openChromePage } from "../lib/chrome-cdp.mjs";
+
+const URL = process.argv[2] || process.env.QA_URL || "http://127.0.0.1:8796/index.html";
+const { page, close } = await openChromePage({ headless: process.env.CHROME_HEADLESS === "1" });
 const out = {};
+try {
 for (const [tag, w, h] of [["desktop", 1440, 900], ["mobile", 390, 844]]) {
-  await page.goto(URL + "?m=" + Date.now(), { timeout: 45000 });
   await page.cdp("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 });
+  await page.goto(URL + "?m=" + Date.now(), { timeout: 45000 });
   await page.waitForTimeout(3500);
   out[tag] = await page.evaluate(() => {
     const fams = new Map(), sizes = new Map();
@@ -63,6 +64,9 @@ for (const [tag, w, h] of [["desktop", 1440, 900], ["mobile", 390, 844]]) {
       wixSlots: document.querySelectorAll(".wix-form-placeholder").length,
     };
   });
+}
+} finally {
+  await close();
 }
 const d = out.desktop, m = out.mobile;
 const checks = [

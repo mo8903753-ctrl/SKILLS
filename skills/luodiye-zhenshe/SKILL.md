@@ -128,7 +128,7 @@ Kickstarter / 众筹预热落地页，落到 Wix，用 Wix 原生表单收邮箱
 
 ## 工具要求
 - 视频处理：`ffmpeg`（可用 `imageio_ffmpeg` 自带的二进制）。
-- 浏览器自动化：能打开已登录的 Wix 编辑器并在页面里执行 JavaScript（客户用 Ego Lite 的 `ego-browser`；也可用 Playwright、Claude in Chrome 等）。
+- 浏览器自动化：能打开已登录的 Wix 编辑器并在页面里执行 JavaScript（默认用 Google Chrome + `chrome-devtools` / `chrome-user` MCP 或技能自带的 Chrome CDP 脚本；暂未迁移的遗留项目按其项目文档兼容）。
 - Python 3（Pillow、OpenCV、NumPy；抠图要 rembg）、Node。
 - 飞书读表：`lark-cli`（或客户导出的表格文件）。
 - 生图（可选）：用于补缺失的工艺示意画面。

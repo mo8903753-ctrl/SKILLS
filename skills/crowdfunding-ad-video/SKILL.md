@@ -11,7 +11,7 @@ description: Turn a product TVC or client-finished videos into crowdfunding ad c
 先读 `references/integration.md`，确认真实工具、字体、素材和语音处理能力。
 
 Config-driven: every project gets one `project.json`; scripts in `scripts/` do the cutting and drawing.
-Use `references/example_project_pongbot.json` only as a neutral schema example; replace ALL source paths, scene times, edits, copy, claims and offer values with verified current-project values, then select
+Use `references/example_project_pongbot.json` only as a historical schema example; replace ALL source paths, scene times, edits, copy, claims and offer values with verified current-project values, then select
 the `lang` / `platform` / `offer` blocks with the preset for the target platform in `references/platforms.md`.
 
 Read before writing any copy or layout: `references/rules.md` (client rules from real feedback).
@@ -31,7 +31,7 @@ scripts/work dir when the user says "删掉没用的"** — delete caches only (
    Note structure (hook / reveal / claims / scenes / brand close / logo frame), VO lines with timestamps, which
    shots are product, which are CG internals (avoid), burned-in text. Music-only client edits → overlay-only path.
 3. **Gather campaign facts.** Copy sheet / ad-angle sheet (Feishu → `lark-cli sheets +workbook-export
-   --spreadsheet-token … --output-path x.xlsx`, then openpyxl), the pre-launch or campaign page (ego-browser per
+   --spreadsheet-token … --output-path x.xlsx`, then openpyxl), the pre-launch or campaign page (`chrome-devtools` / `chrome-user` MCP per
    the user's global rule). Extract product name as the market uses it, exact offer wording + notation, CTA,
    quotable numbers. Every overlay line must come from these — add `"src"` per card, list sources in the README.
 4. **Plan the cut** (TVC only). Long ≈ 60–95 s + shorts of **20–25 s**, one selling point / ad angle each. Product
