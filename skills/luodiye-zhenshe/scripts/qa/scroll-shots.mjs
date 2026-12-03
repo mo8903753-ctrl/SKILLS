@@ -1,14 +1,24 @@
 // Scene-by-scene screenshots at 3 scroll-progress points per scene (0.15 / 0.5 / 0.9).
-//   node scroll-shots.mjs [URL] [OUT_DIR]     (or set QA_URL / QA_OUT env vars)
+//   Default (ego-browser): ego-browser nodejs < scroll-shots.mjs
+//   Fallback (Chrome CDP): node scroll-shots.mjs [URL] [OUT_DIR]   (or set QA_URL / QA_OUT / CHROME_HEADLESS=1)
 // Uses CDP Page.captureScreenshot (fixed viewport + fromSurface for sticky scenes + Lenis).
-import fs from "node:fs/promises";
-import { openChromePage } from "../lib/chrome-cdp.mjs";
-
-const URL = process.argv[2] || process.env.QA_URL || "http://127.0.0.1:8796/index.html";
-const OUT = process.argv[3] || process.env.QA_OUT || "/tmp/luodiye-shots";
+const fs = await import("node:fs/promises");
+const URL = (typeof process !== "undefined" && (process.argv[2] || process.env.QA_URL)) || "http://127.0.0.1:8796/index.html";
+const OUT = (typeof process !== "undefined" && (process.argv[3] || process.env.QA_OUT)) || "/tmp/luodiye-shots";
 const VIEWPORTS = [["d", 1440, 900], ["m", 390, 844]];
 await fs.mkdir(OUT, { recursive: true });
-const { page, close } = await openChromePage({ headless: process.env.CHROME_HEADLESS === "1" });
+let page, finish;
+if (typeof taskSpace === "function") {
+  const entry = (await listTaskSpaces()).find((s) => s.name === "scroll-shots");
+  const task = entry ? await taskSpace(entry.id) : await taskSpace("scroll-shots");
+  page = (await task.pages())[0] ?? (await task.adopt((await task.tabs())[0].page));
+  finish = async () => await task.finish({ keep: [] });
+} else {
+  const { openChromePage } = await import("/Users/madspace20250515/.agents/skills/luodiye-zhenshe/scripts/lib/chrome-cdp.mjs");
+  const session = await openChromePage({ headless: process.env.CHROME_HEADLESS === "1" });
+  page = session.page;
+  finish = session.close;
+}
 try {
 for (const [tag, w, h] of VIEWPORTS) {
   await page.cdp("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 });
@@ -33,5 +43,5 @@ for (const [tag, w, h] of VIEWPORTS) {
   console.log(tag, "shots:", n, "overflow:", await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]));
 }
 } finally {
-  await close();
+  await finish();
 }

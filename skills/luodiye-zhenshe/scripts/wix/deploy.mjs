@@ -1,22 +1,32 @@
 // Deploy the Wix build of the Genesis01 landing page to the production biaXbew home page.
-// Run:  python3 wix/build_wix.py && node wix/deploy.mjs
-// Needs: Chrome Wix profile (~/.cache/chrome-wix-profile) signed in to the Wix account, or CHROME_CDP_URL.
+//   Default (ego-browser): python3 wix/build_wix.py && ego-browser nodejs < wix/deploy.mjs
+//   Fallback (Chrome CDP): python3 wix/build_wix.py && node wix/deploy.mjs
+// Needs: Ego Lite (or ~/.cache/chrome-wix-profile / CHROME_CDP_URL) signed in to the Wix account.
 // Opens the editor, uploads any new images to the site's media library, writes the bundle into the site's code files, and clicks Publish (publishes the WHOLE site).
-import fs from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
-import { openChromePage } from "../lib/chrome-cdp.mjs";
+const fs = await import("node:fs/promises");
+const os = await import("node:os");
+const path = await import("node:path");
 
 const ROOT = process.env.GX_ROOT || process.cwd();          // run from the biaxbew-landing folder
 const MAPF = ROOT + "/wix/media-map.production.json";
 const EDITOR = "https://w95182-website-153.editor.wix.com/html/editor/web/renderer/edit/e93701cd-75dc-4b40-a798-43c6c1b150d8?metaSiteId=c88dbc40-682a-4166-b4d3-12c2a4329ca9";
 const PUBLISH = process.env.NO_PUBLISH ? false : true;
 
-const { page, close } = await openChromePage({
-  headless: false,
-  userDataDir: path.join(os.homedir(), ".cache/chrome-wix-profile"),
-  ephemeral: false,
-});
+let page, finish;
+if (typeof taskSpace === "function") {
+  const task = await taskSpace("biaxbew production deploy");
+  page = task.page("p1");
+  finish = async () => await task.finish({ keep: [] });
+} else {
+  const { openChromePage } = await import("/Users/madspace20250515/.agents/skills/luodiye-zhenshe/scripts/lib/chrome-cdp.mjs");
+  const session = await openChromePage({
+    headless: false,
+    userDataDir: path.join(os.homedir(), ".cache/chrome-wix-profile"),
+    ephemeral: false,
+  });
+  page = session.page;
+  finish = session.close;
+}
 try {
 try { await page.goto(EDITOR, { waitUntil: "domcontentloaded", timeout: 60000 }); } catch (e) {}
 await page.waitForFunction(() => { const f = document.getElementById("preview"); return !!(f && f.contentWindow && f.contentWindow.documentServices); }, undefined, { timeout: 90000 });
@@ -58,5 +68,5 @@ if (PUBLISH) {
 }
 }
 } finally {
-  await close();
+  await finish();
 }

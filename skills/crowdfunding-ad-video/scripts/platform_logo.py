@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Get the OFFICIAL platform logo as a transparent PNG — never redraw a platform logo by hand.
 
-Two modes, both rasterise in a real Google Chrome browser (via Playwright) because KS / Indiegogo / zeczec
-sit behind Cloudflare and curl only gets a challenge page:
+Two modes, both rasterise in a real browser because KS / Indiegogo / zeczec sit behind Cloudflare and
+curl only gets a challenge page. Supports dual engines:
+  --engine ego     (default, uses ego-browser)
+  --engine chrome  (fallback, uses Google Chrome via Playwright; or set PLATFORM_LOGO_ENGINE=chrome)
 
   # A) element on the live page (inline <svg>, <img src=…svg/png>, or a container holding several)
   platform_logo.py --page URL --selector CSS [--parent N] --out logo.png [--height 400]
@@ -22,9 +24,9 @@ import argparse
 import base64
 import json
 import os
+import shutil
 import subprocess
 import sys
-from playwright.sync_api import sync_playwright
 
 CHROME_PATH = os.environ.get(
     "CHROME_PATH",
@@ -39,6 +41,12 @@ ap.add_argument("--symbol")
 ap.add_argument("--find", action="store_true")
 ap.add_argument("--out")
 ap.add_argument("--height", type=int, default=400)
+ap.add_argument(
+    "--engine",
+    choices=["ego", "chrome"],
+    default=os.environ.get("PLATFORM_LOGO_ENGINE", "ego"),
+    help="Browser engine: ego (default) or chrome",
+)
 a = ap.parse_args()
 
 FIND_JS = """() => {
@@ -124,54 +132,124 @@ RASTER_JS = """async ({ parts, H }) => {
   return c.toDataURL('image/png');
 }"""
 
+
+def prepare_parts_data(parts):
+    for p in parts:   # <img>: download with curl (no canvas CORS taint) → data URL
+        if p["kind"] == "img":
+            data = subprocess.run(["curl", "-sL", "--max-time", "40", p["src"]], capture_output=True).stdout
+            svgish = p["src"].split("?")[0].endswith(".svg") or data[:300].lstrip().startswith(b"<")
+            p["data"] = ("data:image/svg+xml;base64," if svgish else "data:image/png;base64,") + base64.b64encode(data).decode()
+        else:
+            p["data"] = "data:image/svg+xml;base64," + base64.b64encode(p["markup"].encode()).decode()
+    return parts
+
+
+def run_ego():
+    ego_bin = shutil.which("ego-browser")
+    if not ego_bin:
+        sys.exit("ego-browser not found — re-run with --engine chrome")
+
+    def run_js(js):
+        r = subprocess.run([ego_bin, "nodejs"], input=js, capture_output=True, text=True, timeout=240)
+        return r.stdout + r.stderr
+
+    prelude = f"""
+const fs = await import("node:fs/promises");
+const task = await taskSpace("platform logo");
+const page = task.page("p1");
+try {{ await page.goto({json.dumps(a.page)}, {{ timeout: 45000 }}); }} catch (e) {{ console.log("goto-warning", String(e).slice(0, 120)); }}
+await page.waitForTimeout(4000);
+"""
+    finish = "await task.finish({ keep: [] });\n"
+
+    if a.find:
+        out = run_js(prelude + f"console.log(JSON.stringify(await page.evaluate({FIND_JS}), null, 1));\n" + finish)
+        print(out)
+        sys.exit(0)
+
+    if a.symbol:
+        extract_js = f"""
+const svg = await page.evaluate({SYMBOL_JS}, {json.dumps(a.symbol)});
+console.log("PARTS" + JSON.stringify(svg ? [{{kind: "svg", markup: svg, x: 0, y: 0, w: 0, h: 0}}] : []));
+"""
+    else:
+        extract_js = f"""
+const parts = await page.evaluate({SELECTOR_JS}, {{ sel: {json.dumps(a.selector)}, up: {a.parent} }});
+console.log("PARTS" + JSON.stringify(parts));
+"""
+    out = run_js(prelude + extract_js + finish)
+    line = next((l for l in out.splitlines() if l.startswith("PARTS")), None)
+    parts = json.loads(line[5:]) if line else []
+    if not parts:
+        sys.exit("no logo element found — run with --find\n" + out[-1500:])
+
+    prepare_parts_data(parts)
+    out_abs = os.path.abspath(a.out)
+    if os.path.exists(out_abs):
+        os.remove(out_abs)
+    payload = json.dumps({"parts": [{k: p[k] for k in ("data", "x", "y", "w", "h")} for p in parts], "H": a.height})
+    js2 = f"""
+const fs = await import("node:fs/promises");
+const task = await taskSpace("platform logo raster");
+const page = task.page("p1");
+await page.goto("about:blank");
+const png = await page.evaluate({RASTER_JS}, {payload});
+await fs.writeFile({json.dumps(out_abs)}, Buffer.from(png.split(",")[1], "base64"));
+""" + finish
+    log = run_js(js2)
+    if not os.path.exists(out_abs):
+        sys.exit("rasterise failed:\n" + log[-1500:])
+    return out_abs
+
+
+def run_chrome():
+    from playwright.sync_api import sync_playwright
+
+    headless = os.environ.get("CHROME_HEADLESS") == "1"
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=CHROME_PATH, headless=headless)
+        try:
+            page = browser.new_page()
+            try:
+                page.goto(a.page, wait_until="domcontentloaded", timeout=45000)
+            except Exception as exc:
+                print("goto-warning", str(exc)[:120])
+            page.wait_for_timeout(4000)
+
+            if a.find:
+                print(json.dumps(page.evaluate(FIND_JS), indent=1))
+                sys.exit(0)
+
+            if a.symbol:
+                svg = page.evaluate(SYMBOL_JS, a.symbol)
+                parts = [{"kind": "svg", "markup": svg, "x": 0, "y": 0, "w": 0, "h": 0}] if svg else []
+            else:
+                parts = page.evaluate(SELECTOR_JS, {"sel": a.selector, "up": a.parent})
+
+            if not parts:
+                sys.exit("no logo element found — run with --find")
+
+            prepare_parts_data(parts)
+            page.goto("about:blank")
+            png = page.evaluate(
+                RASTER_JS,
+                {"parts": [{k: p[k] for k in ("data", "x", "y", "w", "h")} for p in parts], "H": a.height},
+            )
+        finally:
+            browser.close()
+
+    out_abs = os.path.abspath(a.out)
+    if os.path.exists(out_abs):
+        os.remove(out_abs)
+    with open(out_abs, "wb") as f:
+        f.write(base64.b64decode(png.split(",", 1)[1]))
+    return out_abs
+
+
 if not a.find and not a.out:
     sys.exit("--out required")
 
-headless = os.environ.get("CHROME_HEADLESS") == "1"
-with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=CHROME_PATH, headless=headless)
-    try:
-        page = browser.new_page()
-        try:
-            page.goto(a.page, wait_until="domcontentloaded", timeout=45000)
-        except Exception as exc:
-            print("goto-warning", str(exc)[:120])
-        page.wait_for_timeout(4000)
-
-        if a.find:
-            print(json.dumps(page.evaluate(FIND_JS), indent=1))
-            sys.exit(0)
-
-        if a.symbol:
-            svg = page.evaluate(SYMBOL_JS, a.symbol)
-            parts = [{"kind": "svg", "markup": svg, "x": 0, "y": 0, "w": 0, "h": 0}] if svg else []
-        else:
-            parts = page.evaluate(SELECTOR_JS, {"sel": a.selector, "up": a.parent})
-
-        if not parts:
-            sys.exit("no logo element found — run with --find")
-
-        for p in parts:   # <img>: download with curl (no canvas CORS taint) → data URL
-            if p["kind"] == "img":
-                data = subprocess.run(["curl", "-sL", "--max-time", "40", p["src"]], capture_output=True).stdout
-                svgish = p["src"].split("?")[0].endswith(".svg") or data[:300].lstrip().startswith(b"<")
-                p["data"] = ("data:image/svg+xml;base64," if svgish else "data:image/png;base64,") + base64.b64encode(data).decode()
-            else:
-                p["data"] = "data:image/svg+xml;base64," + base64.b64encode(p["markup"].encode()).decode()
-
-        page.goto("about:blank")
-        png = page.evaluate(
-            RASTER_JS,
-            {"parts": [{k: p[k] for k in ("data", "x", "y", "w", "h")} for p in parts], "H": a.height},
-        )
-    finally:
-        browser.close()
-
-out_path = os.path.abspath(a.out)
-if os.path.exists(out_path):
-    os.remove(out_path)
-with open(out_path, "wb") as f:
-    f.write(base64.b64decode(png.split(",", 1)[1]))
+out_path = run_ego() if a.engine == "ego" else run_chrome()
 
 from PIL import Image
 import numpy as np

@@ -66,11 +66,11 @@ metadata:
 
 ## 工具与操作边界
 
-- 所有浏览器操作优先使用官方 Chrome 方案（`chrome-devtools` MCP 隔离 Profile；需复用日常 Chrome 登录态时切 `chrome-user` MCP）。只有明确未安装或启动失败，先告知用户才回退。纯网页搜索不受限制。
+- 所有浏览器操作遵循当前全局默认浏览器规则（未特别指定时按当前环境首选浏览器执行）。只有明确未安装或启动失败，先告知用户才回退。纯网页搜索不受限制。
 - 生成或编辑位图时加载 imagegen skill，默认使用内置图片生成工具，一张独立创意对应一次生成。先查看官方产品素材和 Logo，并作为参考输入。禁止用 Python/PIL、SVG、HTML/CSS、Canvas 或截图排版替代最终广告生图；代码可用于盘点、参考裁片、联系表检查、文件清单、导入和打包。
-- Figma 优先使用当前可用连接工具。实际使用时加载相关 figma skill；use_figma、create_new_file 等有前置 skill 要求的调用必须遵守。没有连接工具时可用 `chrome-devtools` / `chrome-user` MCP 检查可行的 Figma 操作能力。
+- Figma 优先使用当前可用连接工具。实际使用时加载相关 figma skill；use_figma、create_new_file 等有前置 skill 要求的调用必须遵守。没有连接工具时可用当前默认浏览器检查可行的 Figma 操作能力。
 - 明确指定为成品交付目标的 Figma 文件即授权在该文件内新增本项目素材页、画框和必要说明。先读取现有结构，增量写入，保留人工素材和其他项目；不擅自清空、覆盖或移走已有内容。
-- 自有 Meta 账户的投放数据与管理操作只能走官方 Marketing API，不用浏览器查看 Ads Manager 后台。**公开 Meta Ads Library 的竞品素材研究可通过 Chrome DevTools MCP（`chrome-devtools` 或 `chrome-user`）执行**，这是公开参考研究，不是进入账户后台。飞书资料优先 lark-cli 并加载对应 skill。
+- 自有 Meta 账户的投放数据与管理操作只能走官方 Marketing API，不用浏览器查看 Ads Manager 后台。**公开 Meta Ads Library 的竞品素材研究可通过当前默认浏览器执行**，这是公开参考研究，不是进入账户后台。飞书资料优先 lark-cli 并加载对应 skill。
 - 本流程不包含启动广告、改预算、发布广告或发送消息；这些动作需要用户另行明确授权。
 - 工具、权限或配额不足时继续独立可推进的工作，保存资产、清单和检查点，说明剩余缺口。未实际写入并验证 Figma 时不能称 Figma 已交付，本地网页或 ZIP 不能替代原请求完成。
 

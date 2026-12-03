@@ -212,7 +212,7 @@ description: 把众筹提案/整体方案/pitch 做成客户可直接查看的�
 - Mode A 默认 6–8 个不同产品案例，全部真实图、关联说明、来源口径与可用项目链接；资源另列，不能拿同产品的不同平台补数量。PDF 与项目平台冲突时记录差异，别把 GREEN FUNDING 写成 Makuake。
 - 用 `python3 reference/case-library/select_cases.py --tags '产品标签,场景标签' --market JP --limit 8` 选候选；分数只用于排序，逐个审核相关性、来源与链接状态后再放客户页。
 
-## QA 清单(本地 http 服务;使用 Chrome / CDP `Page.captureScreenshot` + 固定视口 1600×900 / 390×844)
+## QA 清单(本地 http 服务;使用支持 CDP 的默认浏览器 `Page.captureScreenshot` + 固定视口 1600×900 / 390×844)
 - 确认客户可见中文文案已过 `chinese-business-copy` 润色(工作流第 8 步,每个方案必跑);抽查 3 段正文验证无翻译腔/口语化残留
 - 每个场景在 p=.1/.5/.9 截图:加载页、hero、spin 各色段、拆机、每个部件章 intro、各色块 band、预算/KPI、outro、页脚
 - `document.body.innerText.includes('NaN')` 必须 false;pageerror 必须空

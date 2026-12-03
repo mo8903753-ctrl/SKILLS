@@ -5,7 +5,7 @@
 
 ## 步骤 1：录下参考页
 
-用 Chrome（`chrome-devtools` MCP 或 Chrome CDP 脚本；需登录态时切 `chrome-user`）打开参考页，**固定 1440×900** 视口：
+用当前全局默认浏览器打开参考页，**固定 1440×900** 视口：
 
 ```js
 await page.cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -57,8 +57,8 @@ scripts/serve.mjs             # 支持 Range 请求的本地服务（视频 scru
 
 ```bash
 node scripts/serve.mjs "$PWD" 8796 &
-node <skill>/scripts/qa/page-metrics.mjs   # 必须 GATE: PASS
-node <skill>/scripts/qa/scroll-shots.mjs   # 每场景 3 个进度点，桌面+手机
+ego-browser nodejs < <skill>/scripts/qa/page-metrics.mjs   # 必须 GATE: PASS（备选 Chrome: node <skill>/scripts/qa/page-metrics.mjs）
+ego-browser nodejs < <skill>/scripts/qa/scroll-shots.mjs   # 每场景 3 个进度点，桌面+手机（备选 Chrome: node <skill>/scripts/qa/scroll-shots.mjs）
 ```
 `page-metrics` 的 HARD 项（任何一项失败即不可交付）：
 - 可见字符 ≤5,000；无文字 <12px；≤12px 文字占比 ≤5%

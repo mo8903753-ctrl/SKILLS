@@ -6,7 +6,7 @@
 
 ## 制作前必须执行
 
-1. 使用当前可用 Figma 连接器读取；涉及浏览器操作必须使用 Chrome DevTools MCP（`chrome-devtools` 或 `chrome-user`）。实际检查页面和相关 Frame 的完整图片、布局与文字层级，不能只读文件名或缩略图便声称参考完成。
+1. 使用当前可用 Figma 连接器读取；涉及浏览器操作遵循全局默认浏览器规则。实际检查页面和相关 Frame 的完整图片、布局与文字层级，不能只读文件名或缩略图便声称参考完成。
 2. 按当前市场、语言、素材类型、产品与用户要求挑选适用 Frame，建立参考到新图对应表。完整首轮应包含固定库参考方向；纯局部修订沿用已核验映射，不无端扩批。
 3. 每张参考型图片记录 `reference_library_url`、`reference_frame_id`、`reference_frame_url`、`reference_checked_at`、`reference_access_status` 与 `retained_elements`。ID 必须来自真实读取，不能编造。提示词写清采用的构图、层级、留白、标签与 CTA 位置；不能照搬其他品牌的产品、Logo、优惠或宣称。
 4. 同版式任务按指定范例维持版式；其余任务分别保留所选 Frame 的差异，避免全部变成同一模板。

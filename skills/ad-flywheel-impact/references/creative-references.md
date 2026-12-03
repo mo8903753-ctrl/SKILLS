@@ -10,7 +10,7 @@
 
 ## Meta Ads Library 长投图片筛选
 
-入口：https://www.facebook.com/ads/library 。通过 Chrome DevTools MCP（`chrome-devtools` 或 `chrome-user`）查看公开广告库。自有账户后台和效果数据另走官方 Marketing API。
+入口：https://www.facebook.com/ads/library 。通过当前默认浏览器查看公开广告库。自有账户后台和效果数据另走官方 Marketing API。
 
 - 明确市场/国家、广告类别、广告主与当前状态；地域默认可用全部地区做创意研究，用户指定市场时遵从。核对官方广告主页，排除同名无关广告主。
 - 素材筛选同时考虑「图片」和带文字图片（界面可能称「搞笑图文」或「图片和搞笑图文」）。只选普通图片可能漏掉压字广告。

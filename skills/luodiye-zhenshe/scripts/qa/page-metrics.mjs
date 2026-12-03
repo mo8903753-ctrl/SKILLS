@@ -1,10 +1,20 @@
-// Delivery gate for luodiye-zhenshe pages.  Run with:
-//   node page-metrics.mjs [URL]        (or set QA_URL env var)
+// Delivery gate for luodiye-zhenshe pages.
+//   Default (ego-browser): ego-browser nodejs < page-metrics.mjs
+//   Fallback (Chrome CDP): node page-metrics.mjs [URL]   (or set QA_URL / CHROME_HEADLESS=1)
 // Prints JSON + PASS/FAIL per rule. A page that FAILs any HARD rule must not be delivered.
-import { openChromePage } from "../lib/chrome-cdp.mjs";
-
-const URL = process.argv[2] || process.env.QA_URL || "http://127.0.0.1:8796/index.html";
-const { page, close } = await openChromePage({ headless: process.env.CHROME_HEADLESS === "1" });
+const URL = (typeof process !== "undefined" && (process.argv[2] || process.env.QA_URL)) || "http://127.0.0.1:8796/index.html";
+let page, finish;
+if (typeof taskSpace === "function") {
+  const entry = (await listTaskSpaces()).find((s) => s.name === "page-metrics");
+  const task = entry ? await taskSpace(entry.id) : await taskSpace("page-metrics");
+  page = (await task.pages())[0] ?? (await task.adopt((await task.tabs())[0].page));
+  finish = async () => await task.finish({ keep: [] });
+} else {
+  const { openChromePage } = await import("/Users/madspace20250515/.agents/skills/luodiye-zhenshe/scripts/lib/chrome-cdp.mjs");
+  const session = await openChromePage({ headless: process.env.CHROME_HEADLESS === "1" });
+  page = session.page;
+  finish = session.close;
+}
 const out = {};
 try {
 for (const [tag, w, h] of [["desktop", 1440, 900], ["mobile", 390, 844]]) {
@@ -66,7 +76,7 @@ for (const [tag, w, h] of [["desktop", 1440, 900], ["mobile", 390, 844]]) {
   });
 }
 } finally {
-  await close();
+  await finish();
 }
 const d = out.desktop, m = out.mobile;
 const checks = [

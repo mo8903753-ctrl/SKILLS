@@ -50,7 +50,7 @@ Wix 里放自定义代码有两种方式，区别决定了成败：
 
 ### 操作 Wix 的方式
 
-浏览器操作默认使用 Google Chrome（`chrome-devtools` MCP / `chrome-user` MCP 或 `node scripts/wix/deploy.mjs` 复用已登录的 Wix Chrome Profile）。Wix 经典编辑器可以不点界面、直接调内部接口：
+浏览器操作遵循全局默认浏览器规则（复用已登录的 Wix 账号；配套脚本支持 `ego-browser nodejs < deploy.mjs` 默认引擎与 `node deploy.mjs` Chrome CDP 备选引擎）。Wix 经典编辑器可以不点界面、直接调内部接口：
 
 - 入口：编辑器页面里 `document.getElementById("preview").contentWindow.documentServices`（下面简称 `ds`）。
 - 改动后等待生效：`await new Promise(r => ds.waitForChangesApplied(r))`；用 `ds.registerToErrorThrown` 才能看到真实报错。
