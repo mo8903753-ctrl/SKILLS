@@ -49,6 +49,12 @@ cp -R SKILLS/skills/* ~/.codex/skills/         # Codex
 | **chinese-business-copy** | 把机翻/英文思维的中文商务文案，改写成能在会议室逐页讲的正式版本 |
 | **chinese-client-messaging** | 甲方微信/邮件短消息：排期协商、风险沟通、范围讨论 |
 
+### 设计与前端
+
+| Skill | 用途 |
+|---|---|
+| **frontend-design** | 防止模板化「AI 味」的前端设计规范（版式、字体、动效、文案），同步自 Anthropic 官方 [anthropics/skills](https://github.com/anthropics/skills)，Apache-2.0，改动以上游为准。 |
+
 ## 开工前必读
 
 - `crowdfunding-proposal-site/reference/PITFALLS.md` — 30 条实战踩坑
