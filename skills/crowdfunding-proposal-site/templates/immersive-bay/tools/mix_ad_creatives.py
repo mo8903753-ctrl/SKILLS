@@ -69,16 +69,27 @@ def ensure_pillow(auto_install: bool = True) -> None:
     raise RuntimeError("Pillow (PIL) is required for image optimization; run `pip install Pillow`.")
 
 
+def _ffmpeg_works(exe: str | None) -> bool:
+    if not exe:
+        return False
+    try:
+        res = subprocess.run([exe, "-version"], capture_output=True, text=True, timeout=10)
+        return res.returncode == 0
+    except Exception:
+        return False
+
+
 def resolve_ffmpeg(auto_install: bool = True) -> str | None:
     ff = shutil.which("ffmpeg")
-    if ff:
+    if _ffmpeg_works(ff):
         return ff
     if importlib.util.find_spec("imageio_ffmpeg") is None and auto_install:
         _pip_install_pkg("imageio-ffmpeg")
     try:
         import imageio_ffmpeg  # type: ignore
 
-        return imageio_ffmpeg.get_ffmpeg_exe()
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+        return exe if _ffmpeg_works(exe) else None
     except Exception:
         return None
 

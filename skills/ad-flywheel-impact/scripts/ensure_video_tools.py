@@ -80,9 +80,19 @@ def ensure_module(import_name: str, pip_name: str, auto_install: bool = True) ->
     }
 
 
+def _ffmpeg_works(exe: str | None) -> bool:
+    if not exe:
+        return False
+    try:
+        res = subprocess.run([exe, "-version"], capture_output=True, text=True, timeout=10)
+        return res.returncode == 0
+    except Exception:
+        return False
+
+
 def ensure_ffmpeg(auto_install: bool = True) -> tuple[str | None, str]:
     sys_ff = shutil.which("ffmpeg")
-    if sys_ff:
+    if _ffmpeg_works(sys_ff):
         return sys_ff, "system_path"
     if importlib.util.find_spec("imageio_ffmpeg") is None and auto_install:
         _pip_install(["imageio-ffmpeg"])
@@ -90,7 +100,7 @@ def ensure_ffmpeg(auto_install: bool = True) -> tuple[str | None, str]:
         try:
             imageio_ffmpeg = importlib.import_module("imageio_ffmpeg")
             exe = imageio_ffmpeg.get_ffmpeg_exe()
-            if exe and Path(exe).is_file():
+            if exe and Path(exe).is_file() and _ffmpeg_works(exe):
                 return exe, "imageio_ffmpeg"
         except Exception:
             pass
