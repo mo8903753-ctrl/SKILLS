@@ -82,9 +82,11 @@
 
 ---
 
-## 六、外框复刻与替换规范（3 套必复刻范例）
+## 六、外框复刻与替换规范（3 套必复刻范例 + 可执行分层脚本）
 
-外框必须由 Pillow / 矢量脚本渲染为透明 PNG 叠层，通过 FFmpeg 合成在干净 AI 视频底片上层（且 `t=0s` 即完整可见），**严禁让视频模型直接生成外框**。
+外框必须由可执行分层脚本 [scripts/render_video_frame.py](../scripts/render_video_frame.py)（或等效 Pillow / 矢量脚本）渲染为透明 PNG 叠层，通过 FFmpeg 合成在干净 AI 视频底片上层（且 `t=0s` 即完整可见），**严禁让视频模型直接生成外框**。
+
+仓库内提供 3 套开箱即用的脱敏换牌对照成片、JSON 配置与 3×3 九宫格审片图（[examples/video-frames/](../examples/video-frames/)）：直接复制对应 `demo_*_config.json`，替换以下 5 项后运行 `python3 scripts/render_video_frame.py <config.json> --out-dir <out>` 即可重渲染透明外框、成片 MP4（支持 `speed: 1.15`）与 `*_qa_sheet.jpg`。
 
 项目执行时，按以下 **3 套去品牌化架构模板** 复刻版式骨架与安全区，**仅替换当前项目的 5 项要素**，严禁残留任何历史参考品牌资产：
 

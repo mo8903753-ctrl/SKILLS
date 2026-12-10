@@ -1,0 +1,34 @@
+{
+  "id": "demo_B_9x16",
+  "archetype": "B_9x16",
+  "platform": "kickstarter",
+  "brand": {
+    "name": "AERO",
+    "logo_path": "assets/logo_aero.png"
+  },
+  "product_cutout_path": "assets/cutout_aero.png",
+  "video_path": "assets/src_3x4.mp4",
+  "speed": 1.0,
+  "palette": {
+    "bg": "#F4EFE7",
+    "ink": "#1C222A",
+    "accent": "#E87A24",
+    "card_bg": "#FAF6F0",
+    "divider": "#9A8E82"
+  },
+  "copy": {
+    "headline_1": "Zero Lift. Every Wind.",
+    "headline_2": "Tested to 75 MPH.",
+    "action_line": "Reserve Your Gear",
+    "platform_prefix": "on",
+    "stage_badge": "LATE PLEDGE",
+    "discount": "40% OFF"
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.9,
+      "text": "Steady in coastal storms\nwith zero peg lift."
+    }
+  ]
+}

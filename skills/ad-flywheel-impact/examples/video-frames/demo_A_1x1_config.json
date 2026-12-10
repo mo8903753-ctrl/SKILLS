@@ -1,0 +1,34 @@
+{
+  "id": "demo_A_1x1",
+  "archetype": "A_1x1",
+  "platform": "kickstarter",
+  "brand": {
+    "name": "NOVA",
+    "logo_path": "assets/logo_nova.png"
+  },
+  "video_path": "assets/src_1x1.mp4",
+  "speed": 1.0,
+  "palette": {
+    "bg": "#EEE9E6",
+    "ink": "#222422",
+    "accent": "#D46C2A",
+    "divider": "#9A8E82"
+  },
+  "copy": {
+    "headline_1": "Your Home Studio.",
+    "headline_2": "Fresh in Seconds.",
+    "features": [
+      "45s Fast Heat",
+      "Zero Mess",
+      "Smart Temp",
+      "Compact Fit"
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.9,
+      "text": "Rich studio flavor\nin under 45 seconds."
+    }
+  ]
+}

@@ -3,11 +3,16 @@
   "sources": [],
   "image_branch": {
     "status": "pending",
-    "manifest_path": "images/manifest.json"
+    "expected_count": 48,
+    "manifest_path": "delivery/manifest.json",
+    "reason": null,
+    "suggestion": null
   },
   "video_branch": {
     "status": "pending_inventory",
+    "expected_count": 4,
     "reason": null,
+    "suggestion": null,
     "skill": "crowdfunding-ad-video",
     "project_config": "video/project.json",
     "items": [

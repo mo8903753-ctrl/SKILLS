@@ -16,7 +16,7 @@ metadata:
 3. **分支跳过与阻塞口径**：用户明确“只做图片/只改技能/先别做视频”时，不擅自生成或剪辑视频，清单写明原因并继续可推进分支。无可用源视频时不跑 `source_video_edit`，但 `ai_video_generation` 仍正常执行；有视频需求但浏览器 Google Flow 与剪辑工具均不可用时，说明原因及解决方法并标 `BLOCKED_VIDEO`，不能静默省略。
 4. **静态生图红线不变**：“完整广告必须生图、禁止 PIL/SVG/代码拼广告”严格约束静态图片广告。视频分支允许用 FFmpeg/Pillow 做关键帧合成、真实 UI 贴合、外框 PNG 叠层、字幕与音效混音；这不授权用同样方法绕过静态图片生图要求。
 5. **Figma 边界与数量口径**：固定 Figma 范例库保持不变，可作为视觉参考；Figma 不制作图片广告，也不承担视频剪辑。先列图片和视频两个生产清单：48 张是静态图片母版默认配比，不是 48 条视频；AI 视频默认 4–8 条独立母版（4 类方向各 1–2 条），TVC 源片另按长版 60–95 秒加 20–25 秒单卖点短版制定数量。
-6. **统一记录与分别验收**：统一品牌、市场、优惠条件和文案证据，分别记录制作方法（`image_generation` / `ai_video_generation` / `source_video_edit`）、母版/修订/衍生关系；视频不适用图片生成记录校验，但 AI 视频必须记录平台/模型、消耗积分、锚点图、提示词、raw 路径、合成脚本、尺寸/帧率/时长与 SHA-256。最终分别报告图片与视频数量、真实 PNG/JPG 与 MP4、QA 及未完成项；有待制作视频时不得把图片完成称为整个飞轮完成。参考 [统一媒体清单](templates/media-plan.json)。
+6. **统一记录、交接约定与分别验收**：统一品牌、市场、优惠条件和文案证据，分别记录制作方法（`image_generation` / `ai_video_generation` / `source_video_edit`）、母版/修订/衍生关系；视频不适用图片生成记录校验，但 AI 视频必须记录平台/模型、消耗积分、锚点图、提示词、raw 路径、合成脚本、尺寸/帧率/时长、`has_audio`、`ffmpeg_decode_status`、`qa_sheet_path` 与 SHA-256。**统一并行交接路径**：项目输出图片清单至 `delivery/manifest.json`、视频清单至 `video/media-plan.json`，并写明 `expected_count`、`status`、`reason` 与未完成项。最终分别报告图片与视频数量、真实 PNG/JPG 与 MP4、QA 及未完成项；有待制作视频时不得把图片完成称为整个飞轮完成。参考 [统一媒体清单](templates/media-plan.json)。
 
 ## 执行契约：先完整生图，Figma 只能收纳成品
 
@@ -47,7 +47,7 @@ metadata:
 - 生图前：读 [真实场景、TVC、简洁版与同版式](references/production-modes.md) 和 [日语及小改图规则](references/localization-revisions.md)。
 - 用户说“像 PONGBOT 这次”：读 [PONGBOT 完整案例说明](examples/pongbot/CASE.md)，实际看对应图；案例是参考与历史快照，不是当前项目商业条件。
 - 入库与中断续作：读 [可移植交付与恢复](references/portable-delivery.md)。
-- 制作 AI 投广视频：必读 [AI 投广视频制作、内容与外框复刻规范](references/ai-video-production.md) 及 3 套脱敏外框模板（[templates/video-frames/](templates/video-frames/)）。
+- 制作 AI 投广视频：必读 [AI 投广视频制作、内容与外框复刻规范](references/ai-video-production.md)、可执行外框脚本 [scripts/render_video_frame.py](scripts/render_video_frame.py)、3 套脱敏外框蓝图（[templates/video-frames/](templates/video-frames/)）及 3 套换牌对照成片样例（[examples/video-frames/](examples/video-frames/)）。
 - 安装后执行 [能力与行为验收](references/acceptance-tests.md)。图片编辑、Figma 写入和账户访问能力必须由宿主提供，安装文本技能不会创造工具。
 
 ## 固定范例库（制作前必读）

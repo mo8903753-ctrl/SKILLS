@@ -1,0 +1,35 @@
+{
+  "id": "demo_C_9x16",
+  "archetype": "C_9x16",
+  "platform": "kickstarter",
+  "brand": {
+    "name": "PULSE",
+    "logo_path": "assets/logo_pulse.png"
+  },
+  "product_cutout_path": "assets/cutout_pulse.png",
+  "video_path": "assets/src_9x16.mp4",
+  "speed": 1.15,
+  "palette": {
+    "bg": "#0B0D0C",
+    "ink": "#141816",
+    "strip_bg": "#DDF5DE",
+    "pill_bg": "#FFFFFF",
+    "pill_fg": "#008A45",
+    "badge_bg": "#F07A26",
+    "badge_fg": "#141614"
+  },
+  "copy": {
+    "headline_1": "20 Min on the Couch.",
+    "headline_2": "Zero Gym Required.",
+    "platform_prefix": "Launching Soon on",
+    "stage_badge": "UP TO",
+    "discount": "50% OFF"
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.8,
+      "text": "Put it on dry in 30s\nwhile you unwind."
+    }
+  ]
+}

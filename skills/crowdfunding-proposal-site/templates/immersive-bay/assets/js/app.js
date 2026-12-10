@@ -827,6 +827,9 @@ function initAdWall() {
   addEventListener('keydown', e => { if (e.key === 'Escape' && lb && !lb.hidden) closeLightbox(); });
 
   function gridFit(list) {
+    if (list.length && list[0].grid_cols && list[0].grid_rows) {
+      return [list[0].grid_cols, list[0].grid_rows];
+    }
     const units = list.reduce((s, it) => s + (it.ratio === '9:16' ? 2 : 1), 0);
     const hasTall = list.some(it => it.ratio === '9:16');
     if (units <= 8) return [Math.max(2, hasTall ? Math.ceil(units / 2) : units), hasTall ? 2 : 1];
@@ -836,9 +839,17 @@ function initAdWall() {
     return [Math.ceil(units / 4), 4];
   }
 
-  function makeCard(it) {
+  function makeCard(it, useExplicitGrid) {
     const card = document.createElement('div');
     card.className = 'adwall-card' + (it.ratio === '9:16' ? ' adwall-card--tall' : '');
+    card.dataset.mediaType = it.media_type || 'image';
+    card.dataset.category = it.category || '';
+    card.dataset.palette = it.palette || '';
+    card.dataset.frameTemplate = it.frame_template || '';
+    if (useExplicitGrid && it.grid_col && it.grid_row) {
+      card.style.gridColumn = `${it.grid_col} / span ${it.col_span || 1}`;
+      card.style.gridRow = `${it.grid_row} / span ${it.row_span || (it.ratio === '9:16' ? 2 : 1)}`;
+    }
     if (it.media_type === 'video') {
       const v = document.createElement('video');
       v.src = it.src;
@@ -849,7 +860,7 @@ function initAdWall() {
       card.addEventListener('mouseleave', () => { v.pause(); });
     } else {
       const img = document.createElement('img');
-      img.src = it.src; img.loading = 'lazy'; img.alt = it.title || '';
+      img.src = it.src; img.decoding = 'async'; img.alt = it.title || '';
       card.appendChild(img);
     }
     const badge = document.createElement('span');
@@ -870,8 +881,9 @@ function initAdWall() {
     $('#awCountImg', root).textContent = String(all.filter(x => x.media_type === 'image').length);
     $('#awCountVid', root).textContent = String(all.filter(x => x.media_type === 'video').length);
 
+    const useExplicit = filter === 'all';
     let l1 = [], l2 = [];
-    if (filter === 'all' && list.some(x => x.page === 2)) {
+    if (useExplicit && list.some(x => x.page === 2)) {
       l1 = list.filter(x => x.page !== 2);
       l2 = list.filter(x => x.page === 2);
     } else if (list.length > 16) {
@@ -881,17 +893,17 @@ function initAdWall() {
       l1 = list; l2 = [];
     }
 
-    const [c1, r1] = gridFit(l1);
+    const [c1, r1] = useExplicit ? gridFit(l1) : gridFit(l1.map(({ grid_cols, grid_rows, ...rest }) => rest));
     g1.style.setProperty('--aw-cols', String(c1));
     g1.style.setProperty('--aw-rows', String(r1));
-    g1.innerHTML = ''; l1.forEach(it => g1.appendChild(makeCard(it)));
+    g1.innerHTML = ''; l1.forEach(it => g1.appendChild(makeCard(it, useExplicit)));
 
     if (p2El) p2El.hidden = l2.length === 0;
     if (l2.length) {
-      const [c2, r2] = gridFit(l2);
+      const [c2, r2] = useExplicit ? gridFit(l2) : gridFit(l2.map(({ grid_cols, grid_rows, ...rest }) => rest));
       g2.style.setProperty('--aw-cols', String(c2));
       g2.style.setProperty('--aw-rows', String(r2));
-      g2.innerHTML = ''; l2.forEach(it => g2.appendChild(makeCard(it)));
+      g2.innerHTML = ''; l2.forEach(it => g2.appendChild(makeCard(it, useExplicit)));
     } else {
       g2.innerHTML = '';
     }
@@ -900,7 +912,10 @@ function initAdWall() {
     if (gapEl) {
       if (gaps.length) {
         gapEl.hidden = false;
-        gapEl.textContent = '缺口提醒：' + gaps.map(g => `${g.branch || '分支'} 缺 ${g.missing_count || '?'} 项（${g.reason || ''}）`).join('；');
+        gapEl.textContent = '缺口提醒：' + gaps.map(g => {
+          const base = `${g.branch || '分支'} 缺 ${g.missing_count ?? '?'} 项（${g.reason || '未完成'}）`;
+          return g.suggestion ? `${base}｜建议：${g.suggestion}` : base;
+        }).join('；');
       } else {
         gapEl.hidden = true;
       }
@@ -911,6 +926,14 @@ function initAdWall() {
     $$('[data-aw-filter]', root).forEach(b => { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     render(btn.dataset.awFilter);
   }));
+
+  function syncHeaderClearance() {
+    const hdr = $('#hdr');
+    const h = hdr ? Math.ceil(hdr.getBoundingClientRect().height) : 124;
+    root.style.setProperty('--aw-top', `${Math.max(96, h + 10)}px`);
+  }
+  syncHeaderClearance();
+  addEventListener('resize', syncHeaderClearance);
 
   render('all');
   const manifestUrl = root.dataset.manifest;
