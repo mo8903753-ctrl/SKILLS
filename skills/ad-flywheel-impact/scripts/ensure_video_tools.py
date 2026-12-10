@@ -50,22 +50,19 @@ def _in_venv() -> bool:
 def _pip_install(pip_names: list[str]) -> tuple[bool, str]:
     if not pip_names:
         return True, "already installed"
-    base_cmd = [sys.executable, "-m", "pip", "install", "--quiet", *pip_names]
-    attempts: list[list[str]] = [base_cmd]
-    if not _in_venv():
-        attempts = [
-            [sys.executable, "-m", "pip", "install", "--quiet", "--user", *pip_names],
-            base_cmd,
-            [sys.executable, "-m", "pip", "install", "--quiet", "--user", "--break-system-packages", *pip_names],
-        ]
-    last_err = ""
-    for cmd in attempts:
-        res = subprocess.run(cmd, capture_output=True, text=True)
-        if res.returncode == 0:
-            importlib.invalidate_caches()
-            return True, f"installed: {', '.join(pip_names)}"
-        last_err = (res.stderr or res.stdout or f"exit {res.returncode}").strip()
-    return False, f"pip install failed ({', '.join(pip_names)}): {last_err[:240]}"
+    if _in_venv():
+        cmd = [sys.executable, "-m", "pip", "install", "--quiet", *pip_names]
+        scope = "venv"
+    else:
+        cmd = [sys.executable, "-m", "pip", "install", "--quiet", "--user", *pip_names]
+        scope = "user"
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode == 0:
+        importlib.invalidate_caches()
+        return True, f"installed ({scope}): {', '.join(pip_names)}"
+    last_err = (res.stderr or res.stdout or f"exit {res.returncode}").strip()
+    hint = " Use a Python virtualenv if your system Python restricts --user installs." if not _in_venv() else ""
+    return False, f"pip install failed ({', '.join(pip_names)}): {last_err[:200]}{hint}"
 
 
 def ensure_module(import_name: str, pip_name: str, auto_install: bool = True) -> dict[str, Any]:

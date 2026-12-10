@@ -32,12 +32,22 @@ if str(_SCRIPTS_DIR) not in sys.path:
 
 from ensure_video_tools import ensure_ffmpeg, ensure_video_tools  # noqa: E402
 
-_NO_AUTO_INSTALL = ("--no-auto-install" in sys.argv) or (os.environ.get("FLYWHEEL_NO_AUTO_INSTALL") == "1")
-_BOOT_REPORT = ensure_video_tools(auto_install=not _NO_AUTO_INSTALL)
-if not _BOOT_REPORT["ok"]:
-    raise RuntimeError(f"Missing required local video tools: {', '.join(_BOOT_REPORT['missing_required'])}")
+Image = ImageDraw = ImageFilter = ImageFont = None  # populated after CLI parse via bootstrap_runtime()
+_NO_AUTO_INSTALL = os.environ.get("FLYWHEEL_NO_AUTO_INSTALL") == "1"
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
+
+def bootstrap_runtime(no_auto_install: bool | None = None) -> None:
+    global Image, ImageDraw, ImageFilter, ImageFont, _NO_AUTO_INSTALL
+    if no_auto_install is not None:
+        _NO_AUTO_INSTALL = no_auto_install or (os.environ.get("FLYWHEEL_NO_AUTO_INSTALL") == "1")
+    if Image is not None:
+        return
+    report = ensure_video_tools(auto_install=not _NO_AUTO_INSTALL)
+    if not report["ok"]:
+        raise RuntimeError(f"Missing required local video tools: {', '.join(report['missing_required'])}")
+    from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFilter as _ImageFilter, ImageFont as _ImageFont
+
+    Image, ImageDraw, ImageFilter, ImageFont = _Image, _ImageDraw, _ImageFilter, _ImageFont
 
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
@@ -439,8 +449,9 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Render parameterized ad video outer frame + composited MP4 + QA sheet.")
     p.add_argument("config", type=Path, help="Path to JSON config")
     p.add_argument("--out-dir", type=Path, default=Path("out"), help="Output directory")
-    p.add_argument("--no-auto-install", action="store_true", help="Disable automatic pip install of Pillow/imageio-ffmpeg when missing")
+    p.add_argument("--no-auto-install", action="store_true", help="Disable automatic venv/user pip install of Pillow/imageio-ffmpeg when missing")
     args = p.parse_args()
+    bootstrap_runtime(no_auto_install=args.no_auto_install)
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     res = composite_video(cfg, args.config.resolve().parent, args.out_dir)
     print(json.dumps(res, ensure_ascii=False))

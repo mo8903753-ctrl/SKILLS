@@ -50,17 +50,14 @@ PASSED_QA_STATES = {
 
 def _pip_install_pkg(pip_name: str) -> bool:
     in_venv = hasattr(sys, "real_prefix") or (hasattr(sys, "base_prefix") and sys.base_prefix != sys.prefix)
-    cmds = [[sys.executable, "-m", "pip", "install", "--quiet", pip_name]]
-    if not in_venv:
-        cmds = [
-            [sys.executable, "-m", "pip", "install", "--quiet", "--user", pip_name],
-            *cmds,
-            [sys.executable, "-m", "pip", "install", "--quiet", "--user", "--break-system-packages", pip_name],
-        ]
-    for cmd in cmds:
-        if subprocess.run(cmd, capture_output=True, text=True).returncode == 0:
-            importlib.invalidate_caches()
-            return True
+    cmd = (
+        [sys.executable, "-m", "pip", "install", "--quiet", pip_name]
+        if in_venv
+        else [sys.executable, "-m", "pip", "install", "--quiet", "--user", pip_name]
+    )
+    if subprocess.run(cmd, capture_output=True, text=True).returncode == 0:
+        importlib.invalidate_caches()
+        return True
     return False
 
 
@@ -766,15 +763,34 @@ def main() -> None:
     p.add_argument("--copy-only", action="store_true", help="Copy files directly without transcoding")
     p.add_argument("--skip-generation-gate", action="store_true", help="Allow legacy/demo items lacking generation logs")
     p.add_argument("--fail-on-empty", action="store_true", help="Exit non-zero if 0 QA-passed items exist (still writes creatives.json with gaps)")
-    p.add_argument("--no-auto-install", action="store_true", help="Disable automatic pip install of Pillow/imageio-ffmpeg when missing")
+    p.add_argument("--no-auto-install", action="store_true", help="Disable automatic venv/user pip install of Pillow/imageio-ffmpeg when missing")
     args = p.parse_args()
 
     strict_gate = not args.skip_generation_gate
     auto_install = not (args.no_auto_install or os.environ.get("FLYWHEEL_NO_AUTO_INSTALL") == "1")
-    ff = resolve_ffmpeg(auto_install=auto_install)
-    if not args.copy_only:
-        ensure_pillow(auto_install=auto_install)
     images_manifest, video_plan = discover_manifests(args.flywheel_root, args.images_manifest, args.video_plan)
+
+    img_data: Any = None
+    if images_manifest and images_manifest.is_file():
+        img_data = json.loads(images_manifest.read_text(encoding="utf-8"))
+    vdata: Any = None
+    vbranch: dict[str, Any] = {}
+    vrows: list[Any] = []
+    if video_plan and video_plan.is_file():
+        vdata = json.loads(video_plan.read_text(encoding="utf-8"))
+        vbranch = vdata.get("video_branch", {}) if isinstance(vdata, dict) else {}
+        vrows = vbranch.get("items", []) if isinstance(vbranch, dict) else []
+
+    # Pre-flight dependency checks BEFORE touching/deleting existing deliverables in out_dir
+    if not args.copy_only and img_data:
+        ensure_pillow(auto_install=auto_install)
+    ff = resolve_ffmpeg(auto_install=auto_install)
+    if vrows and (strict_gate or not args.copy_only) and not ff:
+        print(
+            "ERROR: ffmpeg / imageio-ffmpeg is unavailable while video_branch contains videos to verify/package; aborting before modifying out_dir.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
 
     items: list[dict[str, Any]] = []
     gaps: list[dict[str, Any]] = []
@@ -801,7 +817,6 @@ def main() -> None:
 
     # 1. Images branch
     if images_manifest and images_manifest.is_file():
-        img_data = json.loads(images_manifest.read_text(encoding="utf-8"))
         rows = img_data.get("items", img_data) if isinstance(img_data, dict) else img_data
         exp_img = int(img_data.get("expected_count", args.expected_images)) if isinstance(img_data, dict) else args.expected_images
         base = args.flywheel_root or (images_manifest.parent.parent if images_manifest.parent.name in {"delivery", "images"} else images_manifest.parent)
@@ -845,9 +860,7 @@ def main() -> None:
     passed_ai_vid = 0
     passed_source_vid = 0
     if video_plan and video_plan.is_file():
-        vdata = json.loads(video_plan.read_text(encoding="utf-8"))
-        vbranch = vdata.get("video_branch", {}) if isinstance(vdata, dict) else {}
-        rows = vbranch.get("items", []) if isinstance(vbranch, dict) else []
+        rows = vrows
         exp_ai_vid = int(vbranch.get("expected_ai_count", vbranch.get("expected_count", args.expected_videos))) if isinstance(vbranch, dict) else args.expected_videos
         base = args.flywheel_root or (video_plan.parent.parent if video_plan.parent.name == "video" else video_plan.parent)
         rejected_vid: list[str] = []
