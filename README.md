@@ -24,7 +24,7 @@ cp -R SKILLS/skills/* ~/.codex/skills/         # Codex
 
 | Skill | 用途 |
 |---|---|
-| **ad-flywheel-impact** | 投放飞轮·震慑版（2.3-repo）：调用生图工具生成完整广告；固定 Figma 范例参考、产品与 Logo 核对、逐图质检和生成来源校验。Figma 只收纳成品，不能替代生图。 |
+| **ad-flywheel-impact** | 投放飞轮·震慑版（3.1-team）：静态完整广告生图 + AI 投广视频必触发分支（UGC 数字人/生活场景/多品类快剪/大色块视觉创意，Google Flow 优先、关键帧先对齐、三套去品牌外框复刻）+ 有源片时联动 `crowdfunding-ad-video`。Figma 只收纳成品，不能替代生图。 |
 | **landingpage** | 众筹预热页中英文文案生成器（从产品 Excel 出） |
 | **luodiye-zhenshe** | 落地页震慑版：Kickstarter / 众筹预热落地页全流程（全量盘点素材 → 按卖点查竞品动效 → GSAP 滚动交互页 → Wix 自定义元素 + 原生表单收邮箱 → 截图自检 → 发布交接），含完整案例源码。 |
 | **ad-copywriting** | Meta / Google 海外广告文案（从 KSP 或预热页文案出） |
@@ -70,11 +70,11 @@ cp -R SKILLS/skills/* ~/.codex/skills/         # Codex
 调用：`执行投放飞轮·震慑版`。安装或更新后重载技能，确认加载 `2.3-repo`。实际生图/编辑工具及 ego lite、Figma 权限由本机提供；缺少生图工具时明确阻塞，不改用 Figma 拼广告。仓库只含规则、脚本与脱敏案例，不含客户原始素材或第三方技能。
 
 
-## 投广素材飞轮 3.0：图片＋视频
+## 投广素材飞轮 3.1：静态生图＋AI 视频＋源片剪辑
 
-调用“执行投放飞轮·震慑版”。获授权素材有源视频/TVC/客户成片时，同时执行 `crowdfunding-ad-video` 制作投广 MP4；图片仍必须生图工具输出完整成图。视频按原片剪辑/压字，不能只抽帧做图冒充视频；Figma仅参考与整理。更新后重载两个技能，检查ffmpeg、Python库、字体与语音模型。用户明确只做图片/只修技能或视频仅为参考时不自动剪辑。
+调用“执行投放飞轮·震慑版”。静态图片必须生图工具输出完整成图；**AI 投广视频分支（`ai_video_generation`）每次调用飞轮默认必触发**（4 类方向、Google Flow 优先、关键帧先对齐、三套去品牌化外框复刻与 `ffmpeg` / 3×3 抽帧 QA）；获授权素材另含源视频/TVC/客户成片时，同时执行 `crowdfunding-ad-video` 制作投广 MP4。Figma 仅参考与整理。用户明确“只做图片/只修技能/先别做视频”时按边界跳过并写明原因。
 
 | Skill | 用途 |
 |---|---|
-| `ad-flywheel-impact` | 图片与视频的统一调度、共用事实及独立验收。 |
+| `ad-flywheel-impact` | 图片与视频统一调度、AI 投广视频规范（`references/ai-video-production.md` + `templates/video-frames/`）、共用事实及独立验收。 |
 | `crowdfunding-ad-video` | 原片审片/转写、TVC长短剪辑、逐镜竖版构图、来源可追溯压字、真实MP4与音画QA。 |
