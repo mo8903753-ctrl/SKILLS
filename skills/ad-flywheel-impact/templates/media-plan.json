@@ -10,6 +10,7 @@
   },
   "video_branch": {
     "status": "pending_inventory",
+    "expected_ai_count": 4,
     "expected_count": 4,
     "reason": null,
     "suggestion": null,

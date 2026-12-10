@@ -296,9 +296,12 @@ function frame(now) {
   drawBackdrop(s, p);
   updateThemes();
 
-  // HUD + nav state
+  // HUD + nav state (hide bottom-left HUD while full-bleed ad wall overlaps it)
   const g = activeGroup(y);
-  hud.classList.toggle('show', g.idx >= 0);
+  const adWallEl = $('#ad-creatives');
+  const adWallRect = adWallEl ? adWallEl.getBoundingClientRect() : null;
+  const adWallCoversHud = Boolean(adWallRect && adWallRect.top < innerHeight - 20 && adWallRect.bottom > innerHeight - 130);
+  hud.classList.toggle('show', g.idx >= 0 && !adWallCoversHud);
   hudLinks.forEach((a, i) => { a.classList.toggle('on', i === g.idx); a.querySelector('.pr').style.height = (i === g.idx ? g.p * 100 : i < g.idx ? 100 : 0) + '%'; });
   if (hudCap && g.idx >= 0 && hudCap.dataset.i !== String(g.idx)) { hudCap.dataset.i = g.idx; hudCap.textContent = `0${g.idx + 1} ${LABELS[g.idx].zh}`; }
   navLinks.forEach((a, i) => a.classList.toggle('on', i === g.idx));
@@ -832,10 +835,10 @@ function initAdWall() {
     }
     const units = list.reduce((s, it) => s + (it.ratio === '9:16' ? 2 : 1), 0);
     const hasTall = list.some(it => it.ratio === '9:16');
-    if (units <= 8) return [Math.max(2, hasTall ? Math.ceil(units / 2) : units), hasTall ? 2 : 1];
-    if (units <= 16) return [4, 4];
-    if (units <= 24) return [6, 4];
-    if (units <= 32) return [8, 4];
+    if (units <= 12) {
+      const rows = (hasTall || units > 4) ? 2 : 1;
+      return [Math.max(rows === 2 ? 2 : 1, Math.ceil(units / rows)), rows];
+    }
     return [Math.ceil(units / 4), 4];
   }
 
@@ -894,9 +897,17 @@ function initAdWall() {
     }
 
     const [c1, r1] = useExplicit ? gridFit(l1) : gridFit(l1.map(({ grid_cols, grid_rows, ...rest }) => rest));
-    g1.style.setProperty('--aw-cols', String(c1));
-    g1.style.setProperty('--aw-rows', String(r1));
-    g1.innerHTML = ''; l1.forEach(it => g1.appendChild(makeCard(it, useExplicit)));
+    g1.style.setProperty('--aw-cols', String(l1.length ? c1 : 1));
+    g1.style.setProperty('--aw-rows', String(l1.length ? r1 : 1));
+    g1.innerHTML = '';
+    if (l1.length) {
+      l1.forEach(it => g1.appendChild(makeCard(it, useExplicit)));
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'adwall-empty';
+      empty.innerHTML = `<b>暂无已通过 QA 门禁的${filter === 'video' ? '投广视频' : filter === 'image' ? '静态广告' : '投放素材'}</b><span>未读取到合格交付物时严禁回退展示旧 Demo 卡片，请查看上方缺口提醒或补齐清单后重新入站。</span>`;
+      g1.appendChild(empty);
+    }
 
     if (p2El) p2El.hidden = l2.length === 0;
     if (l2.length) {
@@ -935,12 +946,35 @@ function initAdWall() {
   syncHeaderClearance();
   addEventListener('resize', syncHeaderClearance);
 
-  render('all');
   const manifestUrl = root.dataset.manifest;
   if (manifestUrl) {
-    fetch(manifestUrl).then(r => r.ok ? r.json() : null).then(data => {
-      if (data && Array.isArray(data.items) && data.items.length) { payload = data; render('all'); ScrollTrigger?.refresh?.(); }
-    }).catch(() => {});
+    fetch(manifestUrl, { cache: 'no-store' })
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then(data => {
+        if (!data || !Array.isArray(data.items)) throw new Error('Invalid manifest JSON');
+        payload = data;
+        render('all');
+        ScrollTrigger?.refresh?.();
+      })
+      .catch(err => {
+        payload = {
+          counts: { total: 0, images: 0, videos: 0, ai_videos: 0, source_videos: 0, page_1: 0, page_2: 0 },
+          gaps: [{
+            branch: 'ad_creatives_manifest',
+            missing_count: 52,
+            reason: `未能读取素材清单 ${manifestUrl}（${err?.message || '404 或解析失败'}），已清空模板 Demo 占位图`,
+            suggestion: '请在并行飞轮分支产出清单并运行 mix_ad_creatives.py 生成 assets/ad-creatives/creatives.json；禁止以旧 Demo 冒充项目交付。'
+          }],
+          items: []
+        };
+        render('all');
+        ScrollTrigger?.refresh?.();
+      });
+  } else {
+    render('all');
   }
 }
 

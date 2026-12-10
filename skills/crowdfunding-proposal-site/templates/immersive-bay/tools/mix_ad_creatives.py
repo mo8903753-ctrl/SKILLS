@@ -9,9 +9,13 @@ Strict QA gates:
   (production_method == 'image_generation', complete_ad == true, tool,
   output_sha256, prompt_path, record_path matching tool & hash, input_assets).
 - Videos: explicit visual_review_status == passed AND audio_review_status == passed,
-  has_audio != false, valid SHA-256 if provided, ffmpeg zero-error decode + real
-  audio stream present, and for ai_video_generation: platform_model,
+  has_audio != false, mandatory sha256 matching file, mandatory positive width/height
+  (or dimensions), fps, duration_seconds (cross-checked with ffmpeg), ffmpeg zero-error
+  decode + real audio stream present, and for ai_video_generation: platform_model,
   anchor_image_path, prompt_path, raw_video_path, frame_template, qa_sheet_path.
+  Source edits (source_video_edit) are counted separately and never offset AI quota.
+- Empty/blocked/404 deliverables still emit creatives.json with accurate gaps so the
+  frontend clears any template demo cards and surfaces Page 1 gap notices.
 - Missing manifests, blocked/empty branches, or QA failures all produce explicit
   gap entries with missing_count, reason, and suggestion.
 - Deterministic 2D grid placement prevents adjacent horizontal & vertical
@@ -24,6 +28,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import shutil
 import subprocess
 from collections import Counter
@@ -75,22 +80,74 @@ def resolve_safe_path(root: Path, rel_or_abs: str | None) -> Path | None:
     return resolved if resolved.is_file() else None
 
 
-def probe_video_stream(src: Path, ffmpeg_bin: str | None) -> tuple[bool, bool, str]:
-    """Verify full decode zero-error and presence of an audio stream."""
+def probe_video_stream(src: Path, ffmpeg_bin: str | None) -> tuple[bool, bool, str, dict[str, Any]]:
+    """Verify full decode zero-error, audio stream presence, and parse stream metadata."""
+    meta: dict[str, Any] = {}
     if not ffmpeg_bin:
-        return False, False, "ffmpeg not found"
+        return False, False, "ffmpeg not found", meta
     info = subprocess.run([ffmpeg_bin, "-hide_banner", "-i", str(src)], capture_output=True, text=True)
-    has_video = "Video:" in info.stderr
-    has_audio = "Audio:" in info.stderr
+    stderr = info.stderr or ""
+    has_video = "Video:" in stderr
+    has_audio = "Audio:" in stderr
+    dur_m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", stderr)
+    if dur_m:
+        meta["duration_seconds"] = (
+            int(dur_m.group(1)) * 3600 + int(dur_m.group(2)) * 60 + float(dur_m.group(3))
+        )
+    vid_line = ""
+    for line in stderr.splitlines():
+        if "Video:" in line:
+            vid_line = line
+            break
+    if vid_line:
+        dim_m = re.search(r"\b(\d{2,5})x(\d{2,5})\b", vid_line)
+        if dim_m:
+            meta["width"] = int(dim_m.group(1))
+            meta["height"] = int(dim_m.group(2))
+        fps_m = re.search(r"\b(\d+(?:\.\d+)?)\s+fps\b", vid_line)
+        if fps_m:
+            meta["fps"] = float(fps_m.group(1))
     if not has_video:
-        return False, has_audio, "no video stream"
+        return False, has_audio, "no video stream", meta
     if not has_audio:
-        return False, False, "missing audio stream"
+        return False, False, "missing audio stream", meta
     dec = subprocess.run([ffmpeg_bin, "-v", "error", "-i", str(src), "-f", "null", "-"], capture_output=True, text=True)
     if dec.returncode != 0 or dec.stderr.strip():
         err = (dec.stderr.strip() or f"exit {dec.returncode}")[:180]
-        return False, has_audio, f"decode error: {err}"
-    return True, has_audio, "ok"
+        return False, has_audio, f"decode error: {err}", meta
+    return True, has_audio, "ok", meta
+
+
+def parse_positive_int(val: Any) -> int | None:
+    try:
+        v = int(val)
+        return v if v > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_positive_float(val: Any) -> float | None:
+    try:
+        v = float(val)
+        return v if math.isfinite(v) and v > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_dimensions(raw: dict[str, Any]) -> tuple[int | None, int | None]:
+    w = parse_positive_int(raw.get("width"))
+    h = parse_positive_int(raw.get("height"))
+    if w and h:
+        return w, h
+    for key in ("dimensions", "size", "resolution"):
+        val = raw.get(key)
+        if isinstance(val, str):
+            m = re.match(r"^\s*(\d{2,5})\s*[xX×:/]\s*(\d{2,5})\s*$", val)
+            if m:
+                pw, ph = int(m.group(1)), int(m.group(2))
+                if pw > 0 and ph > 0:
+                    return pw, ph
+    return None, None
 
 
 def infer_palette(item: dict[str, Any]) -> str:
@@ -214,34 +271,58 @@ def validate_video_item(
         return None, f"{ident}: missing/invalid asset_path ({rel})"
 
     digest = file_sha256(src)
-    declared_hash = raw.get("sha256")
-    if declared_hash and declared_hash != digest:
+    declared_hash = raw.get("sha256") or raw.get("output_sha256")
+    if strict_gate:
+        if not isinstance(declared_hash, str) or not declared_hash.strip():
+            return None, f"{ident}: missing sha256"
+        if declared_hash.strip().lower() != digest.lower():
+            return None, f"{ident}: sha256 mismatch"
+    elif declared_hash and str(declared_hash).strip().lower() != digest.lower():
         return None, f"{ident}: sha256 mismatch"
 
+    w, h = parse_dimensions(raw)
+    fps_val = parse_positive_float(raw.get("fps"))
+    dur_val = parse_positive_float(raw.get("duration_seconds") if raw.get("duration_seconds") is not None else raw.get("duration"))
+    prod_method = str(raw.get("production_method") or "").strip().lower()
+
     if strict_gate:
-        ok_dec, ok_aud, msg = probe_video_stream(src, ffmpeg_bin)
+        if not w or not h:
+            return None, f"{ident}: missing/invalid dimensions (width/height)"
+        if not fps_val:
+            return None, f"{ident}: missing/invalid fps"
+        if not dur_val:
+            return None, f"{ident}: missing/invalid duration_seconds"
+        if prod_method not in {"ai_video_generation", "source_video_edit"}:
+            return None, f"{ident}: invalid/missing production_method ({prod_method or 'missing'})"
+        ok_dec, ok_aud, msg, probe_meta = probe_video_stream(src, ffmpeg_bin)
         if not ok_dec or not ok_aud:
             return None, f"{ident}: {msg}"
-        if raw.get("production_method") == "ai_video_generation":
+        if probe_meta.get("width") and probe_meta.get("height"):
+            if probe_meta["width"] != w or probe_meta["height"] != h:
+                return None, f"{ident}: dimensions mismatch ({w}x{h} != {probe_meta['width']}x{probe_meta['height']})"
+        if probe_meta.get("duration_seconds") and abs(probe_meta["duration_seconds"] - dur_val) > 1.5:
+            return None, f"{ident}: duration mismatch ({dur_val}s != {probe_meta['duration_seconds']:.2f}s)"
+        if prod_method == "ai_video_generation":
             if not raw.get("platform_model") or not raw.get("frame_template"):
                 return None, f"{ident}: missing platform_model or frame_template"
             for req_key in ("anchor_image_path", "prompt_path", "raw_video_path", "qa_sheet_path"):
                 if not resolve_safe_path(base_dir, raw.get(req_key)):
                     return None, f"{ident}: missing {req_key} ({raw.get(req_key)})"
+    elif not prod_method:
+        prod_method = "ai_video_generation"
 
-    w = raw.get("width")
-    h = raw.get("height")
     ratio = infer_ratio(raw, w, h)
     return (
         {
             "id": ident,
             "media_type": "video",
-            "category": str(raw.get("category") or raw.get("production_method") or "ai_video"),
+            "production_method": prod_method,
+            "category": str(raw.get("category") or prod_method or "ai_video"),
             "ratio": ratio,
             "palette": infer_palette(raw),
             "frame_template": str(raw.get("frame_template") or "video_clean"),
             "title": str(raw.get("title") or raw.get("hook") or raw.get("category") or f"VIDEO {idx:02d}"),
-            "tag": str(raw.get("category") or raw.get("production_method") or "Ad Video"),
+            "tag": str(raw.get("category") or prod_method or "Ad Video"),
             "source_file": src,
             "width": w,
             "height": h,
@@ -322,11 +403,11 @@ def optimize_video(src: Path, dst_mp4: Path, dst_poster: Path, ffmpeg_bin: str |
 
 
 def pair_cost(a: dict[str, Any] | None, b: dict[str, Any], weight: float = 1.0) -> float:
-    if a is None:
+    if a is None or a is b:
         return 0.0
     cost = 0.0
     if a["media_type"] == b["media_type"]:
-        cost += (18.0 if b["media_type"] == "video" else 1.2) * weight
+        cost += (200.0 if b["media_type"] == "video" else 1.2) * weight
     if a["category"] == b["category"]:
         cost += 12.0 * weight
     if a["palette"] == b["palette"]:
@@ -340,148 +421,236 @@ def pair_cost(a: dict[str, Any] | None, b: dict[str, Any], weight: float = 1.0) 
 
 
 def choose_grid_dims(items: list[dict[str, Any]]) -> tuple[int, int]:
-    """Compute (cols, rows) so 9:16 cards (row_span=2) always fit cleanly in row pairs."""
+    """Compute (cols, rows) tightly so 9:16 cards (row_span=2) fit row pairs with minimal slack."""
     units = sum(2 if it["ratio"] == "9:16" else 1 for it in items)
-    has_tall = any(it["ratio"] == "9:16" for it in items)
-    if units <= 8:
-        rows = 2 if has_tall else 1
-        cols = max(2, math.ceil(units / rows))
-        return cols, rows
-    rows = 4
-    if units <= 16:
-        cols = 4
-    elif units <= 24:
-        cols = 6
-    elif units <= 32:
-        cols = 8
+    tall_count = sum(1 for it in items if it["ratio"] == "9:16")
+    if units <= 12:
+        rows = 2 if (tall_count > 0 or units > 4) else 1
+        cols = max(2 if rows == 2 else 1, math.ceil(units / rows))
     else:
+        rows = 4
         cols = math.ceil(units / 4)
+    paired = max(1, rows // 2)
+    while tall_count > paired * cols:
+        cols += 1
     return cols, rows
+
+
+def cell_neighbors_4(grid: list[list[dict[str, Any] | None]], r: int, c: int, row_span: int = 1, col_span: int = 1) -> list[dict[str, Any]]:
+    rows, cols = len(grid), len(grid[0])
+    seen: list[dict[str, Any]] = []
+    coords: set[tuple[int, int]] = set()
+    for rr in range(r, r + row_span):
+        for cc in range(c, c + col_span):
+            for nr, nc in ((rr - 1, cc), (rr + 1, cc), (rr, cc - 1), (rr, cc + 1)):
+                if not (r <= nr < r + row_span and c <= nc < c + col_span) and 0 <= nr < rows and 0 <= nc < cols:
+                    coords.add((nr, nc))
+    for nr, nc in coords:
+        nb = grid[nr][nc]
+        if nb is not None and all(nb is not x for x in seen):
+            seen.append(nb)
+    return seen
+
+
+def cell_video_penalty(grid: list[list[dict[str, Any] | None]], r: int, c: int, row_span: int = 1) -> tuple[int, int, float]:
+    """Return (4-neighbor video count, diagonal video count, -min_dist_to_any_video)."""
+    rows, cols = len(grid), len(grid[0])
+    adj4 = 0
+    for nb in cell_neighbors_4(grid, r, c, row_span, 1):
+        if nb["media_type"] == "video":
+            adj4 += 1
+    diag = 0
+    for rr in range(r, r + row_span):
+        for dr, dc in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+            nr, nc = rr + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols:
+                nb = grid[nr][nc]
+                if nb is not None and nb["media_type"] == "video":
+                    diag += 1
+    min_d = 999.0
+    for vr in range(rows):
+        for vc in range(cols):
+            cell = grid[vr][vc]
+            if cell is not None and cell["media_type"] == "video":
+                for rr in range(r, r + row_span):
+                    d = abs(vr - rr) + abs(vc - c)
+                    if d < min_d:
+                        min_d = float(d)
+    return adj4, diag, -min_d
 
 
 def solve_page_2d(page_items: list[dict[str, Any]], page_num: int) -> list[dict[str, Any]]:
     """
-    Place items onto an explicit (rows x cols) 2D grid, minimizing left/right/top/bottom
-    visual collisions and guaranteeing zero holes / zero row spillover.
+    Place items onto an explicit (rows x cols) 2D grid, guaranteeing zero video-to-video
+    4-neighbor adjacency (when feasible), zero empty holes, and low neighbor collisions.
     """
     if not page_items:
         return []
     cols, rows = choose_grid_dims(page_items)
-    # Ensure enough slots if tall items exceed paired slots (row 0 or 2)
-    tall_items = [x for x in page_items if x["ratio"] == "9:16"]
-    short_items = [x for x in page_items if x["ratio"] != "9:16"]
     paired_row_starts = [r for r in range(0, rows, 2) if r + 1 < rows]
-    max_tall_capacity = len(paired_row_starts) * cols
-    while len(tall_items) > max_tall_capacity:
-        cols += 1
-        max_tall_capacity = len(paired_row_starts) * cols
+
+    tall_videos = sorted(
+        [x for x in page_items if x["media_type"] == "video" and x["ratio"] == "9:16"],
+        key=lambda x: (x["palette"], x["category"], x["id"]),
+    )
+    tall_images = sorted(
+        [x for x in page_items if x["media_type"] != "video" and x["ratio"] == "9:16"],
+        key=lambda x: (x["palette"], x["category"], x["id"]),
+    )
+    short_videos = sorted(
+        [x for x in page_items if x["media_type"] == "video" and x["ratio"] != "9:16"],
+        key=lambda x: (x["palette"], x["category"], x["id"]),
+    )
+    short_images = sorted(
+        [x for x in page_items if x["media_type"] != "video" and x["ratio"] != "9:16"],
+        key=lambda x: (x["palette"], x["category"], x["id"]),
+    )
 
     grid: list[list[dict[str, Any] | None]] = [[None for _ in range(cols)] for _ in range(rows)]
-    pool = sorted(
-        page_items,
-        key=lambda x: (x["media_type"] != "video", x["palette"], x["category"], x["id"]),
-    )
     placed: list[dict[str, Any]] = []
 
-    # Target spacing for tall 9:16 cards across paired rows (0, 2)
-    tall_remaining = len(tall_items)
-    total_paired_slots = max(1, len(paired_row_starts) * cols)
-    tall_stride = max(1, total_paired_slots // max(1, tall_remaining)) if tall_remaining else 999
-    paired_slots_seen = 0
+    def place_at(item: dict[str, Any], r: int, c: int, col_span: int = 1, row_span: int = 1) -> dict[str, Any]:
+        node = dict(item)
+        node["page"] = page_num
+        node["grid_cols"] = cols
+        node["grid_rows"] = rows
+        node["grid_col"] = c + 1
+        node["grid_row"] = r + 1
+        node["col_span"] = col_span
+        node["row_span"] = row_span
+        for rr in range(r, r + row_span):
+            for cc in range(c, c + col_span):
+                grid[rr][cc] = node
+        placed.append(node)
+        return node
 
+    # 1. Place 9:16 tall videos first, balanced across row pairs and maximizing 2D distance
+    for v_idx, tv in enumerate(tall_videos):
+        candidates: list[tuple[tuple[Any, ...], int, int]] = []
+        band_counts = {rb: sum(1 for c in range(cols) if grid[rb][c] is not None) for rb in paired_row_starts}
+        for rb in paired_row_starts:
+            for c in range(cols):
+                if grid[rb][c] is None and grid[rb + 1][c] is None:
+                    adj4, diag, neg_d = cell_video_penalty(grid, rb, c, row_span=2)
+                    # Mild edge/interior balance so slots stay visually distributed
+                    center_bias = abs(c - (cols - 1) / 2.0) * 0.01
+                    key = (adj4, diag, band_counts[rb], neg_d, center_bias, rb, c)
+                    candidates.append((key, rb, c))
+        candidates.sort(key=lambda t: t[0])
+        _, best_r, best_c = candidates[0]
+        place_at(tv, best_r, best_c, col_span=1, row_span=2)
+
+    # 2. Place 9:16 tall static images onto remaining paired slots (spread evenly)
+    for ti in tall_images:
+        candidates = []
+        band_counts = {rb: sum(1 for c in range(cols) if grid[rb][c] is not None) for rb in paired_row_starts}
+        for rb in paired_row_starts:
+            for c in range(cols):
+                if grid[rb][c] is None and grid[rb + 1][c] is None:
+                    nbs = cell_neighbors_4(grid, rb, c, row_span=2, col_span=1)
+                    nb_cost = sum(pair_cost(nb, ti, 1.0) for nb in nbs)
+                    same_col_tall = sum(1 for rr in paired_row_starts if rr != rb and grid[rr][c] is not None and grid[rr][c]["row_span"] == 2)
+                    candidates.append(((same_col_tall, band_counts[rb], nb_cost, rb, c), rb, c))
+        candidates.sort(key=lambda t: t[0])
+        _, best_r, best_c = candidates[0]
+        place_at(ti, best_r, best_c, col_span=1, row_span=2)
+
+    # 3. Reserve W = slack horizontal col_span=2 pairs BEFORE placing 1x1 videos so pairs exist cleanly
+    total_cells = rows * cols
+    needed_units = 2 * (len(tall_videos) + len(tall_images)) + len(short_videos) + len(short_images)
+    slack = max(0, total_cells - needed_units)
+
+    # 4. Place 1:1 / non-tall videos maximizing separation from all existing videos
+    for sv in short_videos:
+        candidates = []
+        row_vid_counts = [sum(1 for c in range(cols) if grid[r][c] is not None and grid[r][c]["media_type"] == "video") for r in range(rows)]
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] is None:
+                    adj4, diag, neg_d = cell_video_penalty(grid, r, c, row_span=1)
+                    nbs = cell_neighbors_4(grid, r, c, row_span=1, col_span=1)
+                    nb_cost = sum(pair_cost(nb, sv, 1.0) for nb in nbs)
+                    candidates.append(((adj4, diag, row_vid_counts[r], neg_d, nb_cost, r, c), r, c))
+        candidates.sort(key=lambda t: t[0])
+        _, best_r, best_c = candidates[0]
+        place_at(sv, best_r, best_c, col_span=1, row_span=1)
+
+    # 5. Place W horizontal 1x2 short-image wide slots across distinct rows to absorb any slack (zero holes!)
+    rem_short_imgs = list(short_images)
+    wide_rows_used: set[int] = set()
+    for _ in range(min(slack, len(rem_short_imgs))):
+        wide_cands: list[tuple[tuple[Any, ...], int, int]] = []
+        for r in range(rows):
+            for c in range(cols - 1):
+                if grid[r][c] is None and grid[r][c + 1] is None:
+                    row_used = 1 if r in wide_rows_used else 0
+                    right_pref = 0 if c + 1 == cols - 1 else 1
+                    wide_cands.append(((row_used, -r, right_pref, c), r, c))
+        if not wide_cands:
+            break
+        wide_cands.sort(key=lambda t: t[0])
+        _, wr, wc = wide_cands[0]
+        wide_rows_used.add(wr)
+        nbs = cell_neighbors_4(grid, wr, wc, row_span=1, col_span=2)
+        best_img = min(rem_short_imgs, key=lambda cand: sum(pair_cost(nb, cand, 1.0) for nb in nbs))
+        rem_short_imgs.remove(best_img)
+        place_at(best_img, wr, wc, col_span=2, row_span=1)
+
+    # 6. Fill all remaining 1x1 empty cells greedily by minimum 4-neighbor cost
     for r in range(rows):
         for c in range(cols):
-            if grid[r][c] is not None or not pool:
+            if grid[r][c] is not None or not rem_short_imgs:
                 continue
-            can_tall = r in paired_row_starts and r + 1 < rows and grid[r + 1][c] is None
-            rem_short = sum(1 for x in pool if x["ratio"] != "9:16")
-            rem_tall = sum(1 for x in pool if x["ratio"] == "9:16")
-            # Remaining paired start slots after this cell
-            rem_paired_slots = sum(
-                1
-                for rr in paired_row_starts
-                for cc in range(cols)
-                if (rr > r or (rr == r and cc > c)) and grid[rr][cc] is None and grid[rr + 1][cc] is None
+            nbs = cell_neighbors_4(grid, r, c, row_span=1, col_span=1)
+            rem_pal = Counter(x["palette"] for x in rem_short_imgs)
+            rem_cat = Counter(x["category"] for x in rem_short_imgs)
+            best_img = min(
+                rem_short_imgs,
+                key=lambda cand: (
+                    sum(pair_cost(nb, cand, 1.0) for nb in nbs)
+                    - 0.25 * rem_pal[cand["palette"]]
+                    - 0.20 * rem_cat[cand["category"]]
+                ),
             )
+            rem_short_imgs.remove(best_img)
+            place_at(best_img, r, c, col_span=1, row_span=1)
 
-            eligible = [x for x in pool if can_tall or x["ratio"] != "9:16"]
-            if not eligible:
-                continue
+    # 7. Pairwise swap polish on 1x1 short images to reduce residual category/palette collisions
+    short_nodes = [n for n in placed if n["media_type"] != "video" and n["col_span"] == 1 and n["row_span"] == 1]
 
-            rem_pal = Counter(x["palette"] for x in pool)
-            rem_cat = Counter(x["category"] for x in pool)
-            must_place_tall = can_tall and rem_tall > rem_paired_slots
-            want_tall_here = can_tall and rem_tall > 0 and (paired_slots_seen % tall_stride == 0)
+    def local_cost(node: dict[str, Any]) -> float:
+        rr, cc = node["grid_row"] - 1, node["grid_col"] - 1
+        return sum(pair_cost(nb, node, 1.0) for nb in cell_neighbors_4(grid, rr, cc, 1, 1))
 
-            best_item = eligible[0]
-            best_score = float("inf")
-            for idx, cand in enumerate(eligible):
-                is_tall = cand["ratio"] == "9:16"
-                if must_place_tall and not is_tall:
-                    continue
-                if not is_tall and rem_short == 0:
-                    continue
-                sc = 0.0
-                # Direct 2D neighbors: Left, Top, plus Left-Lower if tall, and Right-Top diagonal
-                sc += pair_cost(grid[r][c - 1] if c > 0 else None, cand, 1.0)
-                sc += pair_cost(grid[r - 1][c] if r > 0 else None, cand, 1.0)
-                if is_tall and c > 0:
-                    sc += pair_cost(grid[r + 1][c - 1], cand, 0.9)
-                if r > 0 and c > 0:
-                    sc += pair_cost(grid[r - 1][c - 1], cand, 0.35)
-                if r > 0 and c + 1 < cols:
-                    sc += pair_cost(grid[r - 1][c + 1], cand, 0.25)
+    for _ in range(5):
+        improved = False
+        for i in range(len(short_nodes)):
+            for j in range(i + 1, len(short_nodes)):
+                a, b = short_nodes[i], short_nodes[j]
+                ar, ac = a["grid_row"] - 1, a["grid_col"] - 1
+                br, bc = b["grid_row"] - 1, b["grid_col"] - 1
+                before = local_cost(a) + local_cost(b)
+                grid[ar][ac], grid[br][bc] = b, a
+                a["grid_row"], a["grid_col"], b["grid_row"], b["grid_col"] = br + 1, bc + 1, ar + 1, ac + 1
+                after = local_cost(a) + local_cost(b)
+                if after + 1e-6 < before:
+                    improved = True
+                else:
+                    grid[ar][ac], grid[br][bc] = a, b
+                    a["grid_row"], a["grid_col"], b["grid_row"], b["grid_col"] = ar + 1, ac + 1, br + 1, bc + 1
+        if not improved:
+            break
 
-                # Balance tall cards across the grid rather than bunching or leaving zero gaps
-                if want_tall_here and is_tall:
-                    sc -= 4.0
-                elif not want_tall_here and is_tall and not must_place_tall:
-                    sc += 2.5
-
-                # Scarcity balancing to avoid tail pileups
-                sc -= 0.25 * rem_pal[cand["palette"]] + 0.20 * rem_cat[cand["category"]]
-                sc += idx * 1e-4
-
-                if sc < best_score:
-                    best_score = sc
-                    best_item = cand
-
-            pool.remove(best_item)
-            span = 2 if best_item["ratio"] == "9:16" and can_tall else 1
-            grid[r][c] = best_item
-            if span == 2:
-                grid[r + 1][c] = best_item
-            item_copy = dict(best_item)
-            item_copy["page"] = page_num
-            item_copy["grid_cols"] = cols
-            item_copy["grid_rows"] = rows
-            item_copy["grid_col"] = c + 1
-            item_copy["grid_row"] = r + 1
-            item_copy["col_span"] = 1
-            item_copy["row_span"] = span
-            placed.append(item_copy)
-
-            if r in paired_row_starts:
-                paired_slots_seen += 1
-
-    # Expand trailing 1x1 card(s) on rows with trailing empty cells so the 2D grid has 0 holes
+    # Safety: if any isolated edge cell still somehow remained empty, expand adjacent 1x1 neighbor
     for r in range(rows):
-        empty_cols = [c for c in range(cols) if grid[r][c] is None]
-        if not empty_cols:
-            continue
-        # Find the last 1x1 placed item on row r adjacent to the empty slot(s)
-        for item_copy in reversed(placed):
-            if item_copy["grid_row"] == r + 1 and item_copy["row_span"] == 1:
-                c_end = item_copy["grid_col"] - 1 + item_copy["col_span"]
-                if c_end < cols and grid[r][c_end] is None:
-                    extra = 0
-                    while c_end + extra < cols and grid[r][c_end + extra] is None:
-                        grid[r][c_end + extra] = item_copy
-                        extra += 1
-                    item_copy["col_span"] += extra
-                    if len([c for c in range(cols) if grid[r][c] is None]) == 0:
-                        break
+        for c in range(cols):
+            if grid[r][c] is None and c > 0:
+                left = grid[r][c - 1]
+                if left is not None and left["row_span"] == 1 and left["grid_col"] - 1 + left["col_span"] == c:
+                    left["col_span"] += 1
+                    grid[r][c] = left
 
+    placed.sort(key=lambda x: (x["grid_row"], x["grid_col"]))
     return placed
 
 
@@ -527,16 +696,36 @@ def discover_manifests(
     return images_manifest, video_plan
 
 
+def resolve_web_prefix(out_dir: Path, site_root: Path | None, explicit_prefix: str | None) -> str:
+    if explicit_prefix is not None:
+        return explicit_prefix.strip("/")
+    if site_root is not None:
+        try:
+            return out_dir.resolve().relative_to(site_root.resolve()).as_posix().strip("/")
+        except ValueError:
+            pass
+    if not out_dir.is_absolute():
+        return out_dir.as_posix().strip("/")
+    parts = out_dir.parts
+    if "assets" in parts:
+        idx = len(parts) - 1 - parts[::-1].index("assets")
+        return "/".join(parts[idx:]).strip("/")
+    return out_dir.name
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="QA-gate, package & 2D-interleave flywheel outputs into immersive-bay.")
     p.add_argument("--images-manifest", type=Path, help="Path to flywheel delivery/manifest.json or images/manifest.json")
     p.add_argument("--video-plan", type=Path, help="Path to flywheel video/media-plan.json")
     p.add_argument("--flywheel-root", type=Path, help="Base directory for relative paths & auto-discovery")
     p.add_argument("--out-dir", type=Path, default=Path("assets/ad-creatives"), help="Destination asset folder")
+    p.add_argument("--site-root", type=Path, help="Proposal site root for computing web-relative asset URLs when --out-dir is absolute")
+    p.add_argument("--web-prefix", type=str, help="Explicit web URL prefix for src/poster in creatives.json")
     p.add_argument("--expected-images", type=int, default=48, help="Expected image masters (default 48)")
-    p.add_argument("--expected-videos", type=int, default=4, help="Minimum expected videos (default 4)")
+    p.add_argument("--expected-videos", type=int, default=4, help="Minimum expected AI video masters (default 4; source edits counted separately)")
     p.add_argument("--copy-only", action="store_true", help="Copy files directly without transcoding")
     p.add_argument("--skip-generation-gate", action="store_true", help="Allow legacy/demo items lacking generation logs")
+    p.add_argument("--fail-on-empty", action="store_true", help="Exit non-zero if 0 QA-passed items exist (still writes creatives.json with gaps)")
     args = p.parse_args()
 
     strict_gate = not args.skip_generation_gate
@@ -584,55 +773,100 @@ def main() -> None:
             "suggestion": "在并行飞轮分支生成静态广告并输出 delivery/manifest.json 后，重跑 mix_ad_creatives.py 入站。",
         })
 
-    # 2. Video branch
+    # 2. Video branch (AI master quota strictly separated from source_video_edit)
+    passed_ai_vid = 0
+    passed_source_vid = 0
     if video_plan and video_plan.is_file():
         vdata = json.loads(video_plan.read_text(encoding="utf-8"))
         vbranch = vdata.get("video_branch", {}) if isinstance(vdata, dict) else {}
         rows = vbranch.get("items", []) if isinstance(vbranch, dict) else []
-        exp_vid = int(vbranch.get("expected_count", args.expected_videos)) if isinstance(vbranch, dict) else args.expected_videos
+        exp_ai_vid = int(vbranch.get("expected_ai_count", vbranch.get("expected_count", args.expected_videos))) if isinstance(vbranch, dict) else args.expected_videos
         base = args.flywheel_root or (video_plan.parent.parent if video_plan.parent.name == "video" else video_plan.parent)
-        passed_vid = 0
         rejected_vid: list[str] = []
+        rejected_ai_vid: list[str] = []
         for idx, r in enumerate(rows, 1):
             norm, err = validate_video_item(r, idx, base, ff, strict_gate)
             if norm:
                 items.append(norm)
-                passed_vid += 1
+                if norm.get("production_method") == "ai_video_generation":
+                    passed_ai_vid += 1
+                else:
+                    passed_source_vid += 1
             elif err:
                 rejected_vid.append(err)
+                pm = str(r.get("production_method") or "").strip().lower()
+                if pm in {"", "ai_video_generation"}:
+                    rejected_ai_vid.append(err)
 
         vstatus = str(vbranch.get("status", "")).lower() if isinstance(vbranch, dict) else ""
         vreason = vbranch.get("reason") if isinstance(vbranch, dict) else None
         vsug = vbranch.get("suggestion") if isinstance(vbranch, dict) else None
-        missing_vid = max(len(rejected_vid), exp_vid - passed_vid)
-        if missing_vid > 0 or vstatus in {"blocked", "blocked_video", "partial", "pending", "pending_inventory"} or vreason:
+        missing_ai_vid = max(0, exp_ai_vid - passed_ai_vid)
+        total_missing_vid = max(missing_ai_vid, len(rejected_vid))
+        if total_missing_vid > 0 or vstatus in {"blocked", "blocked_video", "partial", "pending", "pending_inventory"} or vreason:
+            auto_reason = (
+                f"已通过 {passed_source_vid} 条源片剪辑（不抵扣 AI 配额），AI 视频仅 {passed_ai_vid}/{exp_ai_vid} 条（缺 {missing_ai_vid} 条）"
+                if (passed_source_vid > 0 and missing_ai_vid > 0 and not rejected_vid)
+                else (
+                    f"{len(rejected_vid)} 条视频未通过 QA/清单门禁，AI 视频尚缺 {missing_ai_vid} 条"
+                    if rejected_vid
+                    else f"距目标 {exp_ai_vid} 条 AI 视频尚缺 {missing_ai_vid} 条"
+                )
+            )
             gaps.append({
                 "branch": "video_branch",
-                "missing_count": max(missing_vid, 1 if vstatus in {"blocked", "blocked_video", "pending_inventory"} else 0),
-                "reason": vreason or (f"{len(rejected_vid)} 条未通过音画/解码 QA 门禁，尚缺 {max(0, exp_vid - passed_vid)} 条" if rejected_vid else f"距目标 {exp_vid} 条视频尚缺 {missing_vid} 条"),
-                "suggestion": vsug or "待浏览器 Google Flow 或剪辑工具恢复额度并补齐 ffmpeg + 九宫格 QA 后，重跑 mix_ad_creatives.py 入站。",
+                "missing_count": max(total_missing_vid, 1 if vstatus in {"blocked", "blocked_video", "pending_inventory"} else 0),
+                "ai_expected": exp_ai_vid,
+                "ai_passed": passed_ai_vid,
+                "source_passed": passed_source_vid,
+                "reason": vreason or auto_reason,
+                "suggestion": vsug or "待浏览器 Google Flow 或剪辑工具补齐 4–8 条 AI 母版并通过 ffmpeg/尺寸/帧率/时长/SHA-256 QA 后，重跑 mix_ad_creatives.py 入站。",
                 "rejected_details": rejected_vid[:8],
             })
     else:
         gaps.append({
             "branch": "video_branch",
             "missing_count": args.expected_videos,
+            "ai_expected": args.expected_videos,
+            "ai_passed": 0,
+            "source_passed": 0,
             "reason": "未找到飞轮视频清单（video/media-plan.json），AI 投广视频分支尚未交付",
-            "suggestion": "在并行飞轮分支生成 4 类 AI 投广视频并完成 ffmpeg 解码与九宫格 QA 后，重跑 mix_ad_creatives.py 入站。",
+            "suggestion": "在并行飞轮分支生成 4 类 AI 投广视频并完成 ffmpeg 解码、九宫格与清单校验后，重跑 mix_ad_creatives.py 入站。",
         })
 
+    out_dir = args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Remove previous numbered outputs so stale assets never persist on empty/partial re-runs
+    for old_f in out_dir.iterdir():
+        if old_f.is_file() and re.match(r"^\d+_", old_f.name):
+            old_f.unlink()
+
     if not items:
-        raise SystemExit(
-            "No QA-passed images or videos found. Gaps: " + json.dumps(gaps, ensure_ascii=False)
-        )
+        payload = {
+            "counts": {
+                "total": 0,
+                "images": 0,
+                "videos": 0,
+                "ai_videos": 0,
+                "source_videos": 0,
+                "page_1": 0,
+                "page_2": 0,
+            },
+            "gaps": gaps,
+            "items": [],
+        }
+        manifest_out = out_dir / "creatives.json"
+        manifest_out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps({"manifest": manifest_out.as_posix(), **payload["counts"], "gaps": len(gaps)}, ensure_ascii=False))
+        if args.fail_on_empty:
+            raise SystemExit(2)
+        return
 
     p1_raw, p2_raw = split_pages_balanced(items)
     p1_placed = solve_page_2d(p1_raw, page_num=1)
     p2_placed = solve_page_2d(p2_raw, page_num=2)
     ordered = p1_placed + p2_placed
-
-    out_dir = args.out_dir
-    out_dir.mkdir(parents=True, exist_ok=True)
+    web_prefix = resolve_web_prefix(out_dir, args.site_root, args.web_prefix)
 
     exported: list[dict[str, Any]] = []
     for seq, it in enumerate(ordered, 1):
@@ -665,7 +899,7 @@ def main() -> None:
             else:
                 w, h = optimize_image(src, dst)
             base_entry.update({
-                "src": f"{out_dir.as_posix().rstrip('/')}/{dst.name}",
+                "src": f"{web_prefix}/{dst.name}" if web_prefix else dst.name,
                 "width": w,
                 "height": h,
                 "sha256": file_sha256(dst),
@@ -675,8 +909,8 @@ def main() -> None:
             dst_poster = out_dir / f"{seq:02d}_{safe_id}_poster.webp"
             optimize_video(src, dst_mp4, dst_poster, ff, args.copy_only)
             base_entry.update({
-                "src": f"{out_dir.as_posix().rstrip('/')}/{dst_mp4.name}",
-                "poster": f"{out_dir.as_posix().rstrip('/')}/{dst_poster.name}" if dst_poster.is_file() else None,
+                "src": f"{web_prefix}/{dst_mp4.name}" if web_prefix else dst_mp4.name,
+                "poster": (f"{web_prefix}/{dst_poster.name}" if web_prefix else dst_poster.name) if dst_poster.is_file() else None,
                 "width": it["width"],
                 "height": it["height"],
                 "sha256": file_sha256(dst_mp4),
@@ -688,6 +922,8 @@ def main() -> None:
             "total": len(exported),
             "images": sum(1 for x in exported if x["media_type"] == "image"),
             "videos": sum(1 for x in exported if x["media_type"] == "video"),
+            "ai_videos": passed_ai_vid,
+            "source_videos": passed_source_vid,
             "page_1": len(p1_placed),
             "page_2": len(p2_placed),
         },
