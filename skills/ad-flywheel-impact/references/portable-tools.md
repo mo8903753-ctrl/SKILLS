@@ -8,7 +8,7 @@
 |浏览器自动化|网页/Figma UI操作|当前环境默认浏览器工具（隔离会话/已登录态）|未安装或启动失败先说明，再按宿主能力回退|
 |Figma写入|实际素材库|用户自己的文件权限或连接器授权|输出待入库，不称已交付|
 |lark-cli|读取飞书资料|已安装CLI+当前用户授权|用当前授权资料或允许的浏览器读取|
-|ffmpeg|TVC准确取帧|可用解码器|不要伪造原片帧或时间|
+|ffmpeg / Pillow|TVC取帧、外框合成、九宫格QA、图片WebP压缩|Python3（`scripts/ensure_video_tools.py`、`render_video_frame.py` 与 `mix_ad_creatives.py` 缺失时自动 `pip` 安装 `imageio-ffmpeg` / `Pillow`）|若离线且系统无 `ffmpeg`/网络，明确报错阻塞而不伪造帧或时长|
 |Meta Marketing API|真实广告数据|官方API授权|无指标就做探索，禁止浏览器进账户后台|
 
 support-skills 的文档快照安装后按需加载。当前宿主已有更新的同名skill时优先保留并遵守宿主约束；不要覆盖运行时系统工具要求。核心与支持文档冲突时，当前用户/系统要求优先。

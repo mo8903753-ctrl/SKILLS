@@ -47,7 +47,7 @@ metadata:
 - 生图前：读 [真实场景、TVC、简洁版与同版式](references/production-modes.md) 和 [日语及小改图规则](references/localization-revisions.md)。
 - 用户说“像 PONGBOT 这次”：读 [PONGBOT 完整案例说明](examples/pongbot/CASE.md)，实际看对应图；案例是参考与历史快照，不是当前项目商业条件。
 - 入库与中断续作：读 [可移植交付与恢复](references/portable-delivery.md)。
-- 制作 AI 投广视频：必读 [AI 投广视频制作、内容与外框复刻规范](references/ai-video-production.md)、可执行外框脚本 [scripts/render_video_frame.py](scripts/render_video_frame.py)、3 套脱敏外框蓝图（[templates/video-frames/](templates/video-frames/)）及 3 套换牌对照成片样例（[examples/video-frames/](examples/video-frames/)）。
+- 制作 AI 投广视频：先自动检测/安装本地工具 `python3 scripts/ensure_video_tools.py`（若缺 `Pillow`、`ffmpeg`/`imageio-ffmpeg`，会自动以用户态 `pip` 补齐；加 `--with-tts` 可按需补装 `edge-tts`；[scripts/render_video_frame.py](scripts/render_video_frame.py) 运行时也会自动自检安装），并必读 [AI 投广视频制作、内容与外框复刻规范](references/ai-video-production.md)、3 套脱敏外框蓝图（[templates/video-frames/](templates/video-frames/)）及 3 套换牌对照成片样例（[examples/video-frames/](examples/video-frames/)）。
 - 安装后执行 [能力与行为验收](references/acceptance-tests.md)。图片编辑、Figma 写入和账户访问能力必须由宿主提供，安装文本技能不会创造工具。
 
 ## 固定范例库（制作前必读）

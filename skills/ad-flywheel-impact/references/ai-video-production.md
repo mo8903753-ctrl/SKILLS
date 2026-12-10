@@ -107,6 +107,9 @@
 
 ## 七、畸变处理、后期合成与 QA 门禁
 
+### 0. 本地工具自检与自动安装（免手动配置环境）
+- 执行任何 AI 视频外框叠加、响度标准化（`-16 LUFS`）、`ffmpeg` 解码质检或九宫格抽帧前，先运行 `python3 scripts/ensure_video_tools.py`（或直接运行 `scripts/render_video_frame.py` 自动触发）：若本地缺失 `Pillow` 或系统未安装 `ffmpeg`，脚本将自动在用户态安装 `Pillow` 与自带 `ffmpeg` 二进制的 `imageio-ffmpeg`（如需本地配音合成可传 `--with-tts` 自动补装 `edge-tts`；仅在离线/禁装环境可传 `--no-auto-install` 关闭）。
+
 ### 1. 畸变处理与加速交付（Hybrid Pipeline）
 - **局部微瑕允许裁修**：出现轻微局部穿帮（如手部边缘、出水口、尾部形变）时，允许按固定时间戳截断（在 morph 发生前切走）、安全裁切遮蔽或末帧静延（`tpad=stop_mode=clone`）。
 - **核心畸变严禁交付**：凡产品主体轮廓、机身 Logo 或核心操作机构发生明显畸变，**必须重生成或改回真实静态图/实拍片段替代，严禁带病交付**。
@@ -125,5 +128,5 @@
 - `asset_path`、`sha256`、`width`、`height`、`fps`、`duration_seconds`、`has_audio`、`copy_sources`
 
 ### 3. 交付前硬性 QA 门禁
-1. **技术解码必检**：执行 `ffmpeg -v error -i <成片.mp4> -f null -`，必须**零报错解码**，且核验分辨率、帧率、音频流存在与响度标准。
+1. **技术解码与清单真值必检**：执行 `ffmpeg -v error -i <成片.mp4> -f null -`，必须**零报错解码**，且清单中填写的 `width`/`height`、`fps`（误差 ≤ 0.5 fps）、`duration_seconds`（短片误差 ≤ 0.25s）、`sha256` 及音频流存在与响度标准必须与实际成片完全一致；严禁拿同一文件或同一母版（重复 `creative_id` / `master_id` / `sha256`）充数。
 2. **像素级抽帧审片**：必须导出并**实际逐张查看**：首帧（`t=0s`）、前 3 秒、镜头转场处、结尾帧，以及 **3×3 九宫格抽帧总览图**（记录在 `qa_sheet_path`）；核对产品保真、外框替换彻底、同屏折扣不重复、字幕无截断且不遮挡人脸与产品。

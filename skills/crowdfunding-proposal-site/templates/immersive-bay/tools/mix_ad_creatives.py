@@ -26,11 +26,15 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
+import importlib.util
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -44,10 +48,36 @@ PASSED_QA_STATES = {
 }
 
 
-def resolve_ffmpeg() -> str | None:
+def _pip_install_pkg(pip_name: str) -> bool:
+    in_venv = hasattr(sys, "real_prefix") or (hasattr(sys, "base_prefix") and sys.base_prefix != sys.prefix)
+    cmds = [[sys.executable, "-m", "pip", "install", "--quiet", pip_name]]
+    if not in_venv:
+        cmds = [
+            [sys.executable, "-m", "pip", "install", "--quiet", "--user", pip_name],
+            *cmds,
+            [sys.executable, "-m", "pip", "install", "--quiet", "--user", "--break-system-packages", pip_name],
+        ]
+    for cmd in cmds:
+        if subprocess.run(cmd, capture_output=True, text=True).returncode == 0:
+            importlib.invalidate_caches()
+            return True
+    return False
+
+
+def ensure_pillow(auto_install: bool = True) -> None:
+    if importlib.util.find_spec("PIL") is not None:
+        return
+    if auto_install and _pip_install_pkg("Pillow") and importlib.util.find_spec("PIL") is not None:
+        return
+    raise RuntimeError("Pillow (PIL) is required for image optimization; run `pip install Pillow`.")
+
+
+def resolve_ffmpeg(auto_install: bool = True) -> str | None:
     ff = shutil.which("ffmpeg")
     if ff:
         return ff
+    if importlib.util.find_spec("imageio_ffmpeg") is None and auto_install:
+        _pip_install_pkg("imageio-ffmpeg")
     try:
         import imageio_ffmpeg  # type: ignore
 
@@ -233,6 +263,8 @@ def validate_image_item(
     return (
         {
             "id": ident,
+            "master_id": str(raw.get("master_id") or "").strip() or None,
+            "source_sha256": digest,
             "media_type": "image",
             "category": str(raw.get("category") or raw.get("track") or raw.get("line") or "image_ad"),
             "ratio": ratio,
@@ -300,8 +332,13 @@ def validate_video_item(
         if probe_meta.get("width") and probe_meta.get("height"):
             if probe_meta["width"] != w or probe_meta["height"] != h:
                 return None, f"{ident}: dimensions mismatch ({w}x{h} != {probe_meta['width']}x{probe_meta['height']})"
-        if probe_meta.get("duration_seconds") and abs(probe_meta["duration_seconds"] - dur_val) > 1.5:
-            return None, f"{ident}: duration mismatch ({dur_val}s != {probe_meta['duration_seconds']:.2f}s)"
+        if probe_meta.get("fps") and abs(probe_meta["fps"] - fps_val) > 0.5:
+            return None, f"{ident}: fps mismatch ({fps_val} != {probe_meta['fps']})"
+        if probe_meta.get("duration_seconds"):
+            probe_dur = probe_meta["duration_seconds"]
+            tol = 0.25 if probe_dur <= 30.0 else min(0.5, probe_dur * 0.02)
+            if abs(probe_dur - dur_val) > tol:
+                return None, f"{ident}: duration mismatch ({dur_val}s != {probe_dur:.2f}s, tol={tol:.2f}s)"
         if prod_method == "ai_video_generation":
             if not raw.get("platform_model") or not raw.get("frame_template"):
                 return None, f"{ident}: missing platform_model or frame_template"
@@ -315,6 +352,8 @@ def validate_video_item(
     return (
         {
             "id": ident,
+            "master_id": str(raw.get("master_id") or "").strip() or None,
+            "source_sha256": digest,
             "media_type": "video",
             "production_method": prod_method,
             "category": str(raw.get("category") or prod_method or "ai_video"),
@@ -331,7 +370,8 @@ def validate_video_item(
     )
 
 
-def optimize_image(src: Path, dst: Path, max_w: int = 960, quality: int = 84) -> tuple[int, int]:
+def optimize_image(src: Path, dst: Path, max_w: int = 960, quality: int = 84, auto_install: bool = True) -> tuple[int, int]:
+    ensure_pillow(auto_install=auto_install)
     from PIL import Image
 
     with Image.open(src) as im:
@@ -726,14 +766,38 @@ def main() -> None:
     p.add_argument("--copy-only", action="store_true", help="Copy files directly without transcoding")
     p.add_argument("--skip-generation-gate", action="store_true", help="Allow legacy/demo items lacking generation logs")
     p.add_argument("--fail-on-empty", action="store_true", help="Exit non-zero if 0 QA-passed items exist (still writes creatives.json with gaps)")
+    p.add_argument("--no-auto-install", action="store_true", help="Disable automatic pip install of Pillow/imageio-ffmpeg when missing")
     args = p.parse_args()
 
     strict_gate = not args.skip_generation_gate
-    ff = resolve_ffmpeg()
+    auto_install = not (args.no_auto_install or os.environ.get("FLYWHEEL_NO_AUTO_INSTALL") == "1")
+    ff = resolve_ffmpeg(auto_install=auto_install)
+    if not args.copy_only:
+        ensure_pillow(auto_install=auto_install)
     images_manifest, video_plan = discover_manifests(args.flywheel_root, args.images_manifest, args.video_plan)
 
     items: list[dict[str, Any]] = []
     gaps: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    seen_master_ids: set[str] = set()
+    seen_hashes: set[str] = set()
+
+    def check_dedup(norm: dict[str, Any]) -> str | None:
+        cid = norm["id"]
+        mid = norm.get("master_id")
+        h = norm.get("source_sha256")
+        if cid in seen_ids:
+            return f"{cid}: duplicate creative_id"
+        if mid and mid in seen_master_ids:
+            return f"{cid}: duplicate master_id ({mid})"
+        if h and h in seen_hashes:
+            return f"{cid}: duplicate asset file sha256 ({h[:12]})"
+        seen_ids.add(cid)
+        if mid:
+            seen_master_ids.add(mid)
+        if h:
+            seen_hashes.add(h)
+        return None
 
     # 1. Images branch
     if images_manifest and images_manifest.is_file():
@@ -746,8 +810,12 @@ def main() -> None:
         for idx, r in enumerate(rows, 1):
             norm, err = validate_image_item(r, idx, base, strict_gate)
             if norm:
-                items.append(norm)
-                passed_img += 1
+                dup_err = check_dedup(norm) if strict_gate else None
+                if dup_err:
+                    rejected_img.append(dup_err)
+                else:
+                    items.append(norm)
+                    passed_img += 1
             elif err:
                 rejected_img.append(err)
 
@@ -787,11 +855,17 @@ def main() -> None:
         for idx, r in enumerate(rows, 1):
             norm, err = validate_video_item(r, idx, base, ff, strict_gate)
             if norm:
-                items.append(norm)
-                if norm.get("production_method") == "ai_video_generation":
-                    passed_ai_vid += 1
+                dup_err = check_dedup(norm) if strict_gate else None
+                if dup_err:
+                    rejected_vid.append(dup_err)
+                    if norm.get("production_method") == "ai_video_generation":
+                        rejected_ai_vid.append(dup_err)
                 else:
-                    passed_source_vid += 1
+                    items.append(norm)
+                    if norm.get("production_method") == "ai_video_generation":
+                        passed_ai_vid += 1
+                    else:
+                        passed_source_vid += 1
             elif err:
                 rejected_vid.append(err)
                 pm = str(r.get("production_method") or "").strip().lower()
@@ -897,7 +971,7 @@ def main() -> None:
                 shutil.copy2(src, dst)
                 w, h = it["width"], it["height"]
             else:
-                w, h = optimize_image(src, dst)
+                w, h = optimize_image(src, dst, auto_install=auto_install)
             base_entry.update({
                 "src": f"{web_prefix}/{dst.name}" if web_prefix else dst.name,
                 "width": w,

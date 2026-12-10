@@ -19,12 +19,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from ensure_video_tools import ensure_ffmpeg, ensure_video_tools  # noqa: E402
+
+_NO_AUTO_INSTALL = ("--no-auto-install" in sys.argv) or (os.environ.get("FLYWHEEL_NO_AUTO_INSTALL") == "1")
+_BOOT_REPORT = ensure_video_tools(auto_install=not _NO_AUTO_INSTALL)
+if not _BOOT_REPORT["ok"]:
+    raise RuntimeError(f"Missing required local video tools: {', '.join(_BOOT_REPORT['missing_required'])}")
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
@@ -32,15 +45,10 @@ PLATFORM_LOGOS_DIR = SKILL_DIR.parent / "crowdfunding-ad-video" / "assets" / "pl
 
 
 def resolve_ffmpeg() -> str:
-    ff = shutil.which("ffmpeg")
+    ff, _ = ensure_ffmpeg(auto_install=not _NO_AUTO_INSTALL)
     if ff:
         return ff
-    try:
-        import imageio_ffmpeg  # type: ignore
-
-        return imageio_ffmpeg.get_ffmpeg_exe()
-    except Exception as exc:
-        raise RuntimeError("ffmpeg binary not found (neither on PATH nor imageio_ffmpeg)") from exc
+    raise RuntimeError("ffmpeg binary not found (neither on PATH nor imageio_ffmpeg)")
 
 
 def hex_rgba(val: str | list[int] | tuple[int, ...], alpha: int = 255) -> tuple[int, int, int, int]:
@@ -431,6 +439,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Render parameterized ad video outer frame + composited MP4 + QA sheet.")
     p.add_argument("config", type=Path, help="Path to JSON config")
     p.add_argument("--out-dir", type=Path, default=Path("out"), help="Output directory")
+    p.add_argument("--no-auto-install", action="store_true", help="Disable automatic pip install of Pillow/imageio-ffmpeg when missing")
     args = p.parse_args()
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     res = composite_video(cfg, args.config.resolve().parent, args.out_dir)
