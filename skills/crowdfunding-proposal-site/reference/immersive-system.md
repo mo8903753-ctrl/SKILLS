@@ -70,7 +70,7 @@
 | 倾斜卡片飞入 + 3D 倾斜 hover | More | `.stack` / `tilt()` |
 | Max 卡流光描边 | Oryzo "Powered by AI" | `.spec.max:before` conic-gradient + `@property --ang` |
 | 横向画廊：中心放大、两侧倾斜 | Oryzo | `.hgal` sticky + track x scrub + 按到中心距离 scale/rotate |
-| 可拖拽素材条：中心放大、吸附 | Oryzo | `#adStrip` / `initStrip` |
+| 全量铺满两页广告素材墙：图＋视频混排、多比例自适应、筛选＋灯箱（兼容 `#adStrip`） | 自研 / Oryzo | `#adWall` / `initAdWall`（`tools/mix_ad_creatives.py`） |
 | 跑马灯随滚速变速变向 | More/Lusion | `[data-mq]` |
 | 价格带坐标轴（竞品点 + 我方区间条） | 自研 | `#ladder` |
 | 配置比例对比条（KS 实际 vs 本次规划） | 自研 | `#mixbars` |

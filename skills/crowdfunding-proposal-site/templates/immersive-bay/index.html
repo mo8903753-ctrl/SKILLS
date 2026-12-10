@@ -454,21 +454,55 @@
   <p class="note rv" style="margin-top:14px">受众覆盖是投放规划区间，不代表平台历史数据。执行时通过 Meta 官方 Marketing API 读取实时预估，并按实际 CPL、Lead 质量与成交反馈收紧人群。</p>
   </div>
  </div>
- <div class="band" data-theme="ink" style="padding:20px 0 110px">
- <div class="wrap"><h3 class="sub-t sp" data-n="07.C" id="ad-creatives" data-nav="广告素材">5 组 1:1 广告素材方向</h3></div>
- <div class="strip" id="adStrip" data-cursor="DRAG">
-  <div class="strip-track">
-   <div class="adtile"><img src="assets/img/i01-2c4b71.jpg" width="1024" height="576" loading="lazy" alt="给 AI Agent 一个家"><div class="cap">给 AI Agent 一个家<span>AD 01</span></div></div>
-   <div class="adtile"><img src="assets/img/i20-c865ab.jpg" width="680" height="804" loading="lazy" alt="笔记本合上，任务继续"><div class="cap">笔记本合上，任务继续<span>AD 02</span></div></div>
-   <div class="adtile"><img src="assets/img/i21-d2c518.jpg" width="680" height="906" loading="lazy" alt="在本地完成下一条作品"><div class="cap">在本地完成下一条作品<span>AD 03</span></div></div>
-   <div class="adtile"><img src="assets/img/i22-7391e6.jpg" width="680" height="844" loading="lazy" alt="AI、数据本地化"><div class="cap">AI、数据本地化<span>AD 04</span></div></div>
-   <div class="adtile"><img src="assets/img/i23-8e5d1a.jpg" width="680" height="1149" loading="lazy" alt="从一句需求到可检查的结果"><div class="cap">从一句需求到可检查的结果<span>AD 05</span></div></div>
-  </div>
- </div>
- <p class="strip-hint">← 拖拽浏览素材 →</p>
- <div class="wrap"><p class="note rv" style="margin-top:24px">落地日文广告文案在独立执行阶段完成本地化校对；图片中的中文用于说明点击路径与素材结构。</p></div>
+ <div class="band" id="ad-creatives-band" data-theme="ink" style="padding:0">
+  <section class="adwall" id="ad-creatives" data-nav="广告素材">
+   <div class="adwall-page" data-page="1">
+    <div class="adwall-head">
+     <div>
+      <h3 class="sub-t sp" data-n="07.C" style="margin:0">全量投放素材矩阵 · 图＋视频混排</h3>
+      <p class="adwall-sub" id="adWallMeta">承接投广飞轮·震慑版全量产出 · 按形态/色系/生产线交错打乱排布</p>
+     </div>
+     <div class="adwall-ctrl">
+      <div class="adwall-tabs" role="tablist" aria-label="素材筛选">
+       <button class="aw-tab on" data-aw-filter="all" aria-pressed="true">全部 <b id="awCountAll">--</b></button>
+       <button class="aw-tab" data-aw-filter="image" aria-pressed="false">静态广告 <b id="awCountImg">--</b></button>
+       <button class="aw-tab" data-aw-filter="video" aria-pressed="false">投广视频 <b id="awCountVid">--</b></button>
+      </div>
+      <span class="adwall-pg">PAGE 01 / 02 · 100% FULL-BLEED</span>
+     </div>
+    </div>
+    <div class="adwall-grid" id="adGrid1"></div>
+   </div>
+   <div class="adwall-page" data-page="2">
+    <div class="adwall-head adwall-head--sub">
+     <span class="adwall-pg">AD FLYWHEEL MATRIX · PAGE 02 / 02</span>
+     <p class="adwall-gap" id="adGapNote" hidden></p>
+     <span class="adwall-hint">点击任意卡片放大查看原图或带声播放视频 · 顺序已防相邻重复</span>
+    </div>
+    <div class="adwall-grid" id="adGrid2"></div>
+   </div>
+   <script id="adCreativesSeed" type="application/json">
+   {
+     "counts": { "total": 5, "images": 5, "videos": 0, "page_1": 5, "page_2": 0 },
+     "gaps": [],
+     "items": [
+       { "seq": 1, "id": "DEMO_01", "media_type": "image", "category": "竞品拆解", "ratio": "1:1", "palette": "dark", "title": "给 AI Agent 一个家", "tag": "Demo · 静态图", "src": "assets/img/i01-2c4b71.jpg", "page": 1 },
+       { "seq": 2, "id": "DEMO_02", "media_type": "image", "category": "生活场景", "ratio": "1:1", "palette": "light", "title": "笔记本合上，任务继续", "tag": "Demo · 静态图", "src": "assets/img/i20-c865ab.jpg", "page": 1 },
+       { "seq": 3, "id": "DEMO_03", "media_type": "image", "category": "卖点证明", "ratio": "1:1", "palette": "vivid", "title": "在本地完成下一条作品", "tag": "Demo · 静态图", "src": "assets/img/i21-d2c518.jpg", "page": 1 },
+       { "seq": 4, "id": "DEMO_04", "media_type": "image", "category": "对比说服", "ratio": "1:1", "palette": "brand", "title": "AI、数据本地化", "tag": "Demo · 静态图", "src": "assets/img/i22-7391e6.jpg", "page": 1 },
+       { "seq": 5, "id": "DEMO_05", "media_type": "image", "category": "纯视觉", "ratio": "1:1", "palette": "neutral", "title": "从一句需求到可检查的结果", "tag": "Demo · 静态图", "src": "assets/img/i23-8e5d1a.jpg", "page": 1 }
+     ]
+   }
+   </script>
+  </section>
  </div>
 </section>
+
+<div id="adLightbox" class="adlb" hidden role="dialog" aria-modal="true" aria-label="广告素材预览">
+ <button type="button" class="adlb-close" id="adLbClose" aria-label="关闭预览">×</button>
+ <div class="adlb-stage" id="adLbStage"></div>
+ <div class="adlb-meta" id="adLbMeta"></div>
+</div>
 
 <!-- ============ DRIVE 05 ============ -->
 <section id="d5" class="scene intro" data-scene="drive" data-drive="5" data-cursor="OPEN">
@@ -510,7 +544,7 @@
   <div class="tl2" id="tl2"><span class="tlfill"></span>
    <div class="tl2-ph">筹备期 · 4 周<small>2026.11.09 — 2026.12.06</small></div>
    <div class="tl2-wk l"><div class="card"><div class="wk">11 月第 2 周</div><h5>策略与卖点锁定</h5><p>主推 Max、三款同步上线、目标双档与定价对齐，启动素材授权。</p></div><span class="dot"></span></div>
-   <div class="tl2-wk r"><div class="card"><div class="wk">11 月第 3 周</div><h5>内容生产</h5><p>主视觉、实机演示、页面结构与 5 组广告素材方向同步推进。</p></div><span class="dot"></span></div>
+   <div class="tl2-wk r"><div class="card"><div class="wk">11 月第 3 周</div><h5>内容生产</h5><p>主视觉、实机演示、页面结构与全量投广图文及 AI 视频同步推进。</p></div><span class="dot"></span></div>
    <div class="tl2-wk l"><div class="card"><div class="wk">11 月第 4 周</div><h5>KOL 档期与样机</h5><p>候选报价与档期锁定，$500K / $1M 分别备货 7 / 10 台评测样机。</p></div><span class="dot"></span></div>
    <div class="tl2-wk r"><div class="card"><div class="wk">11 月第 5 周</div><h5>转化资产就位</h5><p>预热页、平台预约、邮件序列与转化追踪完成联调。</p></div><span class="dot"></span></div>
    <div class="tl2-ph teal">预热期 · 30 天<small>2026.12.22 — 2027.01.20</small></div>

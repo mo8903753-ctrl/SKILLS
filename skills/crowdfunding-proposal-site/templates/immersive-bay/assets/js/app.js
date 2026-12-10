@@ -701,7 +701,7 @@ const gcat = t => ({ cat: t }), grow = (name, cells) => ({ name, cells });
 const GANTT_ROWS = [
   gcat('关键节点'), grow('预热正式开始（2026.12.22）', { 8: 'ms' }), grow('众筹正式上线（2027.01.21）', { 10: 'ms' }), grow('60 天档期结束（2027.03.22）', { 19: 'ms' }), grow('发货期启动（2027 年 4 月第 4 周）', { 24: 'ms' }),
   gcat('必备前置 · 品牌方'), grow('产品素材与本地化授权提供', span(0, 1, 'on')), grow('评测样机备货（7 / 10 台）', span(1, 3, 'on')),
-  gcat('筹备期 · 4 周'), grow('策略、时间表与卖点对齐', { 0: 'on' }), grow('三款配置 Reward 结构确认', { 1: 'on' }), grow('实机演示与页面主视觉', span(1, 2, 'on')), grow('5 组 1:1 广告素材方向', { 2: 'on' }), grow('预热页与平台预约路径', span(2, 3, 'on')), grow('邮件序列与转化追踪校验', { 3: 'on' }), grow('KOL 名单确认与档期锁定', span(1, 3, 'on')),
+  gcat('筹备期 · 4 周'), grow('策略、时间表与卖点对齐', { 0: 'on' }), grow('三款配置 Reward 结构确认', { 1: 'on' }), grow('实机演示与页面主视觉', span(1, 2, 'on')), grow('全量投广素材矩阵（图文＋AI视频）', { 2: 'on' }), grow('预热页与平台预约路径', span(2, 3, 'on')), grow('邮件序列与转化追踪校验', { 3: 'on' }), grow('KOL 名单确认与档期锁定', span(1, 3, 'on')),
   gcat('预热期 · 30 天'), grow('预热广告启动与 CPL 校准', { 8: 'pre' }), grow('素材 A/B 轮换与扩量', span(8, 9, 'pre')), grow('平台预约与 LINE 内容运营', span(8, 9, 'pre')), grow('评测样机寄送至 KOL', span(5, 6, 'pre')), grow('KOL 提纲与预热内容', span(8, 9, 'pre')), grow('PR TIMES 通稿排期', span(8, 9, 'pre')), grow('众筹页面制作与优化', span(8, 9, 'pre')), grow('上线前邮件（一周 / 48h / 24h）', span(9, 10, 'pre')), grow('页面与 Reward 最终确认', { 9: 'pre' }),
   gcat('众筹期 · 60 天'), grow('KOL 评测解禁与分批释放', span(10, 13, 'camp')), grow('上线期广告投放与再营销', span(10, 19, 'camp')), grow('项目上线与首 72h 冲刺', { 10: 'camp' }), grow('首日流量与转化分析', { 10: 'camp' }), grow('每周复盘与预算再分配', span(10, 19, 'camp')), grow('PR TIMES 通稿与线下展示', span(10, 12, 'camp')), grow('早鸟同价加开', { 14: 'camp' }), grow('结束前邮件与 LINE 冲刺', { 19: 'camp' }), grow('项目结束与 Update 发布', { 19: 'camp' }),
   gcat('发货期'), grow('订单整理与地址收集', { 24: 'ship' }), grow('发货通知与生产排期确认', { 24: 'ship' })
@@ -790,10 +790,141 @@ function initStrip() {
   });
 }
 
+function initAdWall() {
+  const root = $('#ad-creatives'); if (!root) return;
+  const g1 = $('#adGrid1', root), g2 = $('#adGrid2', root);
+  const p2El = $('.adwall-page[data-page="2"]', root);
+  const gapEl = $('#adGapNote', root);
+  const lb = $('#adLightbox'), lbStage = $('#adLbStage'), lbMeta = $('#adLbMeta'), lbClose = $('#adLbClose');
+  let payload = null;
+  try { payload = JSON.parse($('#adCreativesSeed', root)?.textContent || '{}'); } catch {}
+
+  function openLightbox(item) {
+    if (!lb || !lbStage) return;
+    lbStage.innerHTML = '';
+    if (item.media_type === 'video') {
+      const v = document.createElement('video');
+      v.src = item.src;
+      if (item.poster) v.poster = item.poster;
+      v.controls = true; v.autoplay = true; v.playsInline = true; v.loop = true;
+      lbStage.appendChild(v);
+    } else {
+      const img = document.createElement('img');
+      img.src = item.src; img.alt = item.title || '';
+      lbStage.appendChild(img);
+    }
+    if (lbMeta) lbMeta.textContent = `${item.id || ''} · ${item.tag || item.category || ''} · ${item.ratio || '1:1'} · ${item.title || ''}`;
+    lb.hidden = false;
+  }
+  function closeLightbox() {
+    if (!lb) return;
+    const v = lbStage?.querySelector('video');
+    if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+    lb.hidden = true;
+  }
+  lbClose?.addEventListener('click', closeLightbox);
+  lb?.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lb && !lb.hidden) closeLightbox(); });
+
+  function gridFit(list) {
+    const units = list.reduce((s, it) => s + (it.ratio === '9:16' ? 2 : 1), 0);
+    const hasTall = list.some(it => it.ratio === '9:16');
+    if (units <= 8) return [Math.max(2, hasTall ? Math.ceil(units / 2) : units), hasTall ? 2 : 1];
+    if (units <= 16) return [4, 4];
+    if (units <= 24) return [6, 4];
+    if (units <= 32) return [8, 4];
+    return [Math.ceil(units / 4), 4];
+  }
+
+  function makeCard(it) {
+    const card = document.createElement('div');
+    card.className = 'adwall-card' + (it.ratio === '9:16' ? ' adwall-card--tall' : '');
+    if (it.media_type === 'video') {
+      const v = document.createElement('video');
+      v.src = it.src;
+      if (it.poster) v.poster = it.poster;
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      card.appendChild(v);
+      card.addEventListener('mouseenter', () => { v.play().catch(() => {}); });
+      card.addEventListener('mouseleave', () => { v.pause(); });
+    } else {
+      const img = document.createElement('img');
+      img.src = it.src; img.loading = 'lazy'; img.alt = it.title || '';
+      card.appendChild(img);
+    }
+    const badge = document.createElement('span');
+    badge.className = 'adwall-badge' + (it.media_type === 'video' ? ' adwall-badge--vid' : '');
+    badge.textContent = (it.media_type === 'video' ? 'VIDEO' : 'AD') + ' · ' + (it.ratio || '1:1');
+    const cap = document.createElement('div');
+    cap.className = 'adwall-cap';
+    cap.innerHTML = `<b>${it.title || it.id || ''}</b><span>${it.tag || ''}</span>`;
+    card.append(badge, cap);
+    card.addEventListener('click', () => openLightbox(it));
+    return card;
+  }
+
+  function render(filter = 'all') {
+    const all = (payload && payload.items) ? payload.items : [];
+    const list = filter === 'all' ? all : all.filter(x => x.media_type === filter);
+    $('#awCountAll', root).textContent = String(all.length);
+    $('#awCountImg', root).textContent = String(all.filter(x => x.media_type === 'image').length);
+    $('#awCountVid', root).textContent = String(all.filter(x => x.media_type === 'video').length);
+
+    let l1 = [], l2 = [];
+    if (filter === 'all' && list.some(x => x.page === 2)) {
+      l1 = list.filter(x => x.page !== 2);
+      l2 = list.filter(x => x.page === 2);
+    } else if (list.length > 16) {
+      const mid = Math.ceil(list.length / 2);
+      l1 = list.slice(0, mid); l2 = list.slice(mid);
+    } else {
+      l1 = list; l2 = [];
+    }
+
+    const [c1, r1] = gridFit(l1);
+    g1.style.setProperty('--aw-cols', String(c1));
+    g1.style.setProperty('--aw-rows', String(r1));
+    g1.innerHTML = ''; l1.forEach(it => g1.appendChild(makeCard(it)));
+
+    if (p2El) p2El.hidden = l2.length === 0;
+    if (l2.length) {
+      const [c2, r2] = gridFit(l2);
+      g2.style.setProperty('--aw-cols', String(c2));
+      g2.style.setProperty('--aw-rows', String(r2));
+      g2.innerHTML = ''; l2.forEach(it => g2.appendChild(makeCard(it)));
+    } else {
+      g2.innerHTML = '';
+    }
+
+    const gaps = (payload && payload.gaps) ? payload.gaps : [];
+    if (gapEl) {
+      if (gaps.length) {
+        gapEl.hidden = false;
+        gapEl.textContent = '缺口提醒：' + gaps.map(g => `${g.branch || '分支'} 缺 ${g.missing_count || '?'} 项（${g.reason || ''}）`).join('；');
+      } else {
+        gapEl.hidden = true;
+      }
+    }
+  }
+
+  $$('[data-aw-filter]', root).forEach(btn => btn.addEventListener('click', () => {
+    $$('[data-aw-filter]', root).forEach(b => { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    render(btn.dataset.awFilter);
+  }));
+
+  render('all');
+  const manifestUrl = root.dataset.manifest;
+  if (manifestUrl) {
+    fetch(manifestUrl).then(r => r.ok ? r.json() : null).then(data => {
+      if (data && Array.isArray(data.items) && data.items.length) { payload = data; render('all'); ScrollTrigger?.refresh?.(); }
+    }).catch(() => {});
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* boot                                                                */
 /* ------------------------------------------------------------------ */
-renderGantt(); renderRhythm(); initBudget(); initWaterfall(); initStrip();
+renderGantt(); renderRhythm(); initBudget(); initWaterfall(); initStrip(); initAdWall();
 
 function heroIn() {
   const h1 = $('#hero h1');
