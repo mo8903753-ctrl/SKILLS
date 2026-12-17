@@ -10,7 +10,7 @@ Outputs:
   - wix/host.html                       (single-element Wix 980px host test fixture with 3 large 680px external forms)
   - wix/host-split.html                 (4-section Wix split test fixture with part=a/b/c/d)
 """
-import os
+import os, subprocess, sys
 import json
 import re
 
@@ -65,10 +65,10 @@ for label, fname, check_expr in vendor_files:
         f"  }}"
     )
 
-tpl_src = read(os.path.join(SRC, "template.js"))
-media_keys = sorted(set(re.findall(r"A\('([^']+)'\)", tpl_src)))
+media_keys = json.loads(subprocess.check_output(["node",os.path.join(ROOT,"scripts","manifest.mjs")]))
+production = "--production" in sys.argv
 missing = [k for k in media_keys if not os.path.exists(os.path.join(ASSETS, k))]
-if missing and not os.environ.get("SW_SKIP_ASSET_CHECK"):
+if missing and (production or not os.environ.get("SW_SKIP_ASSET_CHECK")):
     raise SystemExit(f"Missing assets (set SW_SKIP_ASSET_CHECK=1 to build anyway): {missing}")
 media_keys.sort()
 
@@ -120,12 +120,17 @@ def make_bundle(asset_map_dict, fallback_prefix, banner_note):
 """
 
 
-prod_bundle = make_bundle(prod_map, "assets/", "Production / Self-Contained")
+if production:
+    unmapped = [k for k in media_keys if not re.match(r"^https://[^/]+/",prod_map.get(k,""))]
+    if unmapped:
+        raise SystemExit(f"Incomplete production map: {unmapped}")
+    prod_bundle = make_bundle({k:prod_map[k] for k in media_keys}, "", "Historical reference only")
 local_bundle = make_bundle({}, "../assets/", "Local Wix Host Test")
 root_bundle = make_bundle({}, "assets/", "Local Root Preview")
 
-with open(os.path.join(WIX, "sweetmyo-gen2-landing.js"), "w", encoding="utf-8") as f:
-    f.write(prod_bundle)
+if production:
+    with open(os.path.join(WIX, "sweetmyo-gen2-landing.js"), "w", encoding="utf-8") as f:
+        f.write(prod_bundle)
 with open(os.path.join(WIX, "sweetmyo-gen2-landing.local.js"), "w", encoding="utf-8") as f:
     f.write(local_bundle)
 with open(os.path.join(WIX, "sweetmyo-gen2-landing.root.js"), "w", encoding="utf-8") as f:
@@ -209,5 +214,4 @@ with open(os.path.join(WIX, "host.html"), "w", encoding="utf-8") as f:
 with open(os.path.join(WIX, "host-split.html"), "w", encoding="utf-8") as f:
     f.write(host_split)
 
-print(f"Built wix/sweetmyo-gen2-landing.js ({os.path.getsize(os.path.join(WIX, 'sweetmyo-gen2-landing.js')) / 1024:.1f} KB)")
-print(f"Media assets indexed: {len(media_keys)}")
+print("Built", "reference production" if production else "local only", len(media_keys), "assets")

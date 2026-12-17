@@ -1,3 +1,5 @@
+> V2 历史快照。仅参考视觉和动效，旧数据、日期、表单匹配与优惠文案不用于新项目。原截图与旧评分不代表 V2 验收。默认只建本地包。
+
 # 标杆：Sweetmyo Gen2 · v4 "Signal"
 
 用本 skill 的模型，做出的页面要达到这个水准（视觉、动效、克制程度）。**学结构与手法，不抄内容。**
@@ -17,7 +19,7 @@ scripts/process_assets_v4.py   ffmpeg / PIL 素材流水线（scrub 视频 -g 2�
 scripts/build_wix.py           打包成单文件 Wix 自定义元素 + 本地 980px Wix 宿主测试页
 scripts/serve.mjs              支持 Range 的本地服务器（视频 scrub 必须）
 vendor/                        gsap / ScrollTrigger / lenis（内联进 Wix 包，不走 CDN）
-assets-manifest.txt            页面引用的 23 个素材键（素材本身是客户资产，未放进 skill）
+assets-manifest.txt            页面引用的 33 个素材键（素材本身是客户资产，未放进 skill）
 benchmark/                     截图总览
 ```
 素材没有放进来：`v4/*` 由 `process_assets_v4.py` 从官网素材生成；其余沿用上一版导出。没有素材也能 `SW_SKIP_ASSET_CHECK=1 python3 scripts/build_wix.py` 看代码结构。

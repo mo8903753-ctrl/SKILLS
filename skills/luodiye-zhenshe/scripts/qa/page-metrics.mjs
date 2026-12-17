@@ -1,98 +1,126 @@
-// Delivery gate for luodiye-zhenshe pages.
-//   Default (ego-browser): ego-browser nodejs < page-metrics.mjs
-//   Fallback (Chrome CDP): node page-metrics.mjs [URL]   (or set QA_URL / CHROME_HEADLESS=1)
-// Prints JSON + PASS/FAIL per rule. A page that FAILs any HARD rule must not be delivered.
-const URL = (typeof process !== "undefined" && (process.argv[2] || process.env.QA_URL)) || "http://127.0.0.1:8796/index.html";
-let page, finish;
-if (typeof taskSpace === "function") {
-  const entry = (await listTaskSpaces()).find((s) => s.name === "page-metrics");
-  const task = entry ? await taskSpace(entry.id) : await taskSpace("page-metrics");
-  page = (await task.pages())[0] ?? (await task.adopt((await task.tabs())[0].page));
-  finish = async () => await task.finish({ keep: [] });
-} else {
-  const { openChromePage } = await import("/Users/madspace20250515/.agents/skills/luodiye-zhenshe/scripts/lib/chrome-cdp.mjs");
-  const session = await openChromePage({ headless: process.env.CHROME_HEADLESS === "1" });
-  page = session.page;
-  finish = session.close;
-}
-const out = {};
-try {
-for (const [tag, w, h] of [["desktop", 1440, 900], ["mobile", 390, 844]]) {
-  await page.cdp("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 });
-  await page.goto(URL + "?m=" + Date.now(), { timeout: 45000 });
-  await page.waitForTimeout(3500);
-  out[tag] = await page.evaluate(() => {
-    const fams = new Map(), sizes = new Map();
-    let chars = 0, lt12 = 0, le12 = 0, mono13 = 0;
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const n = walker.currentNode, t = n.textContent.trim();
-      if (!t) continue;
-      const el = n.parentElement;
-      if (!el || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(el.tagName)) continue;
-      const s = getComputedStyle(el);
-      if (s.display === "none" || s.visibility === "hidden" || parseFloat(s.opacity) === 0) continue;
-      const f = s.fontFamily.split(",")[0].replace(/["']/g, "").trim();
-      fams.set(f, (fams.get(f) || 0) + t.length);
-      const px = Math.round(parseFloat(s.fontSize));
-      sizes.set(px, (sizes.get(px) || 0) + t.length);
-      chars += t.length;
-      if (px < 12) lt12 += t.length;
-      if (px <= 12) le12 += t.length;
+// Technical checks only. Production, visual sign-off and CRM verification are distinct.
+import {eachView,scroll} from './runner.mjs';
+const reports={};
+await eachView(async(page,tag,vh)=>{
+  const r=reports[tag]=await page.evaluate(()=>{
+    const failures=[];
+    const body=document.body;
+    const visible=e=>e&&e.getClientRects().length&&e.checkVisibility({opacityProperty:true,visibilityProperty:true});
+    const h=body.querySelector('h1');
+    if(!visible(h)||!h.innerText.trim()||h.getBoundingClientRect().top>=innerHeight||h.getBoundingClientRect().bottom<=0) failures.push('hero headline');
+    if(!body.innerText.trim()||body.innerText.trim().length>5000) failures.push('text length');
+    if(document.documentElement.scrollWidth>innerWidth+1) failures.push('horizontal overflow');
+    const families=new Set(),backgrounds=[];
+    let chars=0,small=0,borders=0;
+    const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const n=walker.currentNode,e=n.parentElement,t=n.textContent.trim();
+      if(!t||!visible(e)||e.closest('script,style,noscript'))continue;
+      const s=getComputedStyle(e),px=parseFloat(s.fontSize);
+      families.add(s.fontFamily.split(',')[0]);
+      if(px<12) failures.push('below 12px: '+t.slice(0,18));
+      if(px<=12)small+=t.length;
+      chars+=t.length;
     }
-    let borders = 0, shadows = 0, backdrop = 0, blur = 0;
-    document.querySelectorAll("body *").forEach((el) => {
-      const s = getComputedStyle(el);
-      if (s.display === "none") return;
-      if (el.closest("form, .wix-form-placeholder, .pv-form-wrap")) return;
-      if (["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(s["border" + k + "Width"]) > 0 && s["border" + k + "Style"] !== "none")) borders++;
-      if (s.backdropFilter && s.backdropFilter !== "none") backdrop++;
-      if (s.filter && s.filter.includes("blur")) blur++;
-    });
-    const raw = [];
-    document.querySelectorAll("section, header, footer, main > div").forEach((el) => {
-      const c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
-      if (!c || (c.length > 3 && parseFloat(c[3]) < 0.5)) return;
-      raw.push(c.slice(0, 3).map(Number));
-    });
-    const bgs = []; // cluster near-identical colours (max channel delta < 14)
-    raw.forEach((c) => { if (!bgs.some((b) => Math.max(...b.map((v, i) => Math.abs(v - c[i]))) < 14)) bgs.push(c); });
-    const root = document.querySelector("sweetmyo-gen2-landing, [class*='-root']") || document.body;
-    return {
-      viewport: [innerWidth, innerHeight],
-      pageHeightVh: +(document.documentElement.scrollHeight / innerHeight).toFixed(1),
-      chars, fonts: [...fams].sort((a, b) => b[1] - a[1]).slice(0, 6),
-      textSizes: [...sizes].sort((a, b) => a[0] - b[0]).map((x) => x.join(":")),
-      charsBelow12: lt12, shareAtOrBelow12Pct: +(100 * le12 / Math.max(1, chars)).toFixed(1),
-      borderedElements: borders, backdropFilterElements: backdrop, blurFilterElements: blur,
-      bgColorCount: bgs.length, bgColors: bgs.map((c) => "rgb(" + c.join(",") + ")"),
-      videos: document.querySelectorAll("video").length, canvases: document.querySelectorAll("canvas").length,
-      images: document.querySelectorAll("img").length,
-      brokenImages: [...document.images].filter((i) => i.complete && !i.naturalWidth).length,
-      stickyScenes: [...document.querySelectorAll("section")].filter((s) => s.offsetHeight >= innerHeight * 2.2).length,
-      horizontalOverflow: document.documentElement.scrollWidth > innerWidth + 1,
-      wixSlots: document.querySelectorAll(".wix-form-placeholder").length,
-    };
+    if(!chars||small/Math.max(chars,1)>.05||chars>5000) failures.push('text budget');
+    if(families.size>3) failures.push('font count');
+    for(const e of body.querySelectorAll('*')){
+      if(!visible(e)||e.closest('form,.wix-form-placeholder')) continue;
+      const s=getComputedStyle(e);
+      if(s.backdropFilter!=='none'||s.filter.includes('blur('))failures.push('filter');
+      if(['Top','Right','Bottom','Left'].some(k=>parseFloat(s['border'+k+'Width'])>0)){
+        borders++;
+        if(!e.closest('table,footer'))failures.push('border outside table/footer');
+      }
+      if(e.matches('section,header,footer,main>div')){
+        const c=s.backgroundColor.match(/[\d.]+/g)?.map(Number);
+        if(c&&(c[3]??1)>=.5&&!backgrounds.some(b=>b.every((v,i)=>Math.abs(v-c[i])<14))) backgrounds.push(c.slice(0,3));
+      }
+    }
+    if(borders>6||backgrounds.length>3)failures.push('border/background budget');
+    const sections=[...body.querySelectorAll('section[data-scene],section[data-pin]')];
+    const pins=sections.filter(s=>s.hasAttribute('data-pin'));
+    if(!sections.length||!pins.length)failures.push('no registered scenes or pins');
+    const effects=pins.map(p=>p.dataset.motion).filter(Boolean);
+    if(body.dataset.demo!=='true'&&new Set([...effects,...pins.map(p=>p.dataset.accent).filter(Boolean)]).size<8) failures.push('eight distinct motion declarations required');
+    if(effects.some((m,i)=>i>0&&m===effects[i-1]))failures.push('adjacent repeated motion');
+    const slots=[...body.querySelectorAll('.wix-form-placeholder')];
+    if(slots.length!==3||new Set(slots.map(s=>s.dataset.formId)).size!==3) failures.push('three distinct slots required');
+    const top=e=>Math.round(e.getBoundingClientRect().top+scrollY);
+    const media=[...body.querySelectorAll('img,video,canvas')].filter(visible);
+    if(!media.some(e=>top(e)<innerHeight&&top(e)+e.offsetHeight>0&&e.offsetWidth*e.offsetHeight>=.25*innerWidth*innerHeight)) failures.push('missing hero media');
+    return {failures,chars,small,fonts:[...families],borders,backgrounds,viewport:[innerWidth,innerHeight],demo:body.dataset.demo==='true',mock:!!body.querySelector('[data-mock]'),
+      pins:pins.map(e=>({id:e.id,y:top(e),span:e.offsetHeight-innerHeight})),
+      slots:slots.map(top),media:media.length,scenes:sections.length};
   });
-}
-} finally {
-  await finish();
-}
-const d = out.desktop, m = out.mobile;
-const checks = [
-  ["HARD  visible chars <= 5000", d.chars <= 5000],
-  ["HARD  no text below 12px", d.charsBelow12 === 0 && m.charsBelow12 === 0],
-  ["HARD  text <=12px share <= 5%", d.shareAtOrBelow12Pct <= 5],
-  ["HARD  font families <= 3", d.fonts.length <= 3],
-  ["HARD  bordered elements <= 6 (spec table / footer only)", d.borderedElements <= 6],
-  ["HARD  zero backdrop-filter / blur filters", d.backdropFilterElements === 0 && d.blurFilterElements === 0],
-  ["HARD  background colours <= 3", d.bgColorCount <= 3],
-  ["HARD  videos >= 5 and canvases+videos >= 6", d.videos >= 5 && d.videos + d.canvases >= 6],
-  ["HARD  pinned/tall scenes (>=2.2 vh) >= 6", d.stickyScenes >= 6],
-  ["HARD  no broken images", d.brokenImages === 0 && m.brokenImages === 0],
-  ["HARD  no horizontal overflow (desktop & mobile)", !d.horizontalOverflow && !m.horizontalOverflow],
-  ["HARD  exactly 3 Wix form slots", d.wixSlots === 3],
-];
-console.log(JSON.stringify(out, null, 1));
-for (const [name, ok] of checks) console.log((ok ? "PASS " : "FAIL ") + name);
-console.log(checks.every((c) => c[1]) ? "GATE: PASS" : "GATE: FAIL");
+  if(!r.demo&&(r.pins.length<6||r.scenes<6))r.failures.push('six pins/scenes required');
+  if(r.demo&&process.env.QA_FIXTURE!=='1')r.failures.push('demo cannot be delivered');
+  for(const pin of r.pins){
+    const samples=[];
+    if(!pin.id||pin.span<vh){r.failures.push('invalid pin '+pin.id); continue}
+    for(const fraction of [.16,.76]){
+      await scroll(page,pin.y+pin.span*fraction);
+      samples.push(await page.evaluate(id=>{
+        const p=document.getElementById(id);
+        const stage=[...p.querySelectorAll('*')].find(e=>getComputedStyle(e).position==='sticky');
+        if(!stage)return null;
+        const box=stage.getBoundingClientRect();
+        return {top:box.top,height:box.height,scroll:scrollY,state:[stage,...stage.querySelectorAll('*')].map(e=>{
+          const s=getComputedStyle(e);
+          return [s.transform,s.clipPath,s.opacity,s.backgroundSize,s.letterSpacing,e.innerText?.slice(0,50),e.dataset.frame].join('/');
+        }).join('|')};
+      },pin.id));
+    }
+    const [a,b]=samples;
+    if(!a||!b||Math.abs(a.top-b.top)>3||Math.abs(a.top)>vh*.15||a.height<vh*.75||b.scroll-a.scroll<vh*.3||a.state===b.state)r.failures.push('pin motion '+pin.id);
+  }
+  for(const [i,y] of r.slots.entries()){
+    await scroll(page,Math.max(0,y-vh*.45));
+    const err=await page.evaluate(i=>{
+      const slot=document.querySelectorAll('.wix-form-placeholder')[i];
+      const nodes=document.querySelectorAll('#'+CSS.escape(slot.dataset.formId||'missing'));
+      if(nodes.length!==1)return 'missing/duplicate component';
+      const f=nodes[0],a=slot.getBoundingClientRect(),b=f.getBoundingClientRect();
+      if(i===0&&a.bottom+scrollY>innerHeight+1)return 'below fold';
+      if(!(a.width&&a.height)||['left','top','width','height'].some(k=>Math.abs(a[k]-b[k])>2))return 'geometry';
+      for(const sel of ['input[type=email]','button,[type=submit],[role=button]']){
+        const control=f.querySelector(sel);
+        if(!control||control.disabled||!control.checkVisibility({opacityProperty:true,visibilityProperty:true}))return 'control';
+        const c=control.getBoundingClientRect();
+        if(!control.contains(document.elementFromPoint(c.x+c.width/2,c.y+c.height/2)))return 'obstructed';
+      }
+    },i);
+    if(err)r.failures.push('form '+i+' '+err);
+  }
+  const media=await page.evaluate(async()=>{
+    const errors=[];
+    const check=async e=>{
+      const timeout=new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),8000));
+      try{
+        if(e.tagName==='IMG'){e.loading='eager';await Promise.race([e.decode(),timeout]);if(!e.naturalWidth)throw Error('image')}
+        else{
+          if(!e.currentSrc&&!e.src&&!e.querySelector('source[src]'))throw Error('missing source');
+          if(e.poster){const im=new Image();im.src=e.poster;await Promise.race([im.decode(),timeout])}
+          else throw Error('missing poster');
+          if(e.readyState<2){
+            e.preload='auto';
+            await Promise.race([new Promise((ok,bad)=>{e.addEventListener('loadeddata',ok,{once:true});e.addEventListener('error',bad,{once:true});e.load()}),timeout]);
+          }
+          if(e.error||!e.videoWidth||!(e.duration>0))throw Error('video');
+        }
+      }catch(err){errors.push((e.currentSrc||e.src||e.tagName).split('?')[0]+' '+err)}
+    };
+    await Promise.all([...document.querySelectorAll('img,video')].map(check));
+    return {errors,resources:performance.getEntriesByType('resource').reduce((a,e)=>a+e.transferSize,0),paint:performance.getEntriesByName('first-contentful-paint')[0]?.startTime};
+  });
+  r.failures.push(...media.errors);
+  r.transferBytes=media.resources;r.fcpMs=media.paint;
+  r.failures=[...new Set(r.failures)];
+  console.log(tag,JSON.stringify(r));
+});
+const ok=Object.values(reports).every(r=>!r.failures.length);
+const fixture=Object.values(reports).some(r=>r.demo);
+console.log((fixture?'FIXTURE':'GATE')+': '+(ok?'PASS':'FAIL'));
+if(!ok)process.exitCode=1;
+// Chrome may leave an idle transport open after Browser.close on macOS.
+process.stdout.write('',()=>process.exit(ok?0:1));

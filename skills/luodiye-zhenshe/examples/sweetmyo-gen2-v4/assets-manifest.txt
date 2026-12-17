@@ -1,5 +1,4 @@
-# Media keys referenced by src/template.js (A('<key>') -> assets/<key>)
-# v4/* are produced by scripts/process_assets_v4.py from official sweetmyo.com media.
+# Rendered by scripts/manifest.mjs from all and a/b/c/d
 banners/mid-vip-banner.webp
 brand/cert-ce.svg
 brand/cert-emc.svg
@@ -14,6 +13,16 @@ gallery/vid-couch.mp4
 hero/hero-montage-poster.webp
 hero/hero-workout-montage.mp4
 layers/layer-1-fabric.webp
+motion/poster-riding.webp
+motion/poster-running.webp
+motion/poster-squat.webp
+motion/vid-riding.mp4
+motion/vid-running.mp4
+motion/vid-squat.mp4
+v4/app-mode.webp
+v4/app-summary.webp
+v4/app-trends.webp
+v4/app-zone.webp
 v4/fit-two-piece.webp
 v4/glow-volt.png
 v4/hub-float.webp

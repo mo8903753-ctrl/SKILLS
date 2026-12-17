@@ -20,7 +20,7 @@ TYPOGRAPHY
 
 DENSITY
 - Never exceed 5,000 visible characters on the page.
-- Never put more than: 1 headline (<=8 words) + 1 paragraph (<=35 words) + 3 spec numbers in one scene.
+- Never put more than: 1 headline (<=8 words) + 1 paragraph (<=35 words) + 3 spec numbers in one feature scene. Hero exception per design-system §6.
 - Never stack label -> title -> subtitle -> paragraph -> spec row in a single block.
 - Never fill a screen with small text. If you need to add a second paragraph, split the scene or delete text. Do not shrink the font.
 
@@ -32,7 +32,7 @@ LINES AND BOXES
 
 LAYOUT
 - Never cram a block into one corner or a narrow strip while the rest of the screen is empty.
-- Never leave a scene without a primary visual covering >=40% of the viewport.
+- Never leave a product demonstration without a primary visual covering >=40% of the viewport.
 - Never use the same layout or the same motion in two adjacent scenes.
 - Never make the hero a static photo with no scroll-linked motion.
 - Never put the email form inside a position:sticky container (the Wix form will drift off its slot).
@@ -41,7 +41,7 @@ COLOUR
 - Never use more than 3 background colours on the page, and never change them mid-section.
 - Never use more than 2 accent-coloured elements in one viewport.
 - Never use grey body text on dark or tinted backgrounds. Use the near-white / near-black at 60-75% opacity.
-- Never recolour the product (no blue / silver / other colourways than the one the client specified).
+- Never recolour the product (only approved variants).
 - No cyberpunk cyan, neon multi-colour, decorative gradients, coloured dot decorations.
 
 MOTION
@@ -77,7 +77,7 @@ COPY
 
 **文字密度**
 - 全页可见字符 ≤5,000。
-- 每场景 ≤1 标题(≤8 词)+≤1 段(≤35 词)+≤3 个规格数字。
+- 普通卖点场景 ≤1 标题(≤8 词)+≤1 段(≤35 词)+≤3 个规格数字。
 - 不在一个区块里堆「标签→标题→副标→段落→规格行」。
 - 想加第二段就拆场景或删字，**不要缩字号**。
 
@@ -89,7 +89,7 @@ COPY
 
 **版面**
 - 禁止把一个区块塞进一个角落/窄条而其余屏幕空着。
-- 每屏必须有 ≥视口 40% 的主视觉。
+- 每个演示场景必须有 ≥视口 40% 的主视觉。
 - 相邻两屏不得同布局、同动效。
 - 首屏不得是毫无滚动联动的静态图。
 - **不要把邮箱表单放进 sticky 容器**（会和占位错位）。
@@ -98,7 +98,7 @@ COPY
 - 全页最多 3 种背景色，章节内部不换色。
 - 一个画面里点缀色元素 ≤2。
 - 深色/有色背景上不用灰字，用近白/近黑的 60–75% 透明度。
-- 产品颜色以客户指定为准，禁止蓝/银等变体。
+- 产品颜色以客户指定为准，禁止未核准的变体。
 - 禁止赛博青、多色霓虹、装饰渐变、彩色圆点。
 
 **动效**

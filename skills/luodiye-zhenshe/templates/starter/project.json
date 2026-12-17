@@ -1,0 +1,12 @@
+{
+  "demo":true, "tag":"demo-landing", "lang":"en", "name":"Studio demo",
+  "target":{"site":"","page":"","components":[],"forms":["lead-top","lead-mid","lead-end"],"table":"","popup":""},
+  "offer":{"signup":"Get the launch announcement by email.","button":"Notify me","deposit":"","launch":"","end":"","liveUrl":"","endedUrl":""},
+  "scenes":[
+    {"part":"a","id":"hero","title":"Step into the light.","copy":"A study of motion and reflection.","file":"study.svg","alt":"Amber arcs","motion":"zoom","slot":0},
+    {"part":"a","id":"detail","title":"Follow the curve.","copy":"See how the light changes as you move.","file":"study.svg","alt":"Curved surface","motion":"reveal"},
+    {"part":"b","id":"mid","title":"Stay in touch.","slot":1},
+    {"part":"c","id":"finish","title":"A closer look.","file":"study.svg","alt":"Detail","motion":"slide"},
+    {"part":"d","id":"final","title":"Be first to know.","slot":2}
+  ]
+}

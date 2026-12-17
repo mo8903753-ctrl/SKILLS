@@ -1,24 +1,38 @@
-import os
-from PIL import Image, ImageDraw, ImageFont
-T = os.environ.get("KS_THUMBS", "./work/thumbs")
-O = os.environ.get("KS_SHEETS", "./work/sheets")
-COLS, ROWS, CW, CH, LB = 7, 6, 288, 196, 20
-font = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 15)
-os.makedirs(O, exist_ok=True)
-tags = {d: "F%02d" % i for i, d in enumerate(sorted(x for x in os.listdir(T) if os.path.isdir(os.path.join(T, x))))}  # one prefix per folder
-for d, tag in tags.items():
-    fs = sorted(f for f in os.listdir(os.path.join(T, d)) if f.endswith(".jpg") and not f.startswith("._"))
-    per = COLS * ROWS
-    for i in range(0, len(fs), per):
-        chunk = fs[i:i + per]
-        rows = (len(chunk) + COLS - 1) // COLS
-        sh = Image.new("RGB", (COLS * CW, rows * (CH + LB)), (24, 24, 24))
-        dr = ImageDraw.Draw(sh)
-        for k, f in enumerate(chunk):
-            im = Image.open(os.path.join(T, d, f)); im.thumbnail((CW - 4, CH - 2))
-            x = (k % COLS) * CW; y = (k // COLS) * (CH + LB)
-            sh.paste(im, (x + (CW - im.width) // 2, y + (CH - im.height) // 2))
-            dr.text((x + 6, y + CH + 1), f[:-4], fill=(255, 220, 90), font=font)
-        name = f"{tag}_{i // per + 1:02d}.jpg"
-        sh.save(os.path.join(O, name), quality=80)
-        print(name, chunk[0][:-4], "→", chunk[-1][:-4])
+"""Generate 42-cell contact sheets from the current manifest, plus exact filename index."""
+import json,os
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+t=Path(os.getenv('KS_THUMBS','work/thumbs')).resolve()
+o=Path(os.getenv('KS_SHEETS','work/sheets')).resolve()
+if o.is_relative_to(Path(os.getenv('KS_RAW','raw')).resolve()):
+    raise SystemExit('Keep contact sheets outside raw')
+o.mkdir(parents=True,exist_ok=True)
+rows=json.loads((t/'meta.json').read_text())
+items=[(r['path'],f) for r in rows if r['status']=='ok' for f in r['frames']]
+for name in ('/System/Library/Fonts/PingFang.ttc','DejaVuSans.ttf'):
+    try:
+        font=ImageFont.truetype(name,14)
+        break
+    except OSError:
+        font=ImageFont.load_default()
+index={}
+for i in range(0,len(items),42):
+    group=items[i:i+42]
+    sheet=Image.new('RGB',(7*288,((len(group)+6)//7)*220),'#181818')
+    draw=ImageDraw.Draw(sheet)
+    file=f'contact-{i//42+1:04}.jpg'
+    index[file]=[]
+    for j,(path,f) in enumerate(group):
+        x,y=j%7*288,j//7*220
+        with Image.open(t/f['file']) as im:
+            im.thumbnail((284,192))
+            sheet.paste(im,(x+(288-im.width)//2,y+(194-im.height)//2))
+        stamp=f" {f['time']:g}s" if 'time' in f else ''
+        label=Path(path).name
+        while label and draw.textlength(f'{i+j+1} {label}{stamp}',font=font)>280:
+            label=label[1:]
+        draw.text((x+3,y+196),f'{i+j+1} {label}{stamp}',font=font,fill='white')
+        index[file].append(dict(id=i+j+1,path=path,**f))
+    sheet.save(o/file,quality=90)
+(o/'index.json').write_text(json.dumps(index,ensure_ascii=False,indent=2))
+print(len(items),'frames',len(index),'sheets. Review only files listed in index.json.')
