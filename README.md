@@ -26,8 +26,8 @@ cp -R SKILLS/skills/* ~/.codex/skills/         # Codex
 |---|---|
 | **ad-flywheel-impact** | 投放飞轮·震慑版（3.1-team）：静态完整广告生图 + AI 投广视频必触发分支（UGC 数字人/生活场景/多品类快剪/大色块视觉创意，Google Flow 优先、关键帧先对齐、三套去品牌外框复刻）+ 有源片时联动 `crowdfunding-ad-video`。Figma 只收纳成品，不能替代生图。 |
 | **landingpage** | 众筹预热页中英文文案生成器（从产品 Excel 出） |
-| [**competitor-visual-reference**](skills/competitor-visual-reference/SKILL.md) | 按卖点筛选竞品图片，核对产品外观、人物和场景，用于预热页及众筹详情页生图。 |
-| [**kickstarter-campaign-visuals**](skills/kickstarter-campaign-visuals/SKILL.md) | 按 Kickstarter 详情页板块生成候选图，在本地工作台选图并统一风格。请将上面的共用技能安装到同级目录。 |
+| [**competitor-visual-reference**](skills/competitor-visual-reference/SKILL.md) | 可单独安装。按卖点筛选竞品官网原图，完成预热页、广告、人物和产品单图的选角、生图与验收。 |
+| [**kickstarter-campaign-visuals**](skills/kickstarter-campaign-visuals/SKILL.md) | 可单独安装。内置 Story 素材采集、真人选角和产品校验，按板块制作四套候选，在本地工作台选图并统一风格。 |
 | **luodiye-zhenshe** | [落地页震慑版](skills/luodiye-zhenshe/SKILL.md) · 按品类规划众筹预热页、自动盘点素材、缺图联动 `competitor-visual-reference`、滚动交互、四档屏宽验收和 Wix 原生表单交接。 |
 | **ad-copywriting** | Meta / Google 海外广告文案（从 KSP 或预热页文案出） |
 | **pretest-report-v2** | 预热投广前测报告（从 Meta 后台导出数据出）；`pretest-report` 为初版 |

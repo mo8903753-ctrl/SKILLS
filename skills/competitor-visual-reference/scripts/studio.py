@@ -245,15 +245,31 @@ def inputs_for(key,data,view,more):
     require(len(order)<=5,"内置生图最多 5 张，优先减少重复角度和额外环境图")
     return [p["file"] for p in order]
 
+def repair_input(hist,selector):
+    require(not campaign_mode and isinstance(selector,str) and re.fullmatch(r"[1-9][0-9]*:[0-9]+",selector),"修复底稿用轮次:图片下标")
+    i,j=map(int,selector.split(":"))
+    require(i<=len(hist) and hist[i-1]["status"]=="fail" and j<len(hist[i-1]["outputs"]),"修复需同任务已生成的失败稿")
+    pic=hist[i-1]["outputs"][j]
+    require(digest(pic["file"])==pic["sha256"],"修复底稿已变更")
+    return pic["file"]
+
 def preflight(key,*views):
     require(key in jobs and not jobs[key].get("paused"),"inactive job")
     hist=history(key)
     require(len(hist)<4 and not any(x['status']=='pass' for x in hist),"job closed")
+    repair=None
+    if views and views[0]=="--repair":
+        require(len(views)>1,"缺少修复底稿")
+        repair=repair_input(hist,views[1])
+        views=views[2:]
     check_shot(jobs[key])
     data=required_cast(key)
     view=jobs[key].get('product') or (views[0] if views else next(iter(products)))
     more=views if jobs[key].get('product') else views[1:]
     order=inputs_for(key,data,view,more)
+    if repair:
+        order.insert(0,repair)
+        require(len(order)<=5,"局改输入超过五张，先减少辅助图")
     print(json.dumps(dict(referenced_image_paths=[str(P(f).resolve()) for f in order],inputs=order,framing=data["framing"],background=data["background"],shot=jobs[key],primary=refs[jobs[key]['ref']]['file'],products={k:p["file"] for k,p in products.items()},
         faces={k:p["file"] for k,p in data["faces"].items()},scene=data["scene"]["file"] if data["scene"] else None),ensure_ascii=False))
 
@@ -287,8 +303,13 @@ def record(key,path):
     require(all(P("casting").resolve() not in f.parents or f in required for f in paths),"unselected casting input")
     prefix=[refs[job["ref"]]["file"],*[p["file"] for p in data["faces"].values()],products[a["product"]]["file"]]
     actual=[P(f).resolve() for f in a["inputs"]]
+    if "repair" in a:
+        base=P(repair_input(hist,a["repair"])).resolve()
+        require(actual and actual[0]==base,"局改底稿应排首位")
+        actual=actual[1:]
+        paths.discard(base)
     require(actual[:len(prefix)]==[P(f).resolve() for f in prefix],"必须竞品主图在首位，然后真人身份照，再产品图")
-    require(len(actual)<=5 and paths<=required | {actual[0]} | {P(p["file"]).resolve() for p in products.values()},
+    require(len(a["inputs"])<=5 and paths<=required | {actual[0]} | {P(p["file"]).resolve() for p in products.values()},
             "首轮不得使用未登记图像")
     if a["status"]=="pass":
         require(all(a.get("match",{}).get(k) is True for k in ["framing","background","light","identity","contact","product"]),

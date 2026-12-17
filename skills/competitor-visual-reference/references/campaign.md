@@ -1,3 +1,5 @@
-# 众筹分流
+# 历史项目兼容
 
-新建或续做 KS 请使用同级 kickstarter-campaign-visuals 的生产计划和工作台。优先导入已有 Story 对照页 map.js 或规范 plan.json。旧 studio.py 的 mode=campaign、campaign.py 只用于读取、复核或迁移旧项目，原来的计数及阶段定义不适用于新的 KS 任务。保留旧记录，不把旧画面自动算成新通过稿。新项目不得通过旧脚本绕过试验板块。只做图库、逐块参考时遵守指定停止点。
+这里仅说明如何读取本目录过去建立的 mode=campaign 项目。先保存原始清单和素材，用本目录 scripts/studio.py 的 board 及 check 查看图库、计数、校验状态。保留原有 campaign.py 和卖点字段，未验收的旧图保持原状态。需要查阅时只使用本项目的原始文案、资料和记录。
+
+新建页面素材和单图一律使用 landing 流程。不要把历史记录中的 Campaign 参数、计数或整页计划带入新建项目。只要求看图或建库时停在指定步骤。

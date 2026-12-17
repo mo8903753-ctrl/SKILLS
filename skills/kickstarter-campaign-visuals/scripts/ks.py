@@ -6,8 +6,8 @@ from datetime import datetime
 from PIL import Image,ImageDraw
 sys.dont_write_bytecode=True
 SKILL=P(__file__).resolve().parents[1]
-sys.path.insert(0,str(SKILL.parent/'competitor-visual-reference'/'scripts'))
-from visual_rules import require,visual,digest,validate,inspect,clean,SIZES
+sys.path.insert(0,str(SKILL/'scripts'))
+from ks_visual_rules import require,visual,digest,validate,inspect,clean,SIZES
 AR=P('完整生产档案'); MEDIA=AR/'images'; DB=AR/'history.sqlite'
 KINDS=('kv','benefits','bento','people','function','render','spec','price','photo','other')
 DEMOS=['kv','benefits','bento','people']

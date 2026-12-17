@@ -4,4 +4,4 @@
 
 保留每张原图比例，统一页面显示宽度。避免在多个候选之间交叉引用。先解决产品与内容再统一风格。用户给定品牌、字体、方向优先。统一底色、重点色、圆角、装饰线、UI 和按钮时，保持原主体和信息不变。摄影原片不上色，带 UI 的照片限于图层外观的生成式局部编辑。每张独立 1+3 次样式机会，失败保留首轮合格稿。始终锁定产品、脸、文字、机位、照明与接触点。不要覆盖原版。
 
-预热项目可运行 style.py init 后填 visual.json，按当前项目从原稿选母版，写明 canvas、background、accent、type、radius、graphics、ui、spacing、photography，设置 scene、text、on_page、single_review。对需要统一的非实景图指定 master 和 changes。style.py preflight KEY 取输入，调用后用 style.py record KEY 文件.json 归档，字段为 tool、method=image_generation、mixed=false、inputs、file、unchanged、single_pass、qa、functional_review。选定 pick 后运行 review，展示图与原稿对照，目视检查并填写 page_review 和 page_pass 后 check。人物及带 UI 的摄影在此旧工具中整张锁定，KS 走独立工作台的 UI 限定流程。
+预热项目可运行 style.py init 后填 visual.json，按当前项目从原稿选母版，写明 canvas、background、accent、type、radius、graphics、ui、spacing、photography，设置 scene、text、on_page、single_review。对需要统一的非实景图指定 master 和 changes。style.py preflight KEY 取输入，调用后用 style.py record KEY 文件.json 归档，字段为 tool、method=image_generation、mixed=false、inputs、file、unchanged、single_pass、qa、functional_review。选定 pick 后运行 review，展示图与原稿对照，目视检查并填写 page_review 和 page_pass 后 check。在样式批处理中锁定整张摄影图。照片上的 UI 需另行局改时，按操作手册单独记录并核对保护区。
