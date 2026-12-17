@@ -5,7 +5,7 @@ Python 3.10+ 和 Pillow。K 为 scripts/ks.py 的绝对路径。每个新项目�
 ## 初始化与恢复
 
 - 已有完整生产档案时先 python3 "$K" check，再运行 next。出现 problems 时按哈希从备份恢复对应原件。存在 active 时先对照宿主已完成记录和实际位图，已出图就 finish，已调用无图就 finish 并报错，只有确认从未发出请求才 release。无法判断时不自动重发。回到待审任务先 qa，已通过文件不再生成。next 返回本阶段可执行队列和待用户决定项，不能把空队列理解为全部通过。
-- 没有现成计划时写 plan.json。product 为 name、locks、views（如 front 对应产品路径），可附外观档案。blocks 按顺序，每块给 id（例如 01）、name、kind、goal、note、group、pilot、refs。kind 从 kv、benefits、bento、people、function、render、spec、price、photo、other 选。四个试验版位的 pilot 为 true，种类依次 kv、benefits、bento、people。每块 refs 恰好四行，各有 file、source、why，建议填 name、title、index、origin。重复来源图需要在 diversity 说明扩搜。拒绝仅风格参考。仅在正式生产被要求时运行 init。
+- 没有现成计划时写 plan.json。product 为 name、locks、views（如 front 对应产品路径），可附外观档案。blocks 按顺序，每块给 id（例如 01）、name、kind、goal、note、group、pilot、refs。kind 从 kv、benefits、bento、people、function、render、spec、price、photo、other 选。四个试验版位的 pilot 为 true，种类依次 kv、benefits、bento、people。每块 refs 恰好四行，各有 file、source、why，建议填 name、title、index、origin。同一板块四张主参考必须来自不同原图。扩搜理由不能豁免重复，换主图时同样核对。拒绝仅风格参考。仅在正式生产被要求时运行 init。
 - 已有四图对照页时，改用 python3 "$K" map /绝对路径/map.js settings.json plan.json。settings 包含 product、pilot（四个试样编号数组）、kinds（板块编号到 kind 的字典）。再运行 python3 "$K" init plan.json。生成的档案会复制参考与产品，按原页面顺序保留编号。
 - python3 "$K" serve 0 --open 用系统临时端口打开本机工作台。需要固定端口就把 0 换成未占用端口。Ctrl+C 关闭服务，项目数据保留。使用 state / history 读取实际状态、任务和快照。对外仅交用户指定目录。所有结果均为内部审阅，不发布。
 

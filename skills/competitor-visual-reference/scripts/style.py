@@ -4,7 +4,7 @@ sys.dont_write_bytecode = True
 import json
 from pathlib import Path as P
 import matching, visual_rules
-from studio import require, load, save, digest, picture, stamp, history
+from studio import website_guard, require, load, save, digest, picture, stamp, history
 
 BOOK = P("visual.json")
 FIELDS = ("canvas", "background", "accent", "type", "radius", "graphics", "ui", "spacing", "photography")
@@ -156,6 +156,10 @@ if __name__=="__main__":
     project = load("project.json")
     jobs = {k:j for k,j in load("jobs.json").items() if not j.get("paused")}
     require(jobs, "请先 plan")
+    if project.get("mode","landing")=="campaign":
+        require(cmd in ("review","check"),"历史项目仅供复核")
+    else:
+        website_guard(jobs,load("refs.json"),load("products.json")["pics"],project)
     if cmd=="init":
         slots={k:dict(scene=True if j.get("kind") in PROTECTED else None,
                       text="必要标注" if j.get("match_brief",{}).get("required_text") else "无字", master="", changes=[],

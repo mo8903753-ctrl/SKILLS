@@ -74,11 +74,14 @@ def project(spec,base):
             key=n+'ABCD'[ix];ref=reference(s,r,base)
             require(key not in s['tasks'],'重复编号')
             b['routes'].append(key);s['tasks'][key]=newtask(key,n,ref,b['kind'])
-        if len({s['tasks'][k]['ref']['file'] for k in b['routes']})<4:require(b['diversity'].strip(),'重复主图须记录扩搜和仍复用的原因')
+        distinct_refs(s,b)
     require(s['blocks'],'没有板块')
     pilots=[b['kind'] for b in s['blocks'] if b['pilot']]
     require(sorted(pilots)==sorted(DEMOS),'完整生产需标记 KV、四大权益、Bento 和人像各一个试验板块')
     return s
+def distinct_refs(s,block):
+    files={s['tasks'][key]['ref']['file'] for key in block['routes']}
+    require(len(block['routes'])==len(files)==4,'同一板块须有四张不同主图，不能重复计数 '+block['id'])
 def reference(s,r,base):
     require(r.get('source') and r.get('why') and r.get('fit','same') in ('same','analogous'),'主图缺来源或任务匹配理由')
     require(not re.search('(?i)(token|sig|secret|key|auth|signature)=',r['source']),'只登记无凭据的公开来源')
@@ -101,7 +104,7 @@ def loadmap(src,cfg,target):
         r=dict(id=n,name=row['name'],kind=kind,goal=row['goal'],note=row.get('note',''),origin=row.get('origin',''),group=row.get('group',''),pilot=n in opt['pilot'],refs=[])
         for a in row['pics']:
             x=data['projects'][a['id']]
-            r['refs'].append(dict(name=x['name'],file=str(relative(a['src'],P(src).resolve().parent)),source=x['url'],index=a['key'],origin=x.get('source','ks'),why=a['why'],title=a['title']))
+            r['refs'].append(dict(name=x['name'],file=str(relative(a['src'],P(src).resolve().parent)),source=x['url'],index=a['key'],origin=x.get('source','ks'),why=a['why'],title=a['title'],fit=a.get('fit','same')))
         opt['blocks'].append(r)
     atomic(target,encode(clean(opt)))
 def getblock(s,n):return next(b for b in s['blocks'] if b['id']==n)
@@ -202,6 +205,7 @@ def preflight(s,t,i,req):
     b=p['brief'];validate(b);limit=s['product'].get('reference_limit',5)
     base=t.get('base');refs=[];guide=t.get('master');last=used(p,t);cells=req.get('cells',[])
     if t['stage']=='first':
+        distinct_refs(s,getblock(s,t['block']))
         if i>1:
             master=accepted(part(t,1));require(master,'先通过同套首张');guide=master['file']
         if cells:
@@ -466,6 +470,7 @@ def change(s,op,r,base='.'):
                 require(t['epoch']==0,'已更换一次')
                 ref=reference(s,r['ref'],base);require(ref['file']!=t['ref']['file'],'请换新图')
                 t.update(epoch=1,ref=ref,replacement=r['reason'])
+                distinct_refs(s,getblock(s,t['block']))
                 for x in t['parts']:x['accepted']=None
                 old=t['parts'];t['parts']=[]
                 bind(s,t,r,base);require(len(old)==len(t['parts']),'保留原套分图数')

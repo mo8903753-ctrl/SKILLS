@@ -1,4 +1,4 @@
-"""Campaign-specific research, shot planning, and delivery checks."""
+"""Website-first sales point planning, review, and historical campaign records."""
 import hashlib
 import matching
 from pathlib import Path
@@ -39,22 +39,66 @@ def compile_plan(spec, refs, products, counts, shortfall, legacy=None):
         found[c['group']]+=1
     enough=counts['direct']>=6 and counts['cross']>=3 and found['related']>=5 and found['cross']>=1
     need(enough or (shortfall or '').strip(),'补足官网及两组众筹案例，或如实记录扩搜后的缺口')
+    return compile_points(spec,products,lookup,legacy=legacy),found
+
+def official(src,brands):
+    if campaign_url(src['page']):return False
+    brand=brands.get(src['brand'],{})
+    host=(urlsplit(src['page']).hostname or '').lower()
+    site=(urlsplit(brand.get('site','')).hostname or '').lower().removeprefix('www.')
+    return bool(site and (host==site or host.endswith('.'+site)))
+
+def web_plan(spec,refs,products,brands,point=None):
+    need(isinstance(spec.get('points'),list) and spec['points'] and 'items' not in spec,
+         '按卖点提交 points，每项须配四张主参考和四份 match_brief。图库勾选仅为候选')
+    def lookup(key):
+        need(key in refs,'主参考未入库')
+        r=refs[key]
+        need(r.get('sources') and matching.observation(r.get('note')),'缺主参考来源或审图说明')
+        need(r['sha256'] not in {p['sha256'] for p in products.values()},'产品原图不能代替主参考')
+        return dict(r,official=any(official(x,brands) for x in r['sources']))
+    group=spec['points']
+    if point is not None:
+        group=[p for p in group if p.get('id')==point]
+    return compile_points(dict(points=group),products,lookup,web=True)
+
+def compile_points(spec,products,lookup,legacy=None,web=False):
     new={}
     points=set()
     names=set()
     for p in spec.get('points',[]):
+        if web:
+            need(isinstance(p,dict) and all(matching.observation(p.get(x)) for x in ('id','name','evidence')),
+                 '缺卖点编号、名称或本品证据')
         pid=p['id']
         name=p['name'].strip()
         need(pid.isascii() and pid.isalnum() and pid not in points and name and name not in names,'卖点编号和名称须唯一')
         points.add(pid)
         names.add(name)
         need(p['evidence'].strip(),'缺少我方卖点依据')
-        shots=p['shots']
-        need(3<=len(shots)<=5,f'{name} 需要 3–5 张独立画面')
+        shots=p.get('shots')
+        if web:
+            need(isinstance(shots,list) and len(shots)==4,f'{name} 须选四张有效主参考，分别制作四套。多余的保留在图库')
+        else:
+            need(3<=len(shots)<=5,f'{name} 需要 3–5 张独立画面')
+        originals=set()
         ideas=set()
         for ix,s in enumerate(shots,1):
+            if web:
+                need(isinstance(s,dict) and all(matching.observation(s.get(x)) for x in ('ref','product','type','idea','borrow')),
+                     f'{pid} 第 {ix} 套缺主参考、产品角度、类型、画面任务或借鉴方式')
+                need(s.get('mode') in ('A','B') and type(s.get('n',1)) is int and s.get('n',1)==1,
+                     '每套只选一种模式，变体不能抵扣四套')
             ref=s['ref']
             r=lookup(ref)
+            if web:
+                need(r['sha256'] not in originals, f'{pid} 同一主图不能重复计数')
+                originals.add(r['sha256'])
+                need(r['official'] or matching.observation(s.get('fallback_reason')),
+                     f'{pid} 优先使用品牌官网，请说明官网扩搜经过和补充来源的必要性')
+                matching.validate_brief(s.get('match_brief'))
+                brief=s['match_brief']
+                need(brief['action'].strip()!=brief['result'].strip(),'分开写本品动作与可见结果')
             issue=matching.primary_issue(r,pid)
             need(not issue,f'{pid} 第 {ix} 张 {ref} · {issue}')
             idea=s['idea'].strip()
@@ -70,6 +114,8 @@ def compile_plan(spec, refs, products, counts, shortfall, legacy=None):
             new[key]=dict(ref=ref,mode=s['mode'],variant=ix,point=pid,name=name,
                           evidence=p['evidence'],kind=s['type'],idea=idea,borrow=s['borrow'],
                           product=s['product'])
+            if web:
+                new[key].update(website=r['official'],route='ABCD'[ix-1],fallback_reason=s.get('fallback_reason',''))
             # Only unchanged shots already stored by an earlier version may lack a brief.
             if 'match_brief' not in s and (legacy or {}).get(key)==new[key]:
                 continue
@@ -79,7 +125,7 @@ def compile_plan(spec, refs, products, counts, shortfall, legacy=None):
                 raise SystemExit(f'{key} · {error}') from None
             new[key]['match_brief']=s['match_brief']
     need(new,'未提供卖点')
-    return new,found
+    return new
 
 def progress(rows):
     result={}
@@ -96,6 +142,7 @@ def validate_record(job,a,refs,products):
          '仅接受生图工具直接输出的完整位图，禁止混合制作')
     need(a['product']==job['product'],'使用计划中的产品角度')
     if a['status']=='pass':
+        if 'route' in job:matching.validate_brief(job.get('match_brief'))
         matching.check_pass(job,a)
         need(a.get('visual_check') is True,'尚未完成视觉检查')
         need(job['kind']!='概念视觉' or a.get('illustration') is True,'概念图须标明示意性质')

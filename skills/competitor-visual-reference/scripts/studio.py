@@ -83,11 +83,19 @@ def catalog(paths):
 
 def coverage():
     used={s['brand'] for r in refs.values() if r["category"] not in ("待分类","排除")
-          for s in r["sources"] if not campaign_mode or not campaign.campaign_url(s["page"])}
+          for s in r["sources"] if (not campaign.campaign_url(s["page"]) if campaign_mode else campaign.official(s,brands))}
     return {k:sum(b in used and v['group']==k for b,v in brands.items()) for k in ['direct','cross']}
 
 def legacy_shots():
     return {k:{f:x for f,x in j.items() if f!='paused'} for k,j in jobs.items() if 'match_brief' not in j}
+
+def website_guard(active,refs,products,project,point=None):
+    require(P('landing-plan.json').is_file(),'旧清单仅可查看，请按卖点补齐四套主参考后重新 plan')
+    spec=load('landing-plan.json')
+    require(spec.get('product')==project['product'],'当前产品与计划不符')
+    expected=campaign.web_plan(spec,refs,products,project['brands'],point=point)
+    now={k:j for k,j in active.items() if not j.get('paused') and (point is None or j.get('point')==point)}
+    require(now==expected,'卖点计划与当前任务不一致，检查四张主图、产品和对应依据')
 
 def check_shot(job):
     matching.primary(refs[job["ref"]],job.get("point"))
@@ -103,37 +111,19 @@ def check_shot(job):
 
 def plan(selection):
     require(selection["product"]==project["product"],"wrong product")
-    if campaign_mode:
-        new,counts=campaign.compile_plan(selection,refs,products,coverage(),project.get("shortfall"),legacy_shots())
-        for key,row in new.items():
-            if history(key):
-                require({k:v for k,v in jobs[key].items() if k!='paused'}==row,"已有记录的镜头不能覆盖")
-        commit_plan(new,selection)
-        save('campaign-plan.json',dict(spec=selection,counts=counts))
-        return
+    require(not campaign_mode,'历史项目只读')
     counts=coverage()
     if counts["direct"]<6 or counts["cross"]<3:
         require(project.get('shortfall'),"research incomplete: expand or document genuine shortfall")
-    new={}
-    seen=set()
-    for row in selection["items"]:
-        ref=row['ref']
-        require(ref not in seen,'use one selection per reference')
-        seen.add(ref)
-        require(ref in refs and refs[ref]["category"] not in ("排除","待分类"),"review reference first")
-        matching.primary(refs[ref])
-        if "match_brief" in row:matching.validate_brief(row["match_brief"])
-        require(row["mode"] in ["A","B","AB"] and type(row["n"]) is int and row["n"]>0,"bad selection")
-        for i in range(row["n"]):
-            for mode in row["mode"]:
-                key=ref+'-'+mode+'-'+str(i+1)
-                new[key]=dict(ref=ref,mode=mode,variant=i+1)
-                old=jobs.get(key,{})
-                brief=row.get("match_brief",old.get("match_brief"))
-                if brief is not None:
-                    require(not history(key) or old.get("match_brief")==brief,"已有记录的镜头不能覆盖")
-                    new[key]["match_brief"]=brief
+    selection=visual_rules.clean(selection)
+    new=campaign.web_plan(selection,refs,products,brands)
+    for key,row in new.items():
+        r=refs[row['ref']]
+        require(P(r['file']).is_file() and digest(r['file'])==r['sha256'],'请核实主参考原件')
+        if history(key):
+            require({k:v for k,v in jobs[key].items() if k!='paused'}==row,'已有生成记录，不能覆盖原匹配依据')
     commit_plan(new,selection)
+    save('landing-plan.json',selection)
 
 def commit_plan(new,selection):
     if not new:print("selection cleared; previous attempts retained")
@@ -293,8 +283,17 @@ def record(key,path):
     require(type(a.get("prior_attempts",0)) is int and a.get("prior_attempts",0)>=0 and
             len(hist)+sum(x.get("prior_attempts",0) for x in hist)+a.get("prior_attempts",0)<4,"超出调用次数")
     if a["status"]=="pass":check_shot(job)
-    if campaign_mode:campaign.validate_record(job,a,refs,products)
-    else:matching.check_pass(job,a)
+    campaign.validate_record(job,a,refs,products)
+    if not campaign_mode and a['status']=='pass':
+        used={p['sha256'] for p in [*refs.values(),*products.values()]}
+        for k,j in jobs.items():
+            if j.get('paused'):continue
+            for previous in history(k):
+                if previous['status']=='pass':
+                    used.add(previous['outputs'][previous.get('winner',0)]['sha256'])
+        winner=a.get('winner',0)
+        require(type(winner) is int and 0<=winner<len(a['files']),'wrong winner')
+        require(digest(a['files'][winner]) not in used,'主参考、产品图或其他方案成图不可重复计数')
     check_inputs(a)
     data=required_cast(key)
     paths={P(f).resolve() for f in a["inputs"]}
@@ -350,6 +349,17 @@ def board(check=False):
                 if not row.get('paused') and not campaign_mode:matching.check_pass(row,a)
                 require(a['primary']==row['ref'] and a['product'] in products,"broken trace")
     ks=load('campaign-plan.json') if campaign_mode and P('campaign-plan.json').exists() else {}
+    if not campaign_mode:
+        issues={}
+        for point in {j.get('point') for j in jobs.values() if not j.get('paused')}:
+            try:website_guard(jobs,refs,products,project,point)
+            except SystemExit as error:issues[point]=str(error)
+        for row in rows:
+            if not row.get('paused') and row.get('point') in issues:
+                row['primary_issue']=issues[row.get('point')]
+        if check:
+            website_guard(jobs,refs,products,project)
+            campaign.validate_winners(rows,refs,products)
     if check and campaign_mode:
         require(ks,"需要 Campaign 计划")
         expected,_=campaign.compile_plan(ks["spec"],refs,products,coverage(),project.get("shortfall"),legacy_shots())
@@ -371,11 +381,11 @@ def board(check=False):
         functional_review=r['history'][-1].get('functional_review') if r['status']=='通过' else None)
         for r in rows if 'match_brief' in r and not r.get('paused')}
     summary['without_brief']=[r['key'] for r in rows if 'match_brief' not in r and not r.get('paused')]
-    if campaign_mode:
-        summary.update(points=campaign.progress(rows),campaigns=ks.get('counts',{}))
+    summary['points']=campaign.progress(rows)
+    if campaign_mode:summary['campaigns']=ks.get('counts',{})
     save("report.json",summary)
     print(json.dumps(summary,ensure_ascii=False))
-    if check and campaign_mode:require(not summary["exhausted"],"本批有镜头重试耗尽，不能报全量通过")
+    if check:require(not summary["exhausted"],"本批有镜头重试耗尽，不能报全量通过")
     if check:require(any(not r.get("paused") for r in rows) and not pending,"production paused or pending")
 
 if __name__=="__main__":
@@ -397,7 +407,12 @@ if __name__=="__main__":
     products=snapshot["pics"]
     refs=load("refs.json") if P("refs.json").exists() else {}
     jobs=load("jobs.json") if P("jobs.json").exists() else {}
-    require(all(("point" in v)==campaign_mode for v in jobs.values()),"请为不同模式分别建目录")
+    require(all((("point" in v and "route" not in v)==campaign_mode) for v in jobs.values()),"请为不同模式分别建目录")
+    if campaign_mode:
+        require(cmd in ('board','check'),'历史 Campaign 仅供查看和复核，新项目请按网页卖点建档')
+    elif cmd in ('preflight','record'):
+        require(args and args[0] in jobs and not jobs[args[0]].get('paused'),'inactive job')
+        website_guard(jobs,refs,products,project,jobs[args[0]].get('point'))
     ledger=load("ledger.json") if P("ledger.json").exists() else {}
     actual={str(p):digest(p) for p in P("trials").glob("*/*/record.json")}
     require(actual==ledger,"incomplete trial history: recover original records before proceeding")
@@ -405,6 +420,11 @@ if __name__=="__main__":
     require(all(not v.get("paused") or history(k) for k,v in jobs.items()),"missing paused history")
     casting=load("casting.json") if P("casting.json").exists() else {}
     if casting:require(casting["product"]==project["product"] and casting==load("casting/"+casting["revision"]+".json"),"casting snapshot mismatch")
+    if not campaign_mode and cmd in ("preflight","record"):
+        for row in jobs.values():
+            if row.get("paused") or row.get("point")!=jobs[args[0]].get("point"):continue
+            r=refs[row["ref"]]
+            require(P(r["file"]).is_file() and digest(r["file"])==r["sha256"],"主参考原件缺失或已变化")
     if cmd=="cast":casting=cast(load(args[0]));write_cast(casting)
     elif cmd=="choose":casting=choose(casting,load(args[0]));write_cast(casting)
     elif cmd=="preflight":preflight(*args);sys.exit()
@@ -417,7 +437,7 @@ if __name__=="__main__":
                 require(isinstance(points,list) and all(matching.written(x) for x in points),"style_only_for 填卖点编号数组")
                 refs[k]["style_only_for"]=points
             refs[k].update(category=v["category"],note=v["note"])
-            if campaign_mode:
+            if "concept_ok" in v:
                 refs[k].update(concept_ok=v.get("concept_ok") is True,mechanism=v.get("mechanism",""),selling=v.get("selling",""))
         save("refs.json",refs)
     elif cmd=="plan":plan(load(args[0]));jobs=load("jobs.json")
