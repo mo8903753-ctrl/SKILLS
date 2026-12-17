@@ -1,0 +1,4 @@
+interface:
+  display_name: "竞品视觉参考生图"
+  short_description: "按卖点和原图选角、复刻摄影与产品外观，供预热页与众筹详情页共用"
+  default_prompt: "使用 $competitor-visual-reference 按实际卖点找原图并核对产品、人物和必要短字。"

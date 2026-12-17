@@ -26,6 +26,8 @@ cp -R SKILLS/skills/* ~/.codex/skills/         # Codex
 |---|---|
 | **ad-flywheel-impact** | 投放飞轮·震慑版（3.1-team）：静态完整广告生图 + AI 投广视频必触发分支（UGC 数字人/生活场景/多品类快剪/大色块视觉创意，Google Flow 优先、关键帧先对齐、三套去品牌外框复刻）+ 有源片时联动 `crowdfunding-ad-video`。Figma 只收纳成品，不能替代生图。 |
 | **landingpage** | 众筹预热页中英文文案生成器（从产品 Excel 出） |
+| [**competitor-visual-reference**](skills/competitor-visual-reference/SKILL.md) | 按卖点筛选竞品图片，核对产品外观、人物和场景，用于预热页及众筹详情页生图。 |
+| [**kickstarter-campaign-visuals**](skills/kickstarter-campaign-visuals/SKILL.md) | 按 Kickstarter 详情页板块生成候选图，在本地工作台选图并统一风格。请将上面的共用技能安装到同级目录。 |
 | **luodiye-zhenshe** | 落地页震慑版：Kickstarter / 众筹预热落地页全流程（全量盘点素材 → 按卖点查竞品动效 → GSAP 滚动交互页 → Wix 自定义元素 + 原生表单收邮箱 → 截图自检 → 发布交接），含完整案例源码。 |
 | **ad-copywriting** | Meta / Google 海外广告文案（从 KSP 或预热页文案出） |
 | **pretest-report-v2** | 预热投广前测报告（从 Meta 后台导出数据出）；`pretest-report` 为初版 |

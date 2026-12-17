@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参考图库与版本对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#1f2926;font:15px/1.6 system-ui,sans-serif}main,header,nav{padding:18px 4vw}h1{margin:0;font:600 28px/1.4 system-ui}header{padding-top:32px}nav,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{position:sticky;top:0;background:#f4f3eff5;border-block:1px solid #d7d9d4;z-index:1}button,select,input{background:white;border:1px solid #ccc;border-radius:6px;padding:9px;font:inherit;color:inherit;max-width:100%}button{cursor:pointer}button.on,button:hover{background:#164e46;color:white}input[type=number]{width:68px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}article{background:white;border-radius:9px;padding:14px;overflow-wrap:anywhere}article:has(input:checked){box-shadow:0 0 0 2px #197769}p{margin:8px 0}img{display:block;object-fit:contain;background:#eeefeb;width:100%;height:255px;border-radius:5px}a{color:#285f54}small{color:#596660}.wide{grid-column:1/-1}.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.trip img{height:min(31vw,460px)}b{font-weight:600}details{margin-block:10px}summary{cursor:pointer}#save{margin-left:auto}label{cursor:pointer}#msg{color:#9a4c20}input[type=checkbox]{accent-color:#165d4b;width:17px;height:17px}
+.proof{margin:12px 0;border-left:3px solid #28695b;background:#f3f7f5;padding:8px 14px}.proof ul{margin:4px 0;padding-left:20px}.warn{color:#904314}
+</style>
+<header><h1 id="title"></h1><div id="meta"></div><div id="msg"></div></header>
+<nav><a id="cast" href="casting.html" hidden>真人选角 ↗</a><button id="lib" class="on">参考图库</button><button id="results">全部版本</button>
+<select id="point" aria-label="按卖点筛选" hidden><option value="">全部卖点</option></select>
+<select id="brand" aria-label="品牌"><option value="">全部品牌</option></select>
+<select id="cat" aria-label="分类"><option value="">全部分类</option></select>
+<input type="search" id="q" placeholder="搜索卖点、动作、短字或编号">
+<button id="selected">只看已选</button><button id="save" class="on"></button></nav>
+<main id="grid"></main>
+<script>
+const d=__STATE__, $=id=>document.getElementById(id)
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const pic=(p,caption)=>'<div><a target="_blank" rel="noopener" href="'+esc(p.file)+'"><img loading="lazy" src="'+esc(p.thumb)+'" alt="'+esc(caption)+'"></a><small>'+esc(caption)+' · '+p.size.join(' × ')+' · 点击看原图</small></div>'
+const roles={bubble:'气泡',icon:'图标',action:'动作',status:'状态',parameter:'参数',label:'短标签'}
+function words(items){
+ return '<ul>'+items.map(w=>'<li>'+esc(roles[w.role])+' '+esc(w.anchor)+'　<b>'+esc(w.text)+'</b></li>').join('')+'</ul>'
+}
+const repeated=new Set(d.repeated.flat())
+function brief(j){
+ const b=j.match_brief
+ if(!b)return '<p class="warn">未登记卖点对应与功能短字'+(j.point?'（旧计划）':'')+'</p>'
+ return '<div class="proof"><b>卖点对应检查 · '+(b.fit==='same'?'同一表达':'同需求类比')+'</b>'+
+ '<p>需求　'+esc(b.need)+'</p><p>本品　'+esc(b.action)+' → '+esc(b.result)+'</p>'+
+ '<p>原图　'+esc(b.ref_action)+' → '+esc(b.ref_result)+'</p><p>对应依据　'+esc(b.why)+'</p>'+
+ (repeated.has(j.ref)?'<p class="warn">不同原图使用了相同的动作和结果描述，请对照原图确认。</p>':'')+
+ '<b>图内必留</b> '+(b.required_text.length?words(b.required_text):'无需功能短字 · '+esc(b.no_text_reason))+'</div>'
+}
+function readback(a){
+ const v=a.functional_review
+ if(a.status!=='pass'||!v||!Array.isArray(v.items))return ''
+ return '<div class="proof"><b>选用稿 '+((a.winner||0)+1)+' · 图内复核</b><p>'+esc(v.visible_result)+'</p>'+
+ (v.items.length?words(v.items):'无功能短字')+'<p>'+esc(v.note)+'</p></div>'
+}
+const choices=new Map()
+for(const j of d.rows)if(!j.paused&&!j.primary_issue){
+ const old=choices.get(j.ref)
+ choices.set(j.ref,{ref:j.ref,...(!d.campaign&&j.match_brief?{match_brief:j.match_brief}:{}),mode:old&&old.mode!==j.mode?'AB':j.mode,n:Math.max(old?.n||1,j.variant)})
+}
+let result=false,only=false
+$('cast').hidden=!d.hasCast
+$('title').textContent=d.title
+$('meta').textContent='直接竞品 '+d.coverage.direct+'　跨品类 '+d.coverage.cross+'　参考图 '+Object.keys(d.refs).length+'　生成任务 '+d.rows.length+'　·　A 内部测试　B 改编候选　·　覆盖数仅供研究统计，逐图核对卖点　·　修改选择后请导出清单'
+if(d.campaign){
+ $('point').hidden=false
+ $('results').textContent='卖点生产表与全部版本'
+ const c=d.ks.counts||{}
+ $('meta').textContent+='　·　相关众筹 '+(c.related||0)+'　跨品类众筹 '+(c.cross||0)
+ for(const [key,name] of new Map(d.rows.filter(r=>r.point&&!r.paused).map(r=>[r.point,r.name])))$('point').add(new Option(name,key))
+}
+$('msg').textContent=d.gap
+for(const k in d.brands)$('brand').add(new Option(k,k))
+for(const c of new Set(Object.values(d.refs).map(r=>r.category)))$('cat').add(new Option(c,c))
+function count(){
+ if(d.campaign){$('save').textContent='导出参考候选 · '+choices.size;return}
+ $('save').textContent='导出 '+choices.size+' 组 · '+[...choices.values()].reduce((s,x)=>s+x.n*x.mode.length,0)+' 张'
+}
+function render(){
+ for(const k of ['lib','results','selected'])$(k).classList.toggle('on',k==='selected'?only:k==='results'?result:!result)
+ $('grid').replaceChildren()
+ const matches=(id,r,extra='')=>(!$('point').value||d.rows.some(j=>j.point===$('point').value&&j.ref===id)||(!result&&r.style_only_for?.includes($('point').value)))&&(!only||choices.has(id))&&(!$('cat').value||r.category===$('cat').value)&&r.sources.some(s=>!$('brand').value||s.brand===$('brand').value)&&[id,r.category,r.note,r.selling,r.mechanism,extra,...r.sources.map(s=>s.brand)].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase())
+ if(result)for(const j of d.rows){
+   const r=d.refs[j.ref]
+   if(($('point').value&&j.point!==$('point').value)||!matches(j.ref,r,[j.key,j.status,j.name,j.idea,j.kind,j.borrow,JSON.stringify(j.match_brief),...j.history.map(a=>JSON.stringify(a.functional_review))].join(' ')))continue
+   const el=document.createElement('article');el.className='wide'
+   el.innerHTML='<b>'+esc(j.key)+' · '+(j.mode==='A'?'内部测试':'改编候选')+' · '+esc(j.status)+'</b>'
+   if(j.point){
+    el.innerHTML+='<h2>'+esc(j.name)+' · '+esc(j.kind)+(j.kind==='概念视觉'?'（示意）':'')+'</h2><p>'+esc(j.idea)+'</p><p>借鉴　'+esc(j.borrow)+'</p><small>依据　'+esc(j.evidence)+'</small>'
+    if(!j.history.length)el.innerHTML+='<div class="trip">'+pic(r,'主参考 · '+r.sources[0].brand)+pic(d.products[j.product],'产品 · '+j.product)+'</div>'
+   }
+   if(j.primary_issue)el.innerHTML+='<p class="warn">'+esc(j.primary_issue)+'</p>'
+   el.innerHTML+=brief(j)
+   for(const a of j.history){
+    const block=document.createElement('section')
+    block.innerHTML='<p>第 '+a.attempt+' 次　'+esc(a.status)+'　'+esc(a.qa)+'　'+esc(a.change)+'</p>'+
+      (a.casting?'<details><summary>本次选角与环境参考</summary><div class="trip">'+Object.entries(a.casting.faces).map(([k,v])=>pic(v,k+' · '+v.id)).join('')+(a.casting.scene?pic(a.casting.scene,'实景参考'):'无独立实景图')+'</div></details>':'')+
+      a.outputs.map((p,i)=>'<div class="trip">'+pic(r,'主参考 · '+r.sources[0].brand)+pic(d.products[a.product],'产品 · '+a.product)+pic(p,a.status==='pass'&&(a.winner||0)===i?'选用':'留档')+'</div>').join('')+
+      readback(a)+'<details><summary>生成记录</summary>'+esc(a.tool)+'　'+esc(a.at)+'</details>'
+    el.append(block)
+   }
+   $('grid').append(el)
+ }
+ else for(const [id,r] of Object.entries(d.refs)){
+   const links=d.rows.filter(j=>!j.paused&&j.ref===id&&(!$('point').value||j.point===$('point').value))
+   if(!matches(id,r,links.map(j=>[j.name,JSON.stringify(j.match_brief)].join(' ')).join(' ')))continue
+   const el=document.createElement('article'),c=choices.get(id)
+   el.innerHTML=pic(r,id)+'<p><b>'+esc([...new Set(r.sources.map(s=>s.brand))].join(' / '))+' · '+esc(r.category)+'</b></p><p>'+esc(r.note)+'</p>'+
+    '<div class="controls"><label><input type="checkbox" '+(c?'checked':'')+'> 选用</label><select aria-label="模式"><option>AB</option><option>A</option><option>B</option></select><input type="number" aria-label="每版张数" min="1" value="'+(c?.n||1)+'"> 每版</div>'+
+    '<details><summary>查看来源</summary>'+r.sources.map(s=>'<a target="_blank" rel="noreferrer" href="'+esc(s.page)+'">'+esc(s.brand)+' · '+esc(s.type)+' '+esc(s.seconds??'')+'</a>').join('<br>')+'</details>'
+   const [ch,mode,n]=el.querySelectorAll('input,select')
+   if(d.campaign){
+    mode.hidden=n.hidden=true
+    n.parentElement.lastChild.textContent='加入候选'
+    ch.parentElement.lastChild.textContent=''
+    const meta=document.createElement('p')
+    meta.textContent=[r.selling,r.mechanism,r.concept_ok?'已审概念图':''].filter(Boolean).join(' · ')
+    el.append(meta)
+   }
+   if(r.style_only_for?.length){
+    const warn=document.createElement('p');warn.className='warn'
+    warn.textContent='仅风格参考 · '+r.style_only_for.join(' / ');el.append(warn)
+   }
+   for(const j of links)if(j.match_brief){
+    const info=document.createElement('details')
+    info.innerHTML='<summary>'+esc(j.name||j.key)+' · 卖点对应检查</summary>'+brief(j)
+    el.append(info)
+   }
+   mode.value=c?.mode||'AB'
+   if(['排除','待分类',...d.styleOnly].includes(r.category)||r.style_only_for?.includes($('point').value))ch.disabled=mode.disabled=n.disabled=true
+   el.onchange=e=>{
+    if(e.target!==ch)ch.checked=true
+    n.value=Math.max(1,Math.floor(Number(n.value)||1))
+    if(ch.checked)choices.set(id,{...c,ref:id,mode:mode.value,n:Number(n.value)})
+    else choices.delete(id)
+    count()
+    if(only&&!ch.checked)render()
+   }
+   $('grid').append(el)
+ }
+ if(!$('grid').childElementCount)$('grid').textContent='当前没有匹配项'
+ count()
+}
+$('lib').onclick=()=>{result=false;render()}
+$('results').onclick=()=>{result=true;only=false;for(const k of ['brand','cat','q'])$(k).value='';render()}
+$('selected').onclick=()=>{only=!only;render()}
+for(const k of ['q','brand','cat','point'])$(k).oninput=render
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(d.campaign?{product:d.title,shortlist:[...choices.keys()]}:{product:d.title,items:[...choices.values()]},null,2)],{type:'application/json'}))
+ a.download=d.campaign?'shortlist.json':'selection.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+if(d.campaign&&d.rows.length)result=true
+render()
+</script></html>

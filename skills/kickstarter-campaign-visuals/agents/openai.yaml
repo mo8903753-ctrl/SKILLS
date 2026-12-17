@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kickstarter 详情页视觉生产"
+  short_description: "按众筹板块选图，生成四套候选，试样验收后用本地工作台进行整页选图和风格统一"
+  default_prompt: "使用 $kickstarter-campaign-visuals 根据产品资料制作 Kickstarter 内部详情页视觉，先交四个试验板块。"
