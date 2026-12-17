@@ -11,7 +11,7 @@ class Landing extends HTMLElement {
     if(this.life) return;
     this.life=new AbortController();
     const {signal}=this.life;
-    this.classList.add('lp-v2');
+    this.classList.add('lp-zhenshe');
     this.replaceChildren(el('style','',css));
     const part=this.getAttribute('part')||'all';
     const pins=[],slots=[];

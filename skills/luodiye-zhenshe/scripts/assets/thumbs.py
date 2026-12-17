@@ -1,4 +1,4 @@
-"""V2 read-only inventory. Cache by relative path and content, keep video timecodes."""
+"""Read-only inventory. Cache by relative path and content, keep video timecodes."""
 import hashlib, json, os, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
