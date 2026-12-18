@@ -1,4 +1,4 @@
 interface:
   display_name: "落地页震慑版"
-  short_description: "按产品证据设计众筹预热页，补齐素材、制作滚动交互并核验 Wix 留资路径"
-  default_prompt: "使用 $luodiye-zhenshe 制作或评审这个众筹预热页，按本次要求确定范围，缺少必要画面时联动竞品视觉参考。"
+  short_description: "独立完成三套可交互预热页、视觉制作与跨端评审，选版后精修并保留原稿"
+  default_prompt: "使用 $luodiye-zhenshe 制作三套完整预热页，自动评审后供我选择。"

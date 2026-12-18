@@ -41,7 +41,7 @@ for(const j of d.rows)if(!j.paused&&!j.primary_issue)choices.set(j.ref,{ref:j.re
 let result=false,only=false
 $('cast').hidden=!d.hasCast
 $('title').textContent=d.title
-$('meta').textContent='直接竞品 '+d.coverage.direct+'　跨品类 '+d.coverage.cross+'　参考图 '+Object.keys(d.refs).length+'　·　勾选用于提名候选，正式计划逐卖点核验四张主参考'
+$('meta').textContent='直接竞品 '+d.coverage.direct+'　跨品类 '+d.coverage.cross+'　参考图 '+Object.keys(d.refs).length+'　·　勾选用于提名候选，按计划逐卖点核验主参考与方向'
 if(d.rows.some(r=>r.point&&!r.paused)){
  $('point').hidden=false
  $('results').textContent='卖点与版本对照'

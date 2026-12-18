@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真人选角</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5vw 8vh;max-width:1420px;font:15px/1.6 system-ui;color:#242a27;background:#f5f4ef}
+header{display:flex;align-items:center;gap:20px;padding:18px 0;position:sticky;top:0;background:inherit;flex-wrap:wrap;border-bottom:1px solid #ccc}
+button{cursor:pointer;border:0;border-radius:6px;padding:12px 20px;background:#174d45;color:white;font:inherit;margin-left:auto}
+a{color:#22574b}h1,h2,h3{margin:0;font-weight:600}h2{margin-top:32px}h3{margin:20px 0 10px}
+section{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+article,aside{background:white;border-radius:8px;padding:14px;overflow-wrap:anywhere}
+article:has(:checked){outline:2px solid #25695c}img{width:100%;height:245px;object-fit:contain;display:block;background:#eeefeb;margin:0 0 10px}
+aside{display:flex;align-items:center;gap:14px;margin:10px 0;flex-wrap:wrap}aside img{width:150px;height:110px;margin:0}
+label{display:block;cursor:pointer;font-weight:600}input{accent-color:#174d45}small{color:#6b736e}strong{color:#97511e}
+</style><header><h1>真人选角</h1><a href="index.html">返回参考图库</a><button id="export">导出选角清单</button></header>
+<p id="title"></p><p>每个角色按适配度排列。内部试样不得视作已授权的公开素材。修改后请导出清单，交给执行者应用。人像仅供项目内部选角。</p><main></main>
+<script>
+const d=__CAST__,root=document.querySelector('main'),picks={}
+function el(parent,tag,text){const n=document.createElement(tag);n.textContent=text??'';parent.append(n);return n}
+function pic(parent,p,alt){const a=el(parent,'a');a.href=p.file;a.target='_blank';a.rel='noopener';const im=el(a,'img');im.alt=alt;im.src=p.thumb;im.loading='lazy'}
+document.querySelector('#title').textContent=d.product
+let count=0
+for(const [job,s] of Object.entries(d.jobs)){
+ picks[job]={}
+ el(root,'h2',job+'　'+(s.mode==='A'?'内部测试':'改编候选'))
+ const aside=el(root,'aside');pic(aside,s.primary,'竞品构图')
+ if(s.scene)pic(aside,s.scene,'环境实拍')
+ el(aside,'span',s.scene?'使用独立实景参考':s.mode==='A'?'沿用主参考的环境':'按主参考的空间和光线改编环境')
+ if(!s.roles.length)el(aside,'span','无可辨人脸')
+ for(const role of s.roles){
+  el(root,'h3',role.name)
+  const list=el(root,'section'),group='role'+count++
+  if(!role.candidates.some(c=>c.id===role.pick&&c.ok))el(list,'strong','当前人选不可用，请改选或补充授权')
+  else picks[job][role.name]=role.pick
+  for(const c of role.candidates){
+   const card=el(list,'article');pic(card,c,c.id)
+   const label=el(card,'label'),radio=el(label,'input')
+   radio.type='radio';radio.name=group;radio.disabled=!c.ok;radio.checked=c.id===role.pick
+   radio.onchange=()=>picks[job][role.name]=c.id
+   el(label,'span',c.id+' · '+(c.internal_only?'仅内部试样 · 未核实商用授权':c.ok?'授权已核实':'待核实，不可选'))
+   el(card,'p',c.note);el(card,'small',c.source)
+  }
+ }
+}
+document.querySelector('#export').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({product:d.product,revision:d.revision,picks},null,2)],{type:'application/json'}))
+ a.download='picks.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+</script></html>

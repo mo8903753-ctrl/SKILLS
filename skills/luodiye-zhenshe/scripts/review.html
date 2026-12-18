@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整页审阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8e8e5;color:#222925;font:15px/1.5 system-ui}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 4%;background:#fcfcf9;position:sticky;top:0;border-bottom:1px solid #ccc}
+nav{display:flex;flex-wrap:wrap;gap:6px}button{cursor:pointer;border:1px solid #ccc;color:inherit;background:transparent;border-radius:6px;padding:9px 14px}
+button.on{color:white;background:#21403a}main{max-width:860px;margin:18px auto}img{display:block;width:100%}a{color:inherit}
+main.phone{width:min(390px,100%)}main.compare{max-width:1480px;padding:0 3vw}section{margin-bottom:34px}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}p{padding:18px;background:white;margin:0}small{display:block;padding:8px 0}
+</style>
+<header><b id="name"></b><nav><button>整页选稿</button><button>手机宽度</button><button>首轮整页</button><button>逐图对照</button></nav><a href="index.html">返回图库</a></header><main></main>
+<script>
+const d=__DATA__, main=document.querySelector('main'), buttons=[...document.querySelectorAll('button')]
+document.getElementById('name').textContent=d.product+' · 内部审阅'
+function node(p,t,label){const n=document.createElement(t);n.textContent=label||'';p.append(n);return n}
+function pic(p,im,label){
+ if(!im){node(p,'p',label+' · 尚无成图');return}
+ const a=node(p,'a');a.href=im.file;a.target='_blank';a.rel='noopener'
+ const img=node(a,'img');img.src=im.file;img.alt=label;img.loading='lazy';img.style.aspectRatio=im.size.join('/')
+}
+function show(i){
+ buttons.forEach((b,j)=>b.classList.toggle('on',i===j))
+ main.replaceChildren();main.className=i===1?'phone':i===3?'compare':''
+ for(const r of d.rows){
+  if(i!==3){if(r.on_page)pic(main,i===2?r.base:r.chosen,r.key);continue}
+  const s=node(main,'section')
+  node(s,'b',r.title+'　'+r.key+(r.locked?'　场景锁定或待分类':'')+(r.on_page?'　已排入页面':'　备选'))
+  const brief=r.match_brief
+  if(brief){
+   node(s,'small','目标　'+brief.action+' → '+brief.result)
+   node(s,'small','图内必留　'+(brief.required_text.map(w=>w.anchor+'「'+w.text+'」').join(' / ')||brief.no_text_reason))
+  }
+  const box=node(s,'article')
+  ;[r.base,...r.versions.map(v=>v.image)].forEach((p,j)=>{
+    const cell=node(box,'div'),v=r.versions[j-1]
+    const label=(j?'调整 '+j:'首轮')+(p&&r.pick===j?' · 选用':'')+(v&&!v.eligible?' · 仅留档':'')
+    node(cell,'small',label);pic(cell,p,label);if(v)node(cell,'small',v.qa)
+    const check=v?v.functional_review:r.functional_review
+    if(v?.review_error)node(cell,'small',v.review_error)
+    else if(brief&&p&&check){
+     node(cell,'small','可见结果　'+check.visible_result)
+     node(cell,'small','图内读回　'+(check.items.map(w=>w.anchor+'「'+w.text+'」').join(' / ')||'无功能短字'))
+     node(cell,'small',check.note)
+    }
+  })
+ }
+ if(!main.childElementCount)node(main,'p','尚未选定上页图片，可在逐图对照中查看全部版本。')
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script></html>

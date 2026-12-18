@@ -90,12 +90,12 @@ def legacy_shots():
     return {k:{f:x for f,x in j.items() if f!='paused'} for k,j in jobs.items() if 'match_brief' not in j}
 
 def website_guard(active,refs,products,project,point=None):
-    require(P('landing-plan.json').is_file(),'旧清单仅可查看，请按卖点补齐四套主参考后重新 plan')
+    require(P('landing-plan.json').is_file(),'旧清单仅可查看，请按卖点补齐主参考后重新 plan')
     spec=load('landing-plan.json')
     require(spec.get('product')==project['product'],'当前产品与计划不符')
     expected=campaign.web_plan(spec,refs,products,project['brands'],point=point)
     now={k:j for k,j in active.items() if not j.get('paused') and (point is None or j.get('point')==point)}
-    require(now==expected,'卖点计划与当前任务不一致，检查四张主图、产品和对应依据')
+    require(now==expected,'卖点计划与当前任务不一致，检查主图、产品和对应依据')
 
 def check_shot(job):
     matching.primary(refs[job["ref"]],job.get("point"))
@@ -113,15 +113,44 @@ def plan(selection):
     require(selection["product"]==project["product"],"wrong product")
     require(not campaign_mode,'历史项目只读')
     counts=coverage()
-    if counts["direct"]<6 or counts["cross"]<3:
+    profile=selection.get('profile','classic')
+    if P('landing-plan.json').exists():
+        require(load('landing-plan.json').get('profile','classic')==profile,'切换生产规格请另建目录')
+    require(profile=='portfolio' or P('landing-plan.json').exists() or project.get('scope')=='single',
+            '新建完整项目请用 profile=portfolio，单图请在 project.json 设 scope=single')
+    if counts["direct"]<8 or counts["cross"]<6:
         require(project.get('shortfall'),"research incomplete: expand or document genuine shortfall")
     selection=visual_rules.clean(selection)
     new=campaign.web_plan(selection,refs,products,brands)
+    if profile=='portfolio':
+        for point in selection['points']:
+            for item in point['pool']:
+                ref=refs[item['ref']]
+                require(P(ref['file']).is_file() and digest(ref['file'])==ref['sha256'],'参考池原件缺失或受损')
+    # Scope attempts to a logical slot, even after a different agent takes over.
+    for row in new.values():
+        chain=[(k,j) for k,j in jobs.items() if j.get('point')==row['point']
+               and j.get('variant')==row['variant'] and history(k)]
+        if chain:
+            active=[j for k,j in chain if not j.get('paused')]
+            prior={j['ref'] for k,j in chain}
+            require(len(prior|{row['ref']})<=2,'每个位置最多更换一次主参考')
+            require(all(j['mode']==row['mode'] and j['route']==row['route'] for k,j in chain),
+                    '不可通过改模式或方向重置记录')
+            if active and active[0]['ref']!=row['ref']:
+                require(row['ref'] not in prior,'不能重新激活旧主参考')
+                records=next(history(k) for k,j in chain if not j.get('paused'))
+                require(sum(1+a.get('prior_attempts',0) for a in records)>=4 and
+                        not any(a['status']=='pass' for a in records),'当前参考尚未耗尽或已通过')
     for key,row in new.items():
         r=refs[row['ref']]
         require(P(r['file']).is_file() and digest(r['file'])==r['sha256'],'请核实主参考原件')
         if history(key):
             require({k:v for k,v in jobs[key].items() if k!='paused'}==row,'已有生成记录，不能覆盖原匹配依据')
+    for oldkey,old in jobs.items():
+        if oldkey in new or old.get('paused') or not history(oldkey):continue
+        require(any(j['point']==old['point'] and j['variant']==old['variant'] for j in new.values()),
+                '已开始的位置不能从计划中消失，请保留或按原位置换参考')
     commit_plan(new,selection)
     save('landing-plan.json',selection)
 
@@ -136,6 +165,11 @@ def commit_plan(new,selection):
 
 def history(key):
     return [load(p) for p in sorted((P("trials")/key).glob("*/record.json"))]
+
+def allowed_aux(item,job):
+    for ref in refs.values():
+        if ref['sha256']==item['sha256']:
+            matching.primary(ref,job.get('point'))
 
 def cast(spec):
     require(spec["product"]==project["product"],"wrong product")
@@ -157,6 +191,7 @@ def cast(spec):
         if scene:
             require(scene.get("source"),"scene source required")
             scene=dict(**picture(scene["file"],"casting/places"),source=scene["source"])
+            allowed_aux(scene,j)
         roles=[]
         for name,options in row["roles"].items():
             require(name.strip() and isinstance(options,list),"supply ranked options per role")
@@ -165,6 +200,7 @@ def cast(spec):
                 c=spec["models"][code]
                 require(re.fullmatch(r'[A-Za-z0-9_-]+',code) and c["note"].strip() and c["source"].strip(),"incomplete candidate")
                 pic=picture(c["file"],"casting/faces")
+                allowed_aux(pic,j)
                 require(pic["sha256"]!=refs[j["ref"]]["sha256"],"competitor image is not a model reference")
                 ok=c.get("verified") is True and bool(str(c.get("evidence") or "").strip()) and j["mode"] in c.get("modes",[])
                 internal=(project.get("internal_study") is True and c.get("ordinary_adult") is True and
@@ -222,7 +258,9 @@ def required_cast(key):
     data=casting_for(key)
     require(data is not None,"missing casting or authorized face: "+key)
     for p in [*data["faces"].values(),data["scene"]]:
-        if p:require(digest(p["file"])==p["sha256"],"casting file changed")
+        if p:
+            allowed_aux(p,jobs[key])
+            require(digest(p["file"])==p["sha256"],"casting file changed")
     return data
 
 def inputs_for(key,data,view,more):
@@ -246,7 +284,7 @@ def repair_input(hist,selector):
 def preflight(key,*views):
     require(key in jobs and not jobs[key].get("paused"),"inactive job")
     hist=history(key)
-    require(len(hist)<4 and not any(x['status']=='pass' for x in hist),"job closed")
+    require(sum(1+x.get("prior_attempts",0) for x in hist)<4 and not any(x['status']=='pass' for x in hist),"job closed")
     repair=None
     if views and views[0]=="--repair":
         require(len(views)>1,"缺少修复底稿")
@@ -273,7 +311,7 @@ def record(key,path):
     require(key in jobs and not jobs[key].get("paused"),"inactive job")
     job=jobs[key]
     hist=history(key)
-    require(len(hist)<4 and not any(x["status"]=="pass" for x in hist),"job closed")
+    require(sum(1+x.get("prior_attempts",0) for x in hist)<4 and not any(x["status"]=="pass" for x in hist),"job closed")
     a=visual_rules.clean(load(path))
     for k in ("tool","qa","status","primary","product","files"):
         require(k in a and (k=="files" or a[k]),"missing "+k)
@@ -328,7 +366,7 @@ def board(check=False):
     rows=[]
     for k,v in jobs.items():
         hist=history(k)
-        status="暂停" if v.get("paused") else "通过" if hist and hist[-1]["status"]=="pass" else "耗尽" if len(hist)>=4 else "待重试" if hist else "待生成"
+        status="暂停" if v.get("paused") else "通过" if hist and hist[-1]["status"]=="pass" else "耗尽" if sum(1+x.get("prior_attempts",0) for x in hist)>=4 else "待重试" if hist else "待生成"
         issue=matching.primary_issue(refs[v['ref']],v.get('point')) if not v.get('paused') else ''
         rows.append(dict(**v,key=k,status=status,history=hist,primary_issue=issue))
     outputs=[p for row in rows for a in row["history"] for p in a["outputs"]]
@@ -338,7 +376,9 @@ def board(check=False):
                 data=trial.get("casting")
                 if data:
                     for p in [*data["faces"].values(),data["scene"]]:
-                        if p:require(digest(p["file"])==p["sha256"],"damaged casting reference")
+                        if p:
+                            if not row.get("paused") and not campaign_mode:allowed_aux(p,row)
+                            require(digest(p["file"])==p["sha256"],"damaged casting reference")
         for p in list(products.values())+list(refs.values())+outputs:
             require(digest(p["file"])==p["sha256"],"damaged "+p["file"])
             with Image.open(p["file"]) as im:im.load()
@@ -444,4 +484,3 @@ if __name__=="__main__":
     elif cmd=="record":record(*args)
     elif cmd not in ("board","check"):raise SystemExit("import | tag | plan | cast | choose | preflight | record | board | check | frame")
     board(cmd=="check")
-

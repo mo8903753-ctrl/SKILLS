@@ -11,7 +11,7 @@
 - 用户确认第二屏是屏幕联动场景：蓝/橙/紫三帧局部修正银色上边框 + 黑色前下壳的不一致。新素材为 `feature/17-sync-silver-{blue,amber,violet}.webp`，保留原构图和灯色；旧素材保留。
 - 产品定位第三图使用原有银色雕刻实拍 `pos/genesis.webp`；CNC 末段改为原有银色弧面实拍 `craft/edge-silver.webp`。
 - 其他游戏/办公/咖啡馆等场景、灯效时序、表单、问卷与 DNS 未修改。生成素材 4 张，全部通过本轮视觉检查。
-- 本轮目录：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/visual-upgrade/2026-10-16-silver-primary/`，含源码及远程草稿备份、生成提示词、原图、核验截图。
+- 本轮目录：`EXAMPLE_PROJECT/visual-upgrade/2026-10-16-silver-primary/`，含源码及远程草稿备份、生成提示词、原图、核验截图。
 
 ## 大幅背板与屏幕联动前置（2026-10-15 最新发布版）
 
@@ -22,7 +22,7 @@
 - 新精修共 34 张已扫描，采用 139/134/133/154 四张更新底部四个场景。原图未修改，WebP 位于 assets/retouched。
 - 新增两张颜色图位于 assets/feature/16-sync-amber.webp 和 16-sync-violet.webp；6 个新素材已上传正式 Wix 媒体库。
 - 现有 CNC、轴体和其他交互按本轮开始时的最新源码保留；原生表单/问卷/DNS 未改。
-- 归档：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/visual-upgrade/2026-10-15-immersive-refinement/`。正式发布已确认，备份/提示词/素材清单/截图均在该目录。
+- 归档：`EXAMPLE_PROJECT/visual-upgrade/2026-10-15-immersive-refinement/`。正式发布已确认，备份/提示词/素材清单/截图均在该目录。
 
 ## 1. 项目是什么
 
@@ -236,5 +236,5 @@ biaxbew-landing/
 - User explicitly requested no new selling-point blocks: 75% layout paragraph appended to positioning; modified tray, PC plate, acoustic foam and IXPE descriptions integrated into switch section without separate headings/cards.
 - CNC copy includes gem-cut side lighting, UV-printed artwork and WorkBuddy AI. Removed obsolete engraved/engraving descriptions from visible copy and alt labels.
 - Functional controls and survey popup copy are not supplied by this sheet and remain unchanged.
-- Backup/source/audit/screenshots: `/Users/madspace20250515/Documents/ChatGPT/Biaxbew/copy-update/2026-10-16/`.
+- Backup/source/audit/screenshots: `EXAMPLE_PROJECT/copy-update/2026-10-16/`.
 - Built via `python3 wix/build_wix.py`; syntax checked. Remote file baseline compared before write; exact read-back verified; Wix publish success dialog confirmed.

@@ -1,4 +1,4 @@
 interface:
-  display_name: "竞品视觉参考生图"
-  short_description: "官网优先，每个卖点四张不同主参考与四套独立方案，逐图核对产品和效果"
-  default_prompt: "使用 $competitor-visual-reference 逐卖点筛选官网主参考，按四套独立方案生图并验收。"
+  display_name: "竞品视觉与虚拟拍摄"
+  short_description: "从竞品研究到多方向视觉素材，覆盖真人选角、视频分镜、三维评估与独立复核"
+  default_prompt: "使用 $competitor-visual-reference 按卖点研究官网参考，规划和制作可验收的视觉素材。"

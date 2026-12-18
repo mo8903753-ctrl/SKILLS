@@ -18,7 +18,7 @@
 - **素材映射**：`wix/media-map.production.json`。70 张产品图片已上传新站媒体库，与测试站素材 URL 不复用。
 - **正式构建产物**：`wix/dist-production/gx-genesis.js`。`python3 wix/build_wix.py` 默认构建正式版；`wix/deploy.mjs` 默认指向新站。
 - **目标清单**：`wix/production-target.json`。
-- **迁移前备份**：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/migration-backup/`。
+- **迁移前备份**：`EXAMPLE_PROJECT/migration-backup/`。
 - **已验证**：桌面与手机首屏实际渲染、原生邮箱表单提交、独立成功弹窗。测试使用明确标识的 example.com 邮箱，未向 Brightin Star 表单写入。
 
 ## 整页细节调整（2026-10-15，Claude，已构建，待用户确认发布）
@@ -29,7 +29,7 @@
 - 定位区与 AI 灯效区之间的空白收窄（`.ai.ksp` 顶部留白）。
 - 手机端：轴体刻度旁 "actuation" 字样被裁切 → 手机只显示 "1.1 mm"；续航数字旁小字被裁切 → 改小字号并允许换行。
 - 打字演示键帽最多 6 个，避免压到右侧键盘图。
-- 改前备份：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/backups/claude-v6-polish-20261015-1425/`。
+- 改前备份：`EXAMPLE_PROJECT/backups/claude-v6-polish-20261015-1425/`。
 
 ## 工艺与轴体改成滚动短片（2026-10-15，Claude，已发布）
 
@@ -40,7 +40,7 @@
 - **轴体 `#press`**：替换原 `.story--switch`。整屏钉住 380vh：真实轴体拆成轴心（`assets/v5/switch-stem.webp`）和轴体（`switch-housing.webp`）两层，滚动把轴心按下，右侧刻度尺同步；到 1.1 mm 触发时读数锁定发光、轴体亮起、光环扩散；继续按到底再回弹；最后单颗轴体退场，换成实装微距（12）并滚动计数到 50,000,000。刻度只标 1.1 mm，不标总行程（没有官方数据）。
 - 两段都用 `scrubScene()`（ScrollTrigger 取进度 + 自己的插值缓动），不需要点击。旧 `.story` 的 CSS/JS 还在但页面已无 `.story` 元素。
 - 新增 2 张图已上传正式媒体库；用户确认后已写入并发布，线上电脑（1440）和手机（390）核验两段都正常运行、无脚本报错。
-- 改前备份：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/backups/claude-v5-craft-press-20261015-1242/`。
+- 改前备份：`EXAMPLE_PROJECT/backups/claude-v5-craft-press-20261015-1242/`。
 
 ## 游戏屏幕与材质叙事（2026-10-15 当前发布版）
 
@@ -50,7 +50,7 @@
 - 桌面粘性区随滚动切换，支持范围滑块与标签点选；可见时每 1.5 秒自动播放，手动操作暂停自动接管 5 秒，有暂停按钮。减少动态偏好禁用动画及自动播放。
 - 原有五张细节轮播、原生表单、问卷和 DNS 不变。
 - 已部署读回一致并发布；线上桌面、手机核验完成。浏览器使用 Ego Lite TaskSpace 7。
-- 归档与截图：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/visual-upgrade/2026-10-15-material-stories/`，见 review.html / QA.md / REFERENCES.md。
+- 归档与截图：`EXAMPLE_PROJECT/visual-upgrade/2026-10-15-material-stories/`，见 review.html / QA.md / REFERENCES.md。
 
 ## 摄影重构 v2（2026-10-15 历史，部分升级为当前版）
 
@@ -63,7 +63,7 @@
 - 游戏：`feature/14-gaming-photo.webp`，真实操作构图；删除假按键/REGISTERED UI 和四帧后台序列；保留已有功能名，不编造 MT/MDS 行为。
 - 新增四张 WebP 已上传新站媒体库。两个 Bluetooth 生成候选因键帽字符/布局变化淘汰。
 - 原生表单、问卷、DNS 和其他 Wix 页面未改；部署前核对远端基线、写入读回一致，发布成功。线上桌面/手机与本地三宽度检查见本轮 STATUS.md。
-- 本轮目录：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/visual-upgrade/2026-10-15-photo-rebuild-v2/`。
+- 本轮目录：`EXAMPLE_PROJECT/visual-upgrade/2026-10-15-photo-rebuild-v2/`。
 
 ## 缺失卖点画面补齐（2026-10-15 历史，示意方案已被替换）
 
@@ -72,7 +72,7 @@
 - CNC 增加 Material → Machine → Finish 自动序列；轴体换成透明背景的轴体与键帽组合，独立 1.1 mm 数字，下面加入行程与触发示意；2.4GHz 补充接收器示意；游戏区补充自动多键输入与 REGISTERED 同步反馈。
 - 自动阶段统一 1.5 秒；游戏实拍帧也调整为 1.5 秒。示意标注保留，不冒充实际软件或实物录音。声音按钮默认关闭，开启后跟随自动打字播放合成演示音。
 - Snap Key / MT / MDS 的具体固件行为尚未有产品说明支持，保留原有功能名称，不复制竞品实现；NKRO 演示对应已有明确产品卖点。
-- 参考、提示词、候选、采用图、发布备份及 QA：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/visual-upgrade/2026-10-15-remaining-features/`。
+- 参考、提示词、候选、采用图、发布备份及 QA：`EXAMPLE_PROJECT/visual-upgrade/2026-10-15-remaining-features/`。
 - 原生表单、问卷弹窗和 DNS 未修改。新 bundle 已写入读回一致并发布；详见本轮 STATUS.md。
 
 ## 按卖点制作素材并发布（2026-10-14 历史）
@@ -85,7 +85,7 @@
 - 连接：`mode__frame` 替代原 3 张背景照片结构；有线为实际接口插接示意，2.4 GHz / Bluetooth 为原实物透明图＋连接关系示意。只有 wired 和 2.4 GHz 标 1000 Hz。
 - 屏幕同步：06-screen-sync 清理道具，屏幕和键盘同蓝色；桌面末段缩放 1.65，减少产品压到文案。保留原滚动镜头关系。
 - 办公场景用 07-focused-work；其余三个场景、真实 AI 灯效帧、底板刻纹、续航亮灭对比保留。
-- 完整参考、提示词、候选和退回原因：`/Users/madspace20250515/Documents/ChatGPT/Biaxbew/visual-upgrade/2026-10-14-feature-calibration/`。`STATUS.md` 和 `QA-RESULTS.md` 为当前结论；旧校准文档仅记录当时状态。
+- 完整参考、提示词、候选和退回原因：`EXAMPLE_PROJECT/visual-upgrade/2026-10-14-feature-calibration/`。`STATUS.md` 和 `QA-RESULTS.md` 为当前结论；旧校准文档仅记录当时状态。
 - 发布前远端 bundle 与备份相等，写入后逐字读回一致，Wix 显示已发布并上线；正式地址已验证新结构和新素材。
 - 本轮没有重测表单提交，只确认三个原生表单仍在；表单绑定、问卷弹窗、优惠和 DNS 未修改。
 - 本轮当时的证据边界：无真实 CNC 过程、接收器特写、软件录屏或轴体录音。2026-10-15 已补充明确标注的生成画面与前端演示，详见上方最新段落。

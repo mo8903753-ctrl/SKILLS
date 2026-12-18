@@ -6,9 +6,22 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 
-const DEFAULT_CHROME =
-  process.env.CHROME_PATH ||
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+async function findBrowser() {
+  const names=process.platform==='win32' ? ['chrome.exe','msedge.exe'] : ['google-chrome','chromium','chromium-browser','chrome'];
+  const candidates=(process.env.PATH||'').split(path.delimiter).filter(Boolean).flatMap(dir=>names.map(n=>path.join(dir,n)));
+  if(process.platform==='darwin') {
+    for(const root of [os.homedir(),path.parse(os.homedir()).root])
+      for(const name of ['Google Chrome','Chromium'])
+        candidates.push(path.join(root,'Applications',name+'.app','Contents','MacOS',name));
+  }
+  if(process.platform==='win32')
+    for(const root of [process.env.PROGRAMFILES,process.env.LOCALAPPDATA].filter(Boolean))
+      candidates.push(path.join(root,'Google','Chrome','Application','chrome.exe'));
+  for(const file of process.env.CHROME_PATH ? [process.env.CHROME_PATH] : candidates){
+    try {await fs.access(file,fs.constants.X_OK);if((await fs.stat(file)).isFile()) return file;} catch{}
+  }
+  throw new Error("No compatible browser detected. Use an approved host browser or set CHROME_PATH.");
+}
 
 function getFreePort() {
   return new Promise((resolve, reject) => {
@@ -186,6 +199,7 @@ export async function openChromePage({
   let endpoint = cdpUrl.replace(/\/$/, "");
 
   if (!endpoint) {
+    const binary = await findBrowser();
     const port = await getFreePort();
     let profileDir = userDataDir;
     if (ephemeral || !profileDir) {
@@ -210,7 +224,7 @@ export async function openChromePage({
     let endpointReady = false;
     let lastExitErr = null;
     let stderr = "";
-    proc = spawn(DEFAULT_CHROME, args, { stdio: ["ignore", "ignore", "pipe"] });
+    proc = spawn(binary, args, { stdio: ["ignore", "ignore", "pipe"] });
     proc.stderr.on("data", (d) => {
       stderr += d.toString();
     });

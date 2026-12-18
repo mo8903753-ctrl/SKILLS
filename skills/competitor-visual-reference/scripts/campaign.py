@@ -50,7 +50,7 @@ def official(src,brands):
 
 def web_plan(spec,refs,products,brands,point=None):
     need(isinstance(spec.get('points'),list) and spec['points'] and 'items' not in spec,
-         '按卖点提交 points，每项须配四张主参考和四份 match_brief。图库勾选仅为候选')
+         '按卖点提交 points，按计划类型核对主参考与 match_brief。图库勾选仅为候选')
     def lookup(key):
         need(key in refs,'主参考未入库')
         r=refs[key]
@@ -60,7 +60,9 @@ def web_plan(spec,refs,products,brands,point=None):
     group=spec['points']
     if point is not None:
         group=[p for p in group if p.get('id')==point]
-    return compile_points(dict(points=group),products,lookup,web=True)
+    profile=spec.get('profile','classic')
+    need(profile in ('portfolio','classic'), 'profile 必须为 portfolio 或 classic')
+    return compile_points(dict(points=group,profile=profile),products,lookup,web=True)
 
 def compile_points(spec,products,lookup,legacy=None,web=False):
     new={}
@@ -78,7 +80,32 @@ def compile_points(spec,products,lookup,legacy=None,web=False):
         need(p['evidence'].strip(),'缺少我方卖点依据')
         shots=p.get('shots')
         if web:
-            need(isinstance(shots,list) and len(shots)==4,f'{name} 须选四张有效主参考，分别制作四套。多余的保留在图库')
+            portfolio=spec['profile']=='portfolio'
+            if portfolio:
+                pool=p.get('pool')
+                need(isinstance(pool,list) and len(pool)>=8, f'{pid} 需要至少八张有效参考')
+                families=set()
+                hashes=set()
+                reviewed={}
+                for entry in pool:
+                    rid=entry['ref']
+                    ref=lookup(rid)
+                    matching.primary(ref,pid)
+                    family=entry.get('original','').strip().casefold()
+                    need(family and family not in families and ref['sha256'] not in hashes and rid not in reviewed,
+                         '重复原图或变体，核对 original 和文件哈希')
+                    families.add(family)
+                    hashes.add(ref['sha256'])
+                    matching.validate_brief(entry.get('match_brief'))
+                    need(ref['official'] or matching.observation(entry.get('fallback_reason')), '补充来源需说明原因')
+                    reviewed[rid]=entry['match_brief']
+                need(isinstance(shots,list) and 6<=len(shots)<=8,'每卖点需 6–8 套独立候选')
+                routes=[s.get('direction') for s in shots]
+                need(set(routes)==set('ABC') and min(routes.count(k) for k in 'ABC')>=2,'A/B/C 各至少两套')
+                need(all(s['ref'] in reviewed and reviewed[s['ref']]==s.get('match_brief') for s in shots),
+                     '候选必须与审过的参考及动作证据对应')
+            else:
+                need(isinstance(shots,list) and len(shots)==4,f'{name} 须选四张有效主参考，分别制作四套。多余的保留在图库')
         else:
             need(3<=len(shots)<=5,f'{name} 需要 3–5 张独立画面')
         originals=set()
@@ -88,7 +115,7 @@ def compile_points(spec,products,lookup,legacy=None,web=False):
                 need(isinstance(s,dict) and all(matching.observation(s.get(x)) for x in ('ref','product','type','idea','borrow')),
                      f'{pid} 第 {ix} 套缺主参考、产品角度、类型、画面任务或借鉴方式')
                 need(s.get('mode') in ('A','B') and type(s.get('n',1)) is int and s.get('n',1)==1,
-                     '每套只选一种模式，变体不能抵扣四套')
+                     '每套只选一种模式，变体不能重复计数')
             ref=s['ref']
             r=lookup(ref)
             if web:
@@ -115,7 +142,7 @@ def compile_points(spec,products,lookup,legacy=None,web=False):
                           evidence=p['evidence'],kind=s['type'],idea=idea,borrow=s['borrow'],
                           product=s['product'])
             if web:
-                new[key].update(website=r['official'],route='ABCD'[ix-1],fallback_reason=s.get('fallback_reason',''))
+                new[key].update(website=r['official'],route=s['direction'] if portfolio else 'ABCD'[ix-1],fallback_reason=s.get('fallback_reason',''))
             # Only unchanged shots already stored by an earlier version may lack a brief.
             if 'match_brief' not in s and (legacy or {}).get(key)==new[key]:
                 continue
