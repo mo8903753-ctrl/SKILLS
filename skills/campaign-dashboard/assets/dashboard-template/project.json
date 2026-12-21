@@ -1,0 +1,10 @@
+{
+  "slug": "campaign",
+  "name": "Campaign",
+  "chineseName": "项目",
+  "currency": "USD",
+  "timezone": "Asia/Shanghai",
+  "since": null,
+  "accounts": [],
+  "campaigns": {}
+}

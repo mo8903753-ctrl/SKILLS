@@ -20,6 +20,17 @@ cp -R SKILLS/skills/* ~/.codex/skills/         # Codex
 | **crowdfunding-proposal-ppt** | 众筹方案 PPT 版本 |
 | **crowdfunding-marketing-plan** | 众筹整合营销方案生成器 |
 
+### 投广看板与报告
+
+| Skill | 用途 |
+|---|---|
+| [**campaign-dashboard**](skills/campaign-dashboard/SKILL.md) | 众筹广告数据看板，汇总 Meta 与 Wix 数据。接入 Wix 需由使用者在自己的服务端配置 App Secret。 |
+| [**ad-strategy-assistant**](skills/ad-strategy-assistant/SKILL.md) | 制定预热、前测和正式众筹阶段的 Meta 与 Google 投放策略。 |
+| [**meta-ads-analysis**](skills/meta-ads-analysis/SKILL.md) | 分析广告账户、广告组和素材表现，核对复盘指标。 |
+| [**meta-creative-analysis**](skills/meta-creative-analysis/SKILL.md) | 按素材汇总广告成效，生成含预览的分析表。 |
+| [**weekly-ads-client-report**](skills/weekly-ads-client-report/SKILL.md) | 生成通用众筹周报或逐国完整版，核验阶段进度和环比。 |
+| [**meta-postlaunch-client-report**](skills/meta-postlaunch-client-report/SKILL.md) | 按统一复盘规范制作或修订客户投放报告。 |
+
 ### 投放与内容
 
 | Skill | 用途 |

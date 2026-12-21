@@ -1,0 +1,1 @@
+import{execFileSync}from'node:child_process';import{readdirSync}from'node:fs';for(const dir of ['api','lib','public'])for(const f of readdirSync(dir).filter(f=>f.endsWith('.js')))execFileSync(process.execPath,['--check',dir+'/'+f]);console.log('JavaScript syntax verified');

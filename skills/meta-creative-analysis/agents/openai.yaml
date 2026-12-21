@@ -1,0 +1,4 @@
+interface:
+  display_name: "MadSpace Skills: Meta Creative Analysis"
+  short_description: "Export Meta creative performance to Excel and Feishu."
+  default_prompt: "Fetch ad-level Meta performance for the specified account and date range, aggregate results by imageXX/videoXX/dpaXX material name, export the Excel report, and import it into Feishu by default."

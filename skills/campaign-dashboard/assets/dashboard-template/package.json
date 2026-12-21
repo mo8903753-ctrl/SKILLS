@@ -1,0 +1,16 @@
+{
+  "name": "campaign-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.0"
+  }
+}

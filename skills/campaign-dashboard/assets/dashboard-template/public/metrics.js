@@ -1,0 +1,2 @@
+export const ratio=(a,b)=>a==null||b==null||b<=0?null:a/b;
+export function metrics(rows){const total=key=>!rows.length||rows.some(r=>r[key]==null)?null:rows.reduce((n,r)=>n+r[key],0);const spend=total('spend'),results=total('results'),clicks=total('clicks'),impressions=total('impressions');return{spend,results,clicks,impressions,ctr:ratio(clicks,impressions),cpc:ratio(spend,clicks),cpm:impressions>0&&spend!=null?spend*1000/impressions:null,cvr:ratio(results,clicks),cpl:ratio(spend,results)}}

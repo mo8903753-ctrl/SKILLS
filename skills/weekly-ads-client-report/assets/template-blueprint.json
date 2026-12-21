@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "profile": "Country-level client-ready visual advertising report",
+  "confirmed": "2026-09-25",
+  "title": "{{brand}}｜广告报告｜{{period}}",
+  "sections": [
+    {
+      "level": 1,
+      "title": "一、核心判断与本周决策"
+    },
+    {
+      "level": 1,
+      "title": "二、人群表现与素材改法"
+    },
+    {
+      "level": 1,
+      "title": "三、Google搜索词｜谁有兴趣，谁会加购"
+    },
+    {
+      "level": 1,
+      "title": "四、本周总结与未来的优化方向"
+    },
+    {
+      "level": 1,
+      "title": "附录 A｜整体与国家数据"
+    },
+    {
+      "level": 1,
+      "title": "附录 B｜各国投放明细与素材排行榜"
+    },
+    {
+      "level": 1,
+      "title": "附录 C｜进度记录与历史暂停对象"
+    },
+    {
+      "level": 1,
+      "title": "附录 D｜历史基准"
+    }
+  ],
+  "chart_contracts": {
+    "core": [
+      "spend",
+      "atc",
+      "purchase",
+      "atc_cost"
+    ],
+    "core_series": [
+      "previous_week",
+      "current_week"
+    ],
+    "audience_series": [
+      "since_launch_to_cutoff",
+      "previous_week",
+      "current_week"
+    ],
+    "platform_efficiency": [
+      "ctr",
+      "atc_rate"
+    ],
+    "omit_inactive_tiers": true
+  },
+  "appendix_modules": {
+    "Meta": [
+      "Campaign",
+      "Ad Set",
+      "creative_preview_and_metrics",
+      "audience_creative_ctr_top5",
+      "audience_creative_atc_top5",
+      "creative_format_comparison"
+    ],
+    "Google": [
+      "ad_type",
+      "Campaign_if_not_duplicate",
+      "Ad Group",
+      "PMax_channels",
+      "PMax_Asset_Group_including_spending_paused",
+      "actual_search_terms"
+    ]
+  }
+}

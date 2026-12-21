@@ -1,0 +1,1 @@
+try{const r=await fetch('/api/session',{cache:'no-store'});if(r.status===401)location.replace('/');else if(!r.ok)throw Error();else{document.body.hidden=false;await import('./app.js')}}catch{location.replace('/')}

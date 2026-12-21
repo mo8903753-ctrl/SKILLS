@@ -1,0 +1,4 @@
+interface:
+  display_name: "众筹广告数据看板"
+  short_description: "制作面向客户的中文广告看板，接入 Meta 与 Wix 数据并部署到 GitHub 和 Vercel"
+  default_prompt: "使用 $campaign-dashboard 为我的项目搭建中文美元广告看板，沿用深色模板并核验真实数据。接入 Wix 仅使用我在本项目服务端自行配置的 App Secret。"

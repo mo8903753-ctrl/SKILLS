@@ -1,0 +1,6 @@
+import test from'node:test';import assert from'node:assert/strict';import{decideRefresh,AUTO_MS,MANUAL_MS,HOUR_MS}from'../lib/refresh-policy.js';
+const now=10*HOUR_MS;
+test('manual refresh blocks under two minutes and permits exact boundary',()=>{assert.equal(decideRefresh({lastStartedAt:now-119999},'manual',now).status,429);assert.equal(decideRefresh({lastStartedAt:now-MANUAL_MS},'manual',now).allowed,true)});
+test('rolling hour caps at ten attempts and expires the oldest at exact boundary',()=>{const manual=Array.from({length:10},(_,i)=>now-HOUR_MS+1+i*MANUAL_MS);const d=decideRefresh({manual},'manual',now);assert.equal(d.status,429);assert.equal(d.retryAt,now+1);assert.equal(decideRefresh({manual},'manual',now+1).allowed,true)});
+test('auto checks require two hours since any actual pull and do not spend manual quota',()=>{assert.equal(decideRefresh({lastStartedAt:now-AUTO_MS+1},'auto',now).status,200);const d=decideRefresh({lastStartedAt:now-AUTO_MS,manual:[now-1000]},'auto',now);assert.equal(d.allowed,true);assert.deepEqual(d.state.manual,[now-1000])});
+test('active lease blocks every caller without counting another refresh',()=>{assert.equal(decideRefresh({lockUntil:now+30000},'manual',now).status,409);assert.equal(decideRefresh({lockUntil:now+30000},'auto',now).status,409)});

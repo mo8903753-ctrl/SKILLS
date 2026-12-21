@@ -1,0 +1,6 @@
+interface:
+  display_name: "MadSpace Skills：每周广告数据周报"
+  short_description: "通用众筹周报与逐国完整版：阶段进度、实收成效、双周图表和素材明细"
+  default_prompt: "使用 $weekly-ads-client-report 制作本周广告数据周报，按项目阶段和模板选择通用众筹版或逐国完整版。"
+policy:
+  allow_implicit_invocation: true

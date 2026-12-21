@@ -1,0 +1,4 @@
+interface:
+  display_name: "MadSpace Skills: Meta Ads Analysis"
+  short_description: "Create fixed-format ad retrospectives and audit Meta performance."
+  default_prompt: "Use $meta-ads-analysis to create an advertising retrospective using the mandatory report contract: core results first, fixed sections, tables split by objective and platform, and compact clickable creative previews."

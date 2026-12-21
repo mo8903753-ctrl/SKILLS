@@ -1,0 +1,4 @@
+interface:
+  display_name: "MadSpace Skills: Template-Locked Ads Report"
+  short_description: "按唯一复盘规范制作分目标、分平台的原生飞书广告报告并核对数据与页面"
+  default_prompt: "使用 $meta-postlaunch-client-report，按 Meta Ads Analyst 唯一复盘合同制作或原位修订飞书报告：核心数字先行、固定八区段、分目标再分平台、小尺寸可放大素材，完成数据与实际页面回读。"

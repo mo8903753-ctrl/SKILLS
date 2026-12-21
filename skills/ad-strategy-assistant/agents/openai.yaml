@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ad Strategy Assistant"
+  short_description: "Create adaptive, template-faithful ad strategies"
+  default_prompt: "Use $ad-strategy-assistant to create an adaptive, formula-driven Feishu advertising strategy from my project requirements."
