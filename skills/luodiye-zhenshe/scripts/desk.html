@@ -2,9 +2,17 @@
 <title>创意工作台</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1600px;background:#f4f4f0;color:#212924;font:15px/1.65 system-ui;padding:3vw}h1{font-size:clamp(32px,5vw,72px);line-height:1.12;margin:18px 0}h2{margin-top:44px}h3{margin:0 0 8px}a{color:#155944;text-underline-offset:4px;overflow-wrap:anywhere}button,select,textarea{font:inherit;border:1px solid #bdc6bf;border-radius:6px;color:inherit;padding:7px;background:white;cursor:pointer}textarea{display:block;width:100%;margin:8px 0;cursor:text}header,section{border-top:1px solid #bbc4bc;padding:20px 0}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}.cell{background:#fff;padding:20px;min-width:0;border-radius:10px}small{color:#5a6964;letter-spacing:.04em}img,video{width:100%;max-height:340px;object-fit:contain;background:#efefea}nav{position:sticky;top:0;text-align:right;background:#f4f4f0;padding:10px 0;z-index:2}nav button{background:#164d3a;color:white;padding:9px 18px}button:hover{filter:brightness(.9)}button+button{margin-left:6px}p{white-space:pre-line;margin:8px 0}label{display:block;margin-top:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;text-align:left}nav button{margin-left:auto}
+.triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0;background:white;padding:20px;border-radius:10px}
+.triptych>div{min-width:0}.triptych img,.triptych video{height:clamp(145px,19vw,300px)}
+.strip{display:flex;gap:5px;overflow-x:auto}.strip a{flex:0 0 32%}.strip img{height:100px}
+details{margin:16px 0}summary{cursor:pointer;font-weight:600}.stage{color:#155944;font-weight:600}
+@media(max-width:760px){.triptych{grid-template-columns:1fr}.triptych img{height:auto}nav{position:static}}
 </style>
 <header><small>STUDIO　 /　 项目内部预览</small><h1></h1><div id="meta"></div></header>
-<nav>可选操作　<button id="save">导出批注与排序</button></nav><main></main>
+<nav><label>卖点 <select id="point"><option value="">全部</option></select></label>
+<label>方向 <select id="route"><option value="">全部</option></select></label>
+<label>查看 <select id="mode"><option value="">参考与成品</option><option value="refs">参考库</option><option value="motion">动效参考</option><option value="pending">未审或返工</option><option value="done">已通过</option></select></label><button id="save">导出批注与排序</button></nav><main></main>
 <script>
 const {state:s,brief:b,base}=/*DATA*/null;
 const root=document.querySelector('main'),notes=s.choices.notes||{},order=b.points.map(p=>p.id);
@@ -23,10 +31,51 @@ function media(p,items=[],id){
  else if(/\.(png|jpe?g|gif|webp|avif)$/i.test(f)){const a=el(p,'a');a.href=f;a.target='_blank';a.rel='noopener';const i=el(a,'img');i.loading='lazy';i.src=f;i.alt=f}
  else link(p,f);edit(p,id+'/'+f)}
 }
+const pick=id=>document.getElementById(id);
+for(const point of b.points)el(pick('point'),'option',point.claim).value=point.id;
+const routes=[...Object.keys(b.directions),...(s.selected?['final']:[])];
+for(const key of routes)el(pick('route'),'option',key);
+for(const id of ['route','mode','point'])pick(id).onchange=render;
+function display(p,items=[]){
+ for(const f of items){if(!safe(f)||/^https?:/i.test(f))continue;
+ if(/\.(mp4|webm|mov)$/i.test(f)){const v=el(p,'video');v.controls=true;v.preload='metadata';v.src=f}
+ else if(/\.(png|jpe?g|gif|webp|avif)$/i.test(f)){const a=el(p,'a');a.href=f;a.target='_blank';a.rel='noopener';const i=el(a,'img');i.loading='lazy';i.src=f;i.alt=f}
+ else link(p,f)}
+}
+function compare(box,pt){
+ const mode=pick('mode').value,refOnly=['refs','motion'].includes(mode);
+ const refs=(pt.refs||[]).filter(r=>mode!=='motion'||r.timing);
+ const pool=el(box,'details');pool.open=refOnly;
+ el(pool,'summary','卖点参考 · '+refs.length);
+ const grid=el(pool,'div','','grid');
+ for(const r of refs){const c=el(grid,'article','','cell');link(c,r.url,r.locator);el(c,'p',r.action+' → '+r.result);
+ display(el(c,'div','',r.frames?.length>1?'strip':''),r.frames);el(c,'p',r.borrow);
+ if(r.timing)el(c,'small',r.trigger+' · '+r.timing);edit(c,'site/'+pt.id+'/'+r.id)}
+ if(refOnly)return;
+ for(const k of routes){
+  if(pick('route').value&&k!==pick('route').value)continue;
+  const d=b.directions[k==='final'?s.selected:k],x=d.scenes[pt.id]||{},r=s.history[k].at(-1);
+  const done=r?.pass&&!r.superseded,proof=r?.proof?.[pt.id],ref=refs.find(o=>o.id===x.ref);
+  if(mode==='pending'&&done||mode==='done'&&!done)continue;
+  const row=el(box,'article','','triptych');
+  const a=el(row,'div'),m=el(row,'div'),v=el(row,'div');
+  el(a,'h3',k+' · 采用参考');el(m,'h3','制作素材');el(v,'h3','页面实测');
+  if(ref){display(a,[ref.frames.at(-1)]);link(a,ref.url,ref.locator);el(a,'p',ref.borrow)}
+  el(a,'p',x.adapt||'等待研究');el(a,'small',x.framing||'');
+  display(m,[...(x.renders||[]),...(x.media||[])]);el(m,'p',x.made||x.method||'待制作');el(m,'small',x.comparison||'');
+  if(proof){display(v,[proof.desktop,proof.mobile].filter(Boolean));link(v,proof.compare,'打开并排对照');if(x.motionRef)link(v,proof.motion,' · 动效记录');
+   el(v,'p',proof.blind||proof.visible);el(v,'small',proof.difference||'')}
+  el(v,'p',done?'上次评审通过':r?.blockers?.join(' / ')||'待复核','stage');
+  link(v,k==='final'?r?.preview:d.preview,'查看页面 ↗');edit(v,k+'/'+pt.id)
+ }
+}
 function render(){
  document.querySelector('h1').textContent=b.product;
  document.querySelector('#meta').textContent='修订 '+s.revision+'　·　'+order.length+' 个卖点　·　'+(s.selected?'已选择 '+s.selected:'内部制作中');
- root.replaceChildren();const top=el(root,'div','','grid');
+ if(s.page_type==='single-product') document.querySelector('#meta').textContent+='　·　单产品官网 / '+(b.purchase.stage==='connected'?'购买入口已接入，需按稿核验':'选购原型，未接通交易');
+ root.replaceChildren();
+ if(s.kind==='pages')el(root,'p','最近登记  ·  '+(s.produce?'三稿素材已核对':s.research?'研究已核对，待制作':'研究中')+'　文件修改后请重新核验','stage');
+ const top=el(root,'div','','grid');
  for(const [k,d] of Object.entries(b.directions)){
  const p=el(top,'article','','cell'),r=s.history[k].at(-1);
  el(p,'small','方向 '+k+'　/　'+(!r?'待审':r.superseded?'待重审':r.pass?'上次评审通过':'返工'));el(p,'h3',d.style);
@@ -37,9 +86,11 @@ function render(){
  const grid=el(more,'div','','grid');
  for(const x of b.sites){const p=el(grid,'div','','cell');link(p,x.url);el(p,'p',x.why);el(p,'small',x.risk);media(p,x.media,'site/'+x.url);edit(p,'site/'+x.url)}
  for(const [i,id] of order.entries()){
+ if(pick('point').value&&pick('point').value!==id)continue;
  const pt=b.points.find(x=>x.id===id),box=el(root,'section');el(box,'small',id+'　/　'+pt.evidence);el(box,'h2',pt.claim);
  el(box,'p',pt.action+' → '+pt.result);
  if(!s.selected)for(const n of [-1,1]){const a=el(box,'button',n===1?'下移':'上移');a.disabled=!order[i+n];a.onclick=()=>{order.splice(i,1);order.splice(i+n,0,id);render()}}
+ if(pt.refs){el(box,'p',pt.benefit);compare(box,pt);continue}
  const row=el(box,'div','','grid');
  for(const [k,d] of Object.entries(b.directions)){
  const x=d.scenes[id]||{},p=el(row,'article','','cell');el(p,'small',k);el(p,'h3',x.method||'待编排');

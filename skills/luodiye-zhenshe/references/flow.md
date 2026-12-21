@@ -1,6 +1,10 @@
 # 项目运行与复核
 
+页面类型与协作方式分开。默认页面仍为众筹预热。单产品官网用 init pages 产品名 --single-product，另按 [官网指引](single-product.md) 填写购买信息和检查记录，预览入口默认 A/index.html、B/index.html、C/index.html 和 final/index.html。--mode single 仅控制单人协作。
+
 S 为当前 SKILL.md 所在目录，命令由执行者在新项目私有目录运行。python3 "$S/scripts/flow.py" 后接下列子命令。脚本只记录交接，不调用云服务或向其他 Agent 发消息。完整网页用 pages，素材独立任务用 assets，三方向素材加 --triple。仅带页面模板的包提供 pages。单图只用 studio.py。可交换同版 brief.json 与相对目录里的资产副本，核实来源和哈希后使用，不要求另一安装包存在。
+
+**完整页面命令顺序**。先读 [必经证据及字段示例](creative-proof.md)。init pages → 调研和逐卖点分镜 → research → 素材制作 → produce → 交互样板 → plan → packet 与开发 → review → ready → 用户选版 → choose → 精修及 review final → finish。dispatch 分阶段给出任务，旧项目不得手填流程状态。assets 保持原流程。中间选择由主控完成，board 与反馈为可选查看入口。
 
 1. init assets 产品名 --triple --slots 2 或 init pages 产品名 --slots 2。--slots 填主控之外实际可用子任务数，无能力为 0。--mode auto、intensive 或 single。已有项目从 status 继续。production.json 归主控单写。A/B/C 分开存放产物。共享事实、原片、竞品、候选与评审证据放在方向目录外，页面构建与图片项目绝不混用 project.json。
 2. 完善 brief.json。grade 填 S/A/B/C/D，hardware 写评估依据与结论，channels 列渠道及状态；direct、cross、motion 为无查询参数的公开页面 URL 数组，缺口写 shortfall。sites 每项含 url、why、risk、media 本地文件数组，页面项目展示 6–10 个站的总览、首屏、核心屏、交互录屏和迁移难度。points 按定稿顺序，逐项填 id、claim、evidence、action、result。directions 每项填 main 主站、style、tests 独立样板相对文件数组、preview 本地入口、scenes。每个 scenes 键是卖点 id，值如下面示例。素材独立任务可留空 main、tests，preview 填图库入口或空字符串。

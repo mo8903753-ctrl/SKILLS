@@ -69,6 +69,24 @@ with tempfile.TemporaryDirectory() as tmp:
     release=project/'release/test-landing.js'
     before=release.read_text()
     assert 'PRIVATE_DO_NOT_INCLUDE' not in before
+    adjusted=json.loads(json.dumps(cfg))
+    adjusted['scenes'][1].pop('motion')
+    write(cfgfile,adjusted)
+    run(*build,'--production',ok=False)
+    adjusted['motionPlan']=dict(pins=[s['id'] for s in adjusted['scenes'] if s.get('motion')],
+                                reason='PRIVATE_RHYTHM',still={})
+    write(cfgfile,adjusted)
+    run(*build,ok=False)
+    adjusted['motionPlan']['still']={s['id']:'static detail' for s in adjusted['scenes'] if 'slot' not in s and not s.get('motion')}
+    write(cfgfile,adjusted)
+    run(*build)
+    assert 'data-planned-pins="5"' in (project/'preview/index.html').read_text()
+    run(*build,'--production')
+    assert 'PRIVATE_RHYTHM' not in release.read_text()
+    write(cfgfile,cfg)
+    run(*build)
+    run(*build,'--production')
+    print('PASS optional rhythm coverage and privacy')
     scenes[0]['title']='New title'
     write(cfgfile,cfg)
     run(*deploy,ok=False)

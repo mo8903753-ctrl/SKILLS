@@ -13,6 +13,10 @@ def https(url):
     return u.scheme=='https' and u.hostname and not u.username and not u.password
 
 def build(root,prod,check=False):
+    if prod and (root.parent/'production.json').is_file() and root.name in ('A','B','C','final'):
+        import sys
+        subprocess.run([sys.executable, '-B', Path(__file__).resolve().parents[1]/'flow.py',
+                        'produce-check'], cwd=root.parent, check=True)
     folder=root/('release' if prod else 'preview')
     if not check: folder.mkdir(exist_ok=True)
     if prod and not check:
@@ -37,6 +41,14 @@ def build(root,prod,check=False):
             require(dt.tzinfo and https(offer['liveUrl' if key=='launch' else 'endedUrl']),'Date needs timezone and destination')
             times.append(dt)
     require(len(times)<2 or times[0]<times[1],'Invalid date order')
+    rhythm=cfg.get('motionPlan')
+    if rhythm is not None:
+        pins=[s['id'] for s in scenes if s.get('motion')]
+        require(pins and rhythm.get('pins')==pins and str(rhythm.get('reason') or '').strip(),
+                'Mixed motion requires a documented reason and ordered pin IDs')
+        require(set(rhythm.get('still',{}))=={s['id'] for s in scenes if not s.get('motion') and 'slot' not in s}
+                and all(isinstance(v,str) and v.strip() for v in rhythm['still'].values()),
+                'Account for each non-pinned feature')
     keys=set()
     for s in scenes:
         if s.get('motion'):
@@ -60,10 +72,10 @@ def build(root,prod,check=False):
         require(all(target.get(k) for k in ['site','page','table','popup']) and len(set(target['components']))==len(target['components'])==4 and all(target['components']),'Incomplete target')
         require(not set(forms).intersection(target['components']), 'Form and section IDs overlap')
         require([s['part'] for s in scenes if 'slot' in s]==['a','b','d'],'Expected CTA parts a/b/d')
-        require(sum(bool(s.get('motion')) for s in scenes)>=6,'Need six working pins')
+        require(rhythm or sum(bool(s.get('motion')) for s in scenes)>=6,'Need six working pins')
         effects={s['motion'] for s in scenes if s.get('motion')}
         effects.update(s['accent'] for s in scenes if s.get('motion') and s.get('accent') in ('underline','tracking'))
-        require(len(effects)>=8,'Check motion variety')
+        require(rhythm or len(effects)>=8,'Check motion variety')
         require(len(scenes)>=6 and cfg.get('reviewed') is True,'Review facts, visuals and media before release')
         mapping=json.loads((root/'media-map.production.json').read_text())
         for k,h in hashes.items():
@@ -87,6 +99,7 @@ def build(root,prod,check=False):
             return
         (folder/'plan.json').write_text(json.dumps(plan,indent=2))
         return
+    cadence=' data-planned-pins="'+str(len(rhythm['pins']))+'"' if rhythm else ''
     def host(part):
         controls=''
         for s in scenes:
@@ -99,7 +112,7 @@ def build(root,prod,check=False):
         (folder/(page+'.html')).write_text(f"""<!doctype html><html lang="{html.escape(cfg['lang'])}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(cfg['name'])} · Local preview</title>
 <style>body{{margin:0}}.host{{width:{width};margin:auto;position:relative}}form{{position:absolute;left:0;top:0;z-index:5;display:flex;background:white;border-radius:40px;height:60px;padding:6px;box-sizing:border-box}}[hidden]{{display:none}}input,button{{font:16px sans-serif;border:none;background:transparent;padding:0 14px;border-radius:28px}}input{{flex:1;min-width:0}}button{{background:#d5450d;color:white}}</style>
-<body data-demo="{str(cfg['demo']).lower()}">{content}<script src="{tag}.js"></script></body></html>""")
+<body{cadence} data-demo="{str(cfg['demo']).lower()}">{content}<script src="{tag}.js"></script></body></html>""")
     print('Local only:',folder,len(keys),'assets')
 
 if __name__=='__main__':

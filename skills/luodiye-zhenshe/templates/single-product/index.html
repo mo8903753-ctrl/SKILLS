@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-site-demo>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Form Studio — Orbit 01</title>
+<link rel="stylesheet" href="site.css">
+<body id="top">
+<header data-site-bar>
+  <a class="brand" href="#top">Form Studio</a>
+  <nav aria-label="Product"><a href="#design">Design</a><a href="#details">Details</a></nav>
+  <a class="buy" data-buy="bar" href="options.html">Buy</a>
+</header>
+<main>
+  <section class="hero" data-hero>
+    <img src="study.svg" fetchpriority="high" alt="Three nested amber rings" width="900" height="900">
+    <div class="row">
+      <div><h1>Orbit 01</h1><p>A study in light and form.</p></div>
+      <a class="buy" data-buy="hero" href="options.html">Buy Orbit 01</a>
+    </div>
+  </section>
+  <section id="design" class="sequence">
+    <div class="stage">
+      <img src="study.svg" width="900" height="900" alt="">
+      <h2>Three rings.<br>One shape.</h2>
+    </div>
+  </section>
+  <section id="details" class="row">
+    <div><h2>Orbit 01</h2><p>Amber finish</p></div>
+    <a class="buy" data-buy="middle" href="options.html">Buy Orbit 01</a>
+  </section>
+  <section class="closing">
+    <h2>Make it yours.</h2>
+    <a class="buy" data-buy="end" href="options.html">Buy Orbit 01</a>
+  </section>
+</main>
+<footer><strong>Form Studio</strong><a href="#design">Design</a><a href="#details">Details</a><a href="#top">Back to top ↑</a></footer>
+<script type="module">
+import {scene,segment,smooth} from './motion.mjs'
+const stage=document.querySelector('.sequence')
+const art=stage.querySelector('img')
+const bar=document.querySelector('header')
+scene(stage,(progress,reduce)=>{
+  const p=smooth(segment(progress,.05,.95))
+  art.style.transform=reduce?'none':'rotate('+(-20+68*p)+'deg) scale('+(1.6-p*.6)+')'
+},{top:()=>bar.offsetHeight})
+</script>
+</body>
+</html>

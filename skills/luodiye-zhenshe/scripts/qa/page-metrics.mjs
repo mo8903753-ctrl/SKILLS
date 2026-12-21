@@ -41,19 +41,21 @@ await eachView(async(page,tag,vh)=>{
     const sections=[...body.querySelectorAll('section[data-scene],section[data-pin]')];
     const pins=sections.filter(s=>s.hasAttribute('data-pin'));
     if(!sections.length||!pins.length)failures.push('no registered scenes or pins');
+    const planned=Number(body.dataset.plannedPins||0);
+    if(planned&&planned!==pins.length)failures.push('motion plan mismatch');
     const effects=pins.map(p=>p.dataset.motion).filter(Boolean);
-    if(body.dataset.demo!=='true'&&new Set([...effects,...pins.map(p=>p.dataset.accent).filter(Boolean)]).size<8) failures.push('eight distinct motion declarations required');
+    if(!planned&&body.dataset.demo!=='true'&&new Set([...effects,...pins.map(p=>p.dataset.accent).filter(Boolean)]).size<8) failures.push('eight distinct motion declarations required');
     if(effects.some((m,i)=>i>0&&m===effects[i-1]))failures.push('adjacent repeated motion');
     const slots=[...body.querySelectorAll('.wix-form-placeholder')];
     if(slots.length!==3||new Set(slots.map(s=>s.dataset.formId)).size!==3) failures.push('three distinct slots required');
     const top=e=>Math.round(e.getBoundingClientRect().top+scrollY);
     const media=[...body.querySelectorAll('img,video,canvas')].filter(visible);
     if(!media.some(e=>top(e)<innerHeight&&top(e)+e.offsetHeight>0&&e.offsetWidth*e.offsetHeight>=.25*innerWidth*innerHeight)) failures.push('missing hero media');
-    return {failures,chars,small,fonts:[...families],borders,backgrounds,viewport:[innerWidth,innerHeight],demo:body.dataset.demo==='true',mock:!!body.querySelector('[data-mock]'),
+    return {planned,failures,chars,small,fonts:[...families],borders,backgrounds,viewport:[innerWidth,innerHeight],demo:body.dataset.demo==='true',mock:!!body.querySelector('[data-mock]'),
       pins:pins.map(e=>({id:e.id,y:top(e),span:e.offsetHeight-innerHeight})),
       slots:slots.map(top),media:media.length,scenes:sections.length};
   });
-  if(!r.demo&&(r.pins.length<6||r.scenes<6))r.failures.push('six pins/scenes required');
+  if(!r.demo&&(r.pins.length<(r.planned||6)||r.scenes<6))r.failures.push('six pins/scenes required');
   if(r.demo&&process.env.QA_FIXTURE!=='1')r.failures.push('demo cannot be delivered');
   for(const pin of r.pins){
     const samples=[];

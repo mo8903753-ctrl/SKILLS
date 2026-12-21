@@ -1,4 +1,4 @@
 interface:
   display_name: "落地页震慑版"
-  short_description: "独立完成三套可交互预热页、视觉制作与跨端评审，选版后精修并保留原稿"
-  default_prompt: "使用 $luodiye-zhenshe 制作三套完整预热页，自动评审后供我选择。"
+  short_description: "众筹预热页与单产品官网双模式，逐卖点竞品研究、参考驱动制作、三稿选版精修"
+  default_prompt: "使用 $luodiye-zhenshe 自动研究每个卖点的竞品画面并据此制作本品素材，完成三套交互稿和独立复审后再让我选方向，默认众筹预热，指定单产品官网时使用吸顶导航与购买按钮。"
