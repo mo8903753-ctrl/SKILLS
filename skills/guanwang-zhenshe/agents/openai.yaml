@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立站官网震慑版"
+  short_description: "根据产品资料复刻双页电影叙事或单页互动展厅，制作三维产品镜头并验证双端体验"
+  default_prompt: "使用 $guanwang-zhenshe 最大限度复刻官网范例源码的前端动效和交互，仅按新产品特点做必要适配，禁止擅自简化或重新设计。"

@@ -40,6 +40,7 @@ cp -R SKILLS/skills/* ~/.codex/skills/         # Codex
 | [**competitor-visual-reference**](skills/competitor-visual-reference/SKILL.md) | 可单独安装。优先看竞品官网，每个卖点选四张不同主图，制作四套独立方案，逐图验收动作、结果和图内短字。 |
 | [**kickstarter-campaign-visuals**](skills/kickstarter-campaign-visuals/SKILL.md) | 可单独安装。优先看 Kickstarter Story 正文，每个板块选四张不同主图，制作四套独立方案，在本地工作台选图并统一风格。 |
 | **luodiye-zhenshe** | [落地页震慑版](skills/luodiye-zhenshe/SKILL.md) · 众筹预热页与单产品官网。内置逐卖点竞品研究、参考驱动的素材制作、三套完整交互稿及跨端验收，选定方向后精修。 |
+| **guanwang-zhenshe** | [独立站官网震慑版](skills/guanwang-zhenshe/SKILL.md) · 以范例源码为准，逐镜复刻前端动效和 3D 交互。仅按产品特点做必要适配，禁止擅自简化或重新设计。 |
 | **ad-copywriting** | Meta / Google 海外广告文案（从 KSP 或预热页文案出） |
 | **pretest-report-v2** | 预热投广前测报告（从 Meta 后台导出数据出）；`pretest-report` 为初版 |
 | **crowdfunding-edm-image** | 图片式众筹 EDM |

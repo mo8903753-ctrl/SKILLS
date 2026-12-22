@@ -1,0 +1,273 @@
+{
+  "sample": true,
+  "portrait": {
+    "lead.webp": "portrait.webp"
+  },
+  "lang": "en",
+  "brand": "TONE / 01",
+  "title": "Studio receiver",
+  "accent": "#ff8917",
+  "model": "study.glb",
+  "mode": "film",
+  "drag": 0.75,
+  "labels": {
+    "home": "Home",
+    "details": "Explore",
+    "choose": "Choose a view",
+    "more": "Specifications",
+    "faq": "Questions",
+    "menu": "Menu",
+    "rotate": "Drag to turn, or use arrow keys",
+    "compare": "Compare two views",
+    "close": "Close",
+    "video": "Play or pause motion",
+    "back": "Back to top"
+  },
+  "scenes": [
+    [
+      "Sound, in shape.",
+      "A study in sound and proportion.",
+      "lead.webp"
+    ],
+    [
+      "One turn.",
+      "A single dial on the right.",
+      "face.webp"
+    ],
+    [
+      "Across the front.",
+      "Thirty-two fins frame the grille.",
+      "edge.webp"
+    ],
+    [
+      "An orange accent.",
+      "A fine line marks the position.",
+      "tone.webp"
+    ],
+    [
+      "From above.",
+      "A closer look at the profile.",
+      "top.webp"
+    ],
+    [
+      "Beyond the dial.",
+      "The enclosure curves into the back.",
+      "angle.webp"
+    ]
+  ],
+  "gallery": [
+    "face.webp",
+    "angle.webp",
+    "lead.webp"
+  ],
+  "variants": [
+    [
+      "Front",
+      "face.webp"
+    ],
+    [
+      "Side",
+      "angle.webp"
+    ],
+    [
+      "Detail",
+      "tone.webp"
+    ]
+  ],
+  "specs": [
+    [
+      "Width",
+      "240 mm"
+    ],
+    [
+      "Height",
+      "134 mm"
+    ],
+    [
+      "Depth",
+      "100 mm"
+    ]
+  ],
+  "faq": [
+    [
+      "Is this a working radio?",
+      "This is a digital form study. No hardware is offered for sale."
+    ]
+  ],
+  "chapters": [
+    [
+      "Sound in\nshape.",
+      "A tabletop receiver, in ivory and orange."
+    ],
+    [
+      "One shell.\n32 fins.",
+      "Follow the ribs across the front."
+    ],
+    [
+      "One object. Two angles.",
+      "Slide to see the change in viewpoint."
+    ],
+    [
+      "A point of color.",
+      "The dial stands apart from the shell."
+    ],
+    [
+      "Turn it around.",
+      "Follow the curve of the enclosure."
+    ],
+    [
+      "In profile.",
+      "The feet lift the shell above the table."
+    ],
+    [
+      "In the room.",
+      "From a single detail to the full shape."
+    ],
+    [
+      "Three views.",
+      "Look at the same form from different angles."
+    ],
+    [
+      "Small details.",
+      "Raised fins. A narrow indicator. Two low feet."
+    ],
+    [
+      "Dimensions.",
+      "Width, depth and height in millimetres."
+    ],
+    [
+      "Choose a view.",
+      "Examine the shape."
+    ],
+    [
+      "About this study.",
+      "A digital model for exploring form."
+    ]
+  ],
+  "footer": "Independent design study · No sales",
+  "track": {
+    "camera": [
+      [
+        0,
+        0.76,
+        0.28,
+        3.85,
+        0,
+        -0.16,
+        -3
+      ],
+      [
+        0.27,
+        0.15,
+        0.09,
+        2.72,
+        0,
+        0,
+        1
+      ],
+      [
+        0.48,
+        -0.2,
+        0.085,
+        1.85,
+        -0.19,
+        0.02,
+        3
+      ],
+      [
+        0.74,
+        -0.2,
+        0.085,
+        1.85,
+        -0.19,
+        0.02,
+        4
+      ],
+      [
+        1,
+        -0.28,
+        0.105,
+        2.7,
+        0,
+        0,
+        2
+      ]
+    ],
+    "portrait": [
+      [
+        0,
+        0.64,
+        0.31,
+        3.55,
+        0,
+        -0.08,
+        -3
+      ],
+      [
+        0.35,
+        0.12,
+        0.12,
+        2.72,
+        0,
+        0,
+        1
+      ],
+      [
+        0.54,
+        -0.18,
+        0.04,
+        1.85,
+        -0.18,
+        0,
+        3
+      ],
+      [
+        0.75,
+        -0.18,
+        0.04,
+        1.85,
+        -0.18,
+        0,
+        4
+      ],
+      [
+        1,
+        -0.26,
+        0.12,
+        2.65,
+        0,
+        0,
+        2
+      ]
+    ],
+    "parts": [
+      {
+        "name": "Dial",
+        "property": "rotation.z",
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.43,
+            0
+          ],
+          [
+            0.68,
+            -1.74
+          ],
+          [
+            0.78,
+            -1.74
+          ],
+          [
+            1,
+            -1.2
+          ]
+        ],
+        "manual": "Turn the dial"
+      }
+    ]
+  }
+}
