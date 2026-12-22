@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#333333" />
+    <title>Interaction study</title>
+    <meta
+      name="description"
+      content="Local interaction study"
+    />
+    <link rel="icon" href="media/mark.svg" />
+    <link rel="preload" as="image" href="media/crane.webp" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="gallery.css" />
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/lenis.min.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="vendor/gallery.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 104 100">
+        <path
+          d="M42 0 103 39 104 51 103 61 42 100 32 78 81 61 81 59 60 61 0 62 1 39 59 40 81 41 81 39 32 23Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="eye" viewBox="0 0 180 100">
+        <path
+          d="M0 50 30 23 66 4 99 0 136 12 161 29 180 49 148 78 117 94 86 100 47 90 19 69Z M24 50 51 28 88 15 117 22 151 49 127 70 90 83 55 74Z"
+          fill="currentColor"
+          fill-rule="evenodd"
+        />
+      </symbol>
+    </svg>
+    <header class="mast">
+      <a class="word" href="#home" aria-label="View 1"
+        ><img src="media/word.svg" alt="View 2"
+      /></a>
+      <nav aria-label="View 3">
+        <a href="#spaces">Surface</a><a href="#craft">Angle</a><a href="#paper">Profile</a
+        ><a href="#ideas">Shape</a>
+      </nav>
+      <a class="shop-link" href="#shop"
+        >Detail
+        <svg viewBox="0 0 22 22" aria-hidden="true">
+          <path d="M4 18 18 4M5 4h13v13" stroke="currentColor" stroke-width="2.2" fill="none" /></svg
+      ></a>
+      <button id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <i></i><i></i>
+      </button>
+    </header>
+    <nav id="menu" hidden aria-label="View 4">
+      <div class="menu-body">
+        <canvas data-lines></canvas>
+        <div class="biglinks">
+          <a href="#spaces" data-shot="atelier">Surface</a><a href="#craft" data-shot="walnut">Angle</a>
+          <a href="#art" data-shot="art1">Profile</a>
+          <a href="#ideas" data-shot="art2">Shape</a>
+          <a href="#shop" data-shot="wall">Detail</a>
+          <a href="#support" data-shot="art0">Support</a>
+        </div>
+        <div class="small-links">
+          <a href="./destination.html#slot-5">Surface</a
+          ><a href="./destination.html#slot-6">A change of scale</a
+          ><a href="./destination.html#slot-7">Contact</a>
+        </div>
+      </div>
+      <div class="menu-image"><img src="media/crane.webp" alt="" /></div>
+    </nav>
+    <main id="experience">
+      <div class="stage">
+        <section id="home" class="scene exhibit" aria-label="View 8">
+          <div class="cinema">
+            <div class="interior" aria-hidden="true">
+              <img src="media/atelier.webp" alt="" />
+              <img src="media/art7.webp" alt="" />
+              <img src="media/art8.webp" alt="" />
+            </div>
+            <div class="plinth"></div>
+            <div class="cast" aria-hidden="true"><div></div></div>
+            <div class="contact"></div>
+            <div class="still" aria-hidden="true">
+              <img src="media/frame-still.png" alt="" />
+              <div></div>
+            </div>
+            <canvas id="object" role="img" aria-label="View 9"></canvas>
+            <div class="artwork entrance">
+              <img
+                src="media/crane.webp"
+                alt="View 10"
+              />
+            </div>
+            <div class="artwork finale">
+              <img src="media/canyon.webp" alt="View 11" />
+            </div>
+            <div class="opening">
+              <div class="lead">
+                <div class="signature">One <span></span> The object</div>
+                <h1>
+                  <span>Detail</span>
+                  <span>View <br class="break" />Angle<span class="stop">.</span></span>
+                </h1>
+                <p>
+                  Follow the light across the surface.<br />
+                  A new angle
+                </p>
+              </div>
+              <div class="first-foot">
+                <a href="#spaces" class="look"
+                  ><svg viewBox="0 0 28 28" aria-hidden="true">
+                    <path
+                      d="M14 1v25M3 15l11 11L25 15"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    /></svg
+                  >A closer look</a
+                >
+                <button class="preview" data-play aria-label="View 12">
+                  <span class="reel-image"
+                    ><video
+                      muted
+                      playsinline
+                      loop
+                      poster="media/cover.webp"
+                      src="media/reel.mp4"
+                      preload="none"
+                    ></video
+                    ><i></i></span
+                  ><span>Light and shadow<small>Angle</small></span>
+                </button>
+              </div>
+            </div>
+            <div class="room-info" id="spaces">
+              <div>
+                <h2>Shapes in space</h2>
+                <p>A change of scale</p>
+              </div>
+              <div class="room-nav" aria-label="View 13">
+                <button data-room="0" aria-label="View 14"><img src="media/crane.webp" alt="" /></button>
+                <button data-room="1" aria-label="View 15">
+                  <img src="media/harvest.webp" alt="" />
+                </button>
+                <button data-room="2" aria-label="View 16"><img src="media/wake.webp" alt="" /></button>
+              </div>
+            </div>
+            <div class="inspect" id="craft">
+              <div class="design-copy">
+                <div class="signature">Detail <span></span> Surface</div>
+                <h2>New <br />Profile</h2>
+                <p>
+                  Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+                </p>
+                <button class="text-cta" data-model="13">The detail <span>↗</span></button>
+              </div>
+              <div
+                class="turn"
+                role="slider"
+                tabindex="0"
+                aria-label="View 17"
+                aria-valuemin="-78"
+                aria-valuemax="78"
+                aria-valuenow="0"
+              ></div>
+              <div class="view-options">
+                <span class="how">A new angle</span><button data-orbit="front">Angle</button
+                ><button data-orbit="edge">One</button><button data-orbit="close">Shape</button>
+              </div>
+            </div>
+            <div id="paper" class="paper-text">
+              <h2>Shapes in space <br />Surface</h2>
+              <p>
+                Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+              </p>
+              <button class="text-cta" data-info="paper">The object <span>↗</span></button>
+            </div>
+            <div class="landscape" id="art">
+              <h2>
+                Form and light<br />
+                Another view
+              </h2>
+              <div>
+                <p>
+                  Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+                </p>
+                <button data-play class="text-cta">The detail <span>↗</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="scene ideas" id="ideas" aria-labelledby="idea-title">
+          <h2 class="headline" id="idea-title">
+            <span>New</span><span>Shape</span><span>Detail</span><span>Surface</span><span>Angle</span>
+          </h2>
+          <button class="feature-print" aria-label="View 18">
+            <span class="framed"
+              ><img class="body-photo" src="media/13-wood.webp" alt="View 19" /><span
+                class="window"
+              ></span
+            ></span>
+          </button>
+          <div class="features"></div>
+          <div class="idea-index" aria-hidden="true"></div>
+          <button class="action" data-jump="shop">A change of scale</button>
+        </section>
+        <section class="scene shop" id="shop" aria-labelledby="shop-title">
+          <div class="shop-head">
+            <h2 class="headline" id="shop-title"><span>In motion</span><span>Detail</span></h2>
+            <div class="eye" aria-hidden="true">
+              <svg viewBox="0 0 180 100">
+                <use href="#eye" />
+                <path d="M85 27Q86 44 111 52L104 66 87 70 73 63 69 50 73 34Z" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
+          <div class="shop-body">
+            <div class="shop-copy">
+              <h3>Form and light</h3>
+              <p>
+                Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+              </p>
+              <div class="pager">
+                <button aria-label="View 20" data-page="-1">
+                  <svg><use href="#arrow" /></svg></button
+                ><output>Profile</output
+                ><button aria-label="View 21" data-page="1">
+                  <svg><use href="#arrow" /></svg>
+                </button>
+              </div>
+              <button class="action" data-info="compare">Compare sizes</button>
+            </div>
+            <div class="products"><div class="product-track"></div></div>
+          </div>
+        </section>
+        <section class="scene support" id="support" aria-label="View 22">
+          <button data-model="13">
+            <span>The detail</span><span>A new angle<br />A closer look</span>
+          </button>
+          <a href="./destination.html#slot-23"
+            ><span>Light and shadow</span><span>Profile<br />Shapes in space</span></a
+          >
+          <button data-info="help">
+            <span>Support</span><span>A change of scale<br />In motion</span>
+          </button>
+        </section>
+        <footer class="scene foot" id="footer">
+          <canvas data-lines></canvas>
+          <a class="foot-brand" href="#home" aria-label="Back to top"
+            ><img src="media/logo.svg" alt="View 24"
+          /></a>
+          <div class="foot-links">
+            <div class="wide">
+              <p>Angle</p>
+              <a href="./destination.html#slot-25">Profile</a
+              ><a href="./destination.html#slot-26">Shape</a>
+            </div>
+            <div>
+              <p>Explore</p>
+              <a href="#paper">Detail</a><a href="#art">Surface</a><a href="#ideas">Angle</a
+              ><a href="#shop">Shop</a>
+            </div>
+            <div>
+              <p>Support</p>
+              <a href="./destination.html#slot-27">A closer look</a
+              ><a href="./destination.html#slot-28">Shape</a
+              ><a href="./destination.html#slot-29">Detail</a
+              ><a href="./destination.html#slot-30">Surface</a>
+            </div>
+            <div class="wide">
+              <p>A change of scale</p>
+              <a class="contact-link" href="./destination.html#slot-31">In motion</a>
+            </div>
+          </div>
+          <div class="legal">
+            <span>The object <span id="year"></span></span
+            ><a href="./destination.html#slot-32">Privacy</a
+            ><a href="./destination.html#slot-33">Terms</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+    <div class="dot-guide" aria-hidden="true">
+      <svg><use href="#arrow" /></svg>
+    </div>
+    <dialog id="zoom" aria-label="View 34">
+      <button class="close" aria-label="View 35">Close</button>
+      <div class="zoom-stage"></div>
+    </dialog>
+    <dialog id="film" aria-label="View 36">
+      <button class="close" aria-label="View 37">Close</button
+      ><video src="media/film.mp4" controls playsinline preload="none" poster="media/cover.webp"></video
+      ><button class="movie-action" aria-label="View 38"><i></i><span>Pause</span></button>
+    </dialog>
+    <dialog id="sheet" aria-labelledby="sheet-heading" data-lenis-prevent>
+      <button class="close" aria-label="View 39">Close</button>
+      <div class="detail"></div>
+    </dialog>
+    <noscript
+      ><div style="padding: 10vw; color: #eee3d1">
+        Form and light <a href="./destination.html#slot-40">Another view</a>
+      </div></noscript
+    >
+  </body>
+</html>

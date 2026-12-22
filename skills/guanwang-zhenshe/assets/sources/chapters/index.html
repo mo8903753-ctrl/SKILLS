@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#333333" />
+    <title>Interaction study</title>
+    <meta
+      name="description"
+      content="Local interaction study"
+    />
+    <link rel="icon" href="media/mark.svg" />
+    <link rel="preload" href="media/cover.webp" as="image" media="(orientation:landscape)" />
+    <link rel="preload" href="media/cover-small.webp" as="image" media="(orientation:portrait)" />
+    <link rel="stylesheet" href="site.css?v=series3" />
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/lenis.min.js" defer></script>
+    <link rel="stylesheet" href="chapters.css" />
+    <script src="chapters.js" defer></script>
+    <script src="site.js?v=series3" defer></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 104 100">
+        <path
+          d="M42 0 103 39 104 51 103 61 42 100 32 78 81 61 81 59 60 61 0 62 1 39 59 40 81 41 81 39 32 23Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="eye" viewBox="0 0 180 100">
+        <path
+          d="M0 50 30 23 66 4 99 0 136 12 161 29 180 49 148 78 117 94 86 100 47 90 19 69Z M24 50 51 28 88 15 117 22 151 49 127 70 90 83 55 74Z"
+          fill="currentColor"
+          fill-rule="evenodd"
+        />
+      </symbol>
+    </svg>
+    <div id="loader" aria-hidden="true">
+      <div class="rise"><canvas data-lines></canvas></div>
+      <span>Loading</span><img class="initial" src="media/logo.svg" alt="" /><img
+        class="reverse"
+        src="media/logo-dark.svg"
+        alt=""
+      /><output>0%</output>
+    </div>
+    <header class="rail">
+      <a href="#home" class="brand" aria-label="View 1"
+        ><img src="media/logo-dark.svg" alt="View 2"
+      /></a>
+    </header>
+    <main id="experience">
+      <div class="stage">
+        <section class="scene hero" id="home" aria-label="View 3">
+          <div class="hero-inner">
+            <button class="preview" aria-label="View 4" data-play>
+              <video
+                loop
+                muted
+                playsinline
+                poster="media/cover.webp"
+                preload="none"
+                tabindex="-1"
+                aria-hidden="true"
+              ></video>
+            </button>
+            <div class="hero-ink">
+              <h1 class="hero-title"><span>In motion</span> <span>The object</span></h1>
+            </div>
+            <div class="left-skin">
+              <div class="hero-copy">
+                <h2>Follow the light across the surface.</h2>
+                <p>
+                  Follow the light across the surface.<br /><button data-model="13" class="hero-link">
+                    Surface study ↗
+                  </button>
+                </p>
+              </div>
+            </div>
+            <div class="right-skin">
+              <canvas data-lines></canvas>
+              <button class="lead-arrow" aria-label="View 5" data-jump="paper">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <div class="playhead" aria-hidden="true"><i></i><span>Play</span></div>
+          </div>
+        </section>
+        <section class="scene paper" id="paper" aria-labelledby="paper-title">
+          <div class="paper-box">
+            <h2 id="paper-title" class="headline">
+              <span>Two<span class="sun" aria-hidden="true">✳</span></span
+              ><span>Angle</span><span>Profile</span>
+            </h2>
+            <div class="paper-copy">
+              <h3>Watch the object turn as the light moves across its surface.</h3>
+              <p>
+                Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+              </p>
+              <button class="action" data-info="paper">Shapes in space</button>
+            </div>
+          </div>
+          <div class="strip" aria-label="View 6">
+            <div class="strip-track">
+              <span class="pigment">Angle<sup>®</sup><small>Profile</small></span>
+              <span class="material"
+                ><img src="media/walnut.webp" alt="View 7"
+              /></span>
+              <span class="voice"
+                ><svg viewBox="0 0 140 58" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="10"
+                    d="M9 24v11m15-21v30M39 6v46m15-33v20M69 0v58m15-46v34M99 4v50m15-37v24m15-17v10"
+                  /></svg
+                ><small>The object</small></span
+              >
+              <span class="material"
+                ><img src="media/chapters/strip-rabbit.webp" alt="View 8"
+              /></span>
+              <span class="usb">Detail<small>Surface</small></span>
+              <span class="material"
+                ><img src="media/chapters/strip-picnic.webp" alt="View 9"
+              /></span>
+              <span class="size-mark"
+                ><svg viewBox="0 0 140 88" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="6"
+                    d="M4 56h36v26H4zm49-26h39v52H53zm53 52h30V4H81v13"
+                  /></svg
+                ><small>Surface study</small></span
+              >
+              <span class="material"
+                ><img src="media/chapters/strip-chapel.webp" alt="View 10"
+              /></span>
+              <span class="serif">Profile<small>Shape</small></span>
+            </div>
+          </div>
+        </section>
+        <section class="story light-study" id="compare" aria-labelledby="compare-heading">
+          <div class="story-inner">
+            <div class="light-cap">
+              <h2 class="poster" id="compare-heading">
+                <span class="line"
+                  >A closer look<svg class="disc" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="48" fill="var(--orange)" />
+                    <path d="M50 2a48 48 0 0 0 0 96Z" fill="currentColor" />
+                    <path d="M50 17a33 33 0 0 0 0 66Z" fill="var(--orange)" />
+                    <path d="M50 17a33 33 0 0 1 0 66Z" fill="currentColor" /></svg></span
+                ><span class="line">Light and shadow</span>
+              </h2>
+              <div>
+                <h3>From the side</h3>
+                <p>
+                  Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+                </p>
+              </div>
+            </div>
+            <div class="split-view">
+              <figure>
+                <img
+                  src="media/chapters/lcd.webp"
+                  alt="View 11"
+                />
+                <figcaption>View <span>Detail</span></figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="media/chapters/paper.webp"
+                  alt="View 12"
+                />
+                <figcaption>Two <span>Form and light</span></figcaption>
+              </figure>
+              <div class="seam" aria-hidden="true"><span>↔</span></div>
+              <input
+                type="range"
+                min="28"
+                max="72"
+                value="50"
+                aria-label="View 13"
+              />
+            </div>
+            <div class="light-foot">
+              <span>Drag to compare</span
+              ><span>Follow the light across the surface.</span>
+            </div>
+          </div>
+        </section>
+        <section class="story tuning" id="color" aria-labelledby="color-heading">
+          <div class="story-inner">
+            <div class="portrait-print">
+              <img src="media/chapters/original.webp" alt="View 14" />
+              <img src="media/chapters/direct.webp" alt="View 15" />
+              <img
+                src="media/chapters/adjusted.webp"
+                alt="View 16"
+              />
+              <div class="lens" aria-hidden="true"></div>
+              <span class="magnify-sign">Surface study</span>
+            </div>
+            <div class="tuning-text">
+              <h2 class="poster" id="color-heading">
+                <span class="line">Detail</span>
+                <span class="line"
+                  >Surface<svg class="inkmark" viewBox="0 0 95 95" aria-hidden="true">
+                    <circle cx="10" cy="10" r="10.00" fill="currentColor" />
+                    <circle cx="10" cy="35" r="8.82" fill="currentColor" />
+                    <circle cx="10" cy="60" r="7.64" fill="currentColor" />
+                    <circle cx="10" cy="85" r="6.46" fill="currentColor" />
+                    <circle cx="35" cy="10" r="8.82" fill="currentColor" />
+                    <circle cx="35" cy="35" r="7.64" fill="currentColor" />
+                    <circle cx="35" cy="60" r="6.46" fill="currentColor" />
+                    <circle cx="35" cy="85" r="5.28" fill="currentColor" />
+                    <circle cx="60" cy="10" r="7.64" fill="currentColor" />
+                    <circle cx="60" cy="35" r="6.46" fill="currentColor" />
+                    <circle cx="60" cy="60" r="5.28" fill="currentColor" />
+                    <circle cx="60" cy="85" r="4.10" fill="currentColor" />
+                    <circle cx="85" cy="10" r="6.46" fill="currentColor" />
+                    <circle cx="85" cy="35" r="5.28" fill="currentColor" />
+                    <circle cx="85" cy="60" r="4.10" fill="currentColor" />
+                    <circle cx="85" cy="85" r="2.92" fill="currentColor" /></svg
+                ></span>
+              </h2>
+              <p>
+                Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+              </p>
+              <div class="tonesteps" role="group" aria-label="View 17">
+                <button data-state="0"><span>01</span>Light and shadow</button>
+                <button data-state="1"><span>02</span>From the side</button>
+                <button data-state="2"><span>03</span>Shapes in space</button>
+              </div>
+              <small
+                >Watch the object turn as the light moves across its surface.</small
+              >
+            </div>
+          </div>
+        </section>
+        <section class="story making" id="craft" aria-labelledby="craft-heading">
+          <div class="story-inner">
+            <div class="craft-copy">
+              <h2 id="craft-heading" class="poster">
+                <span class="line">Angle</span> <span class="line">The object</span>
+              </h2>
+              <div class="craft-rule" aria-hidden="true">
+                <svg viewBox="0 0 102 78" fill="none" stroke="currentColor" stroke-width="7">
+                  <path d="M5 70V6H96M25 70V26H96M45 70V46H96M5 6 45 46" /></svg
+                ><span></span><output>Shape</output>
+              </div>
+              <div class="craft-index" role="group" aria-label="View 18">
+                <button data-state="0">Another view</button>
+                <button data-state="1">Surface study</button>
+                <button data-state="2">The detail</button>
+              </div>
+              <div class="craft-notes">
+                <p>
+                  Watch the object turn as the light moves across its surface.
+                </p>
+                <p>
+                  Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+                </p>
+                <p>
+                  Watch the object turn as the light moves across its surface.
+                </p>
+              </div>
+            </div>
+            <div class="detail-plates">
+              <figure>
+                <img
+                  src="media/chapters/joint.webp"
+                  alt="View 19"
+                />
+              </figure>
+              <figure>
+                <img src="media/chapters/mat.webp" alt="View 20" />
+              </figure>
+              <figure>
+                <img
+                  src="media/chapters/surface.webp"
+                  alt="View 21"
+                />
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section class="story seasons" id="battery" aria-labelledby="battery-heading">
+          <div class="story-inner">
+            <div class="season-plates">
+              <img src="media/chapters/spring.webp" alt="View 22" />
+              <img src="media/chapters/summer.webp" alt="View 23" />
+              <img src="media/chapters/autumn.webp" alt="View 24" />
+              <img src="media/chapters/winter.webp" alt="View 25" />
+            </div>
+            <div class="power-text">
+              <h2 class="poster" id="battery-heading">
+                <span>Surface<i class="sundial" aria-hidden="true">✳</i></span
+                ><b class="line">Shapes in space</b><b class="line">A change of scale</b>
+              </h2>
+              <p>
+                Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+              </p>
+              <small
+                >Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.</small
+              >
+            </div>
+            <div class="seasons-controls" role="group" aria-label="View 26">
+              <button data-state="0">Surface</button><button data-state="1">Angle</button
+              ><button data-state="2">Profile</button><button data-state="3">Shape</button>
+            </div>
+            <small class="light-label">A new angle</small>
+          </div>
+        </section>
+
+        <section class="scene art" id="art" aria-labelledby="art-title">
+          <div class="art-inner">
+            <div class="studio" id="wall" aria-label="View 27">
+              <div class="wall-stack" aria-hidden="true">
+                <img src="media/wall-limestone.webp" alt="" />
+                <img src="media/wall-indigo.webp" alt="" />
+                <img src="media/wall-sage.webp" alt="" />
+                <img src="media/wall-tide.webp" alt="" />
+              </div>
+              <div class="wall-frame">
+                <div class="wall-mount">
+                  <img class="walnut" src="media/studio.webp" alt="View 28" />
+                  <div class="wall-window">
+                    <div class="print-stack">
+                      <img class="original-print" src="media/studio.webp" alt="View 29" />
+                      <img src="media/crane.webp" alt="View 30" />
+                      <img src="media/harvest.webp" alt="View 31" />
+                      <img src="media/wake.webp" alt="View 32" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="valley">
+              <img src="media/canyon.webp" alt="View 33" />
+            </div>
+            <div class="art-shade"></div>
+            <div class="art-content">
+              <h2 class="headline" id="art-title"><span>Surface</span> <span>Angle</span></h2>
+              <h3>Watch the object turn as the light moves across its surface.</h3>
+              <div class="art-note">
+                <img src="media/mark.svg" alt="" />
+                <p>
+                  Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+                </p>
+              </div>
+              <button class="action" data-play>A change of scale</button>
+            </div>
+            <div class="art-end"><span>Surface</span><span>The object</span></div>
+          </div>
+        </section>
+        <section class="scene ideas" id="ideas" aria-labelledby="idea-title">
+          <h2 class="headline" id="idea-title">
+            <span>New</span><span>Shape</span><span>Detail</span><span>Surface</span><span>Angle</span>
+          </h2>
+          <button class="feature-print" aria-label="View 34">
+            <span class="framed"
+              ><img class="body-photo" src="media/13-wood.webp" alt="View 35" /><span
+                class="window"
+              ></span
+            ></span>
+          </button>
+          <div class="features"></div>
+          <div class="idea-index" aria-hidden="true"></div>
+          <button class="action" data-jump="shop">A closer look</button>
+        </section>
+        <section class="story membership" id="included" aria-labelledby="included-heading">
+          <div class="story-inner">
+            <div class="print-field" aria-hidden="true"><canvas data-lines></canvas></div>
+            <div class="editions">
+              <div>
+                <img src="media/chapters/coast.webp" alt="View 36" />
+              </div>
+              <div>
+                <img src="media/chapters/festival.webp" alt="View 37" />
+              </div>
+              <div><img src="media/chapters/snow.webp" alt="View 38" /></div>
+              <div><img src="media/chapters/sunday.webp" alt="View 39" /></div>
+            </div>
+            <div class="included-text">
+              <h2 class="poster" id="included-heading">
+                <b class="line">Shape</b><b class="line"><span>Two</span> Surface</b>
+              </h2>
+              <h3>Follow the light across the surface.</h3>
+              <p>
+                Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+              </p>
+              <small>Follow the light across the surface.</small>
+              <button class="action" data-info="process">Form and light</button>
+            </div>
+            <div class="edition-choices" aria-label="View 40" role="group">
+              <button data-state="0" aria-label="View 41"></button
+              ><button data-state="1" aria-label="View 42"></button
+              ><button data-state="2" aria-label="View 43"></button
+              ><button data-state="3" aria-label="View 44"></button>
+            </div>
+          </div>
+        </section>
+        <section class="story coverage" id="reviews" aria-labelledby="reviews-heading">
+          <div class="story-inner">
+            <header>
+              <h2 class="poster" id="reviews-heading">
+                <span class="line">Another view</span
+                ><svg class="voices" viewBox="0 0 180 111" aria-hidden="true">
+                  <path fill="currentColor" d="M4 4H173L176 83L79 86L42 110L44 85L7 83Z" />
+                  <g fill="var(--orange)">
+                    <circle cx="47" cy="45" r="12" />
+                    <circle cx="90" cy="45" r="12" />
+                    <circle cx="133" cy="45" r="12" />
+                  </g>
+                </svg>
+              </h2>
+              <p>Follow the light across the surface.</p>
+            </header>
+            <div class="press-spread">
+              <div class="press-stage">
+                <a class="press-art" target="_blank" rel="noopener noreferrer"
+                  ><span class="press-action" aria-hidden="true"></span
+                ></a>
+                <div class="review-pager">
+                  <button type="button" data-review="-1" aria-label="Previous review">
+                    <svg aria-hidden="true" viewBox="0 0 104 100"><use href="#arrow" /></svg></button
+                  ><output>01 / 06</output
+                  ><button type="button" data-review="1" aria-label="Next review">
+                    <svg aria-hidden="true" viewBox="0 0 104 100"><use href="#arrow" /></svg></button
+                  ><em></em>
+                </div>
+              </div>
+              <div class="press-list">
+                <a
+                  href="./destination.html#slot-45"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-press="0"
+                  aria-label="View 46"
+                  ><span class="press-cover"
+                    ><img src="media/chapters/review-04.webp" alt="" /></span
+                  ><span class="author">The detail<small>A new angle</small></span
+                  ><span class="medium">Detail</span><span class="outlink">↗</span></a
+                >
+                <a
+                  href="./destination.html#slot-47"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-press="1"
+                  aria-label="View 48"
+                  ><span class="press-cover"
+                    ><span class="editorial"
+                      >Follow the light across the surface.<em>From the side</em></span
+                    ></span
+                  ><span class="author">Shapes in space<small>A change of scale</small></span
+                  ><span class="medium">Detail</span><span class="outlink">↗</span></a
+                >
+                <a
+                  href="./destination.html#slot-49"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-press="2"
+                  aria-label="View 50"
+                  ><span class="press-cover"
+                    ><img src="media/chapters/review-01.webp" alt="" /></span
+                  ><span class="author">The object<small>Form and light</small></span
+                  ><span class="medium">Profile</span><span class="outlink">↗</span></a
+                >
+                <a
+                  href="./destination.html#slot-51"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-press="3"
+                  aria-label="View 52"
+                  ><span class="press-cover"><img src="media/chapters/review-03.webp" alt="" /></span
+                  ><span class="author">Shape<small>The detail</small></span
+                  ><span class="medium">Surface</span><span class="outlink">↗</span></a
+                >
+                <a
+                  href="./destination.html#slot-53"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-press="4"
+                  aria-label="View 54"
+                  ><span class="press-cover"
+                    ><img src="media/chapters/review-02.webp" alt="" /></span
+                  ><span class="author">A closer look<small>Light and shadow</small></span
+                  ><span class="medium">Shape</span><span class="outlink">↗</span></a
+                >
+                <a
+                  href="./destination.html#slot-55"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-press="5"
+                  aria-label="View 56"
+                  ><span class="press-cover"
+                    ><img src="media/chapters/review-05.webp" alt="" /></span
+                  ><span class="author">Shapes in space<small>A change of scale</small></span
+                  ><span class="medium">Angle</span><span class="outlink">↗</span></a
+                >
+              </div>
+            </div>
+            <div class="press-foot">
+              <span>Watch the object turn as the light moves across its surface.</span
+              ><a href="#shop">Form and light</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene shop" id="shop" aria-labelledby="shop-title">
+          <div class="shop-head">
+            <h2 class="headline" id="shop-title"><span>Another view</span><span>Surface</span></h2>
+            <div class="eye" aria-hidden="true">
+              <svg viewBox="0 0 180 100">
+                <use href="#eye" />
+                <path d="M85 27Q86 44 111 52L104 66 87 70 73 63 69 50 73 34Z" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
+          <div class="shop-body">
+            <div class="shop-copy">
+              <h3>The detail</h3>
+              <p>
+                Watch the object turn as the light moves across its surface. Watch the object turn as the light moves across its surface.
+              </p>
+              <div class="pager">
+                <button aria-label="View 57" data-page="-1">
+                  <svg><use href="#arrow" /></svg></button
+                ><output>Shape</output
+                ><button aria-label="View 58" data-page="1">
+                  <svg><use href="#arrow" /></svg>
+                </button>
+              </div>
+              <button class="action" data-info="compare">Compare sizes</button>
+            </div>
+            <div class="products"><div class="product-track"></div></div>
+          </div>
+        </section>
+        <section class="scene support" id="support" aria-label="View 59">
+          <button data-model="13">
+            <span>Light and shadow</span><span>From the side<br />Shapes in space</span>
+          </button>
+          <a href="./destination.html#slot-60"
+            ><span>A change of scale</span><span>Shape<br />The object</span></a
+          >
+          <button data-info="help">
+            <span>Support</span><span>Form and light<br />Another view</span>
+          </button>
+        </section>
+        <footer class="scene foot" id="footer">
+          <canvas data-lines></canvas>
+          <a class="foot-brand" href="#home" aria-label="Back to top"
+            ><img src="media/logo.svg" alt="View 61"
+          /></a>
+          <div class="foot-links">
+            <div class="wide">
+              <p>Profile</p>
+              <a href="./destination.html#slot-62">Shape</a
+              ><a href="./destination.html#slot-63">Detail</a>
+            </div>
+            <div>
+              <p>Explore</p>
+              <a href="#paper">Surface</a><a href="#art">Angle</a><a href="#ideas">Profile</a
+              ><a href="#reviews">Shape</a><a href="#shop">Shop</a>
+            </div>
+            <div>
+              <p>Support</p>
+              <a href="./destination.html#slot-64">A change of scale</a
+              ><a href="./destination.html#slot-65">Surface</a
+              ><a href="./destination.html#slot-66">Angle</a
+              ><a href="./destination.html#slot-67">Profile</a>
+            </div>
+            <div class="wide">
+              <p>Another view</p>
+              <a class="contact-link" href="./destination.html#slot-68">Surface study</a>
+            </div>
+          </div>
+          <div class="legal">
+            <span>The detail <span id="year"></span></span
+            ><a href="./destination.html#slot-69">Privacy</a
+            ><a href="./destination.html#slot-70">Terms</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+    <div class="dot-guide" aria-hidden="true">
+      <svg><use href="#arrow" /></svg>
+    </div>
+    <dialog id="zoom" aria-label="View 71">
+      <button class="close" aria-label="View 72">Close</button>
+      <div class="zoom-stage"></div>
+    </dialog>
+    <dialog id="film" aria-label="View 73">
+      <button class="close" aria-label="View 74">Close</button
+      ><video src="media/film.mp4" controls playsinline preload="none" poster="media/cover.webp"></video
+      ><button class="movie-action" aria-label="View 75"><i></i><span>Pause</span></button>
+    </dialog>
+    <dialog id="sheet" aria-labelledby="sheet-heading" data-lenis-prevent>
+      <button class="close" aria-label="View 76">Close</button>
+      <div class="detail"></div>
+    </dialog>
+    <noscript
+      ><div style="padding: 10vw; color: #eee3d1">
+        A new angle <a href="./destination.html#slot-77">A closer look</a>
+      </div></noscript
+    >
+  </body>
+</html>

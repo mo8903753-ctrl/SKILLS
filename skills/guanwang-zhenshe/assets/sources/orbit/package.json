@@ -1,0 +1,12 @@
+{
+  "name": "motion-gallery",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/gallery.js --bundle --minify --target=es2020 --loader:.glb=binary --loader:.webp=dataurl --outfile=vendor/gallery.js"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.11"
+  }
+}

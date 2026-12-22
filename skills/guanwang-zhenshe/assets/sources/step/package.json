@@ -1,0 +1,11 @@
+{
+  "name": "motion-press",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --target=es2020 --outfile=media/press.js"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.28.2"
+  }
+}
