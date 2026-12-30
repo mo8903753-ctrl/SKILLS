@@ -1,0 +1,11 @@
+.veil.swipe-live{transform:none;background:transparent;overflow:clip;contain:layout style paint;isolation:isolate}
+.veil .swipe-part{position:absolute;inset:0;backface-visibility:hidden;will-change:transform;pointer-events:none}
+.veil .swipe-week:after{content:"";position:absolute;left:0;right:0;top:17%;height:clamp(22px,4vh,48px);border-top:1px solid #fff9;background:repeating-linear-gradient(90deg,#ffffff9e 0 1px,transparent 1px 14.28571%)}
+.veil .swipe-lens{border-radius:50%;inset:auto;width:152vmax;height:152vmax;left:calc(50% - 76vmax);top:calc(50% - 76vmax)}
+.veil .swipe-tag{mask:repeating-conic-gradient(from 45deg at 50% 7%,#000 0 45deg, transparent 0 90deg) top/2.5vw 1.4vw repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 1.13vw) no-repeat}
+.veil .swipe-tag:after{content:"";position:absolute;inset:0 16% 0 auto;border-right:2px dashed #061947}
+.veil .swipe-paper{clip-path:polygon(0 8%,5% 0,95% 0,100% 8%,100% 100%,0 100%)}
+.veil .swipe-fold{clip-path:polygon(0 0,100% 12%,100% 100%,0 100%)}
+.veil .swipe-file{clip-path:polygon(0 2%,38% 2%,44% 10%,100% 10%,100% 100%,0 100%)}
+.veil .swipe-wave{clip-path:polygon(0 18%,10% 13%,20% 8%,30% 4%,40% 1%,50% 0,60% 1%,70% 4%,80% 8%,90% 13%,100% 18%,100% 100%,0 100%)}
+.veil .swipe-wave:first-child{clip-path:none}

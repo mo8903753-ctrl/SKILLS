@@ -1,0 +1,4 @@
+interface:
+  display_name: "Superproposal"
+  short_description: "用固定互动母版制作独立站、欧美众筹与日本众筹商务提案，联动预算、素材和讲稿"
+  default_prompt: "使用 $superproposal 为指定产品制作一套面向品牌方的互动商务提案。"

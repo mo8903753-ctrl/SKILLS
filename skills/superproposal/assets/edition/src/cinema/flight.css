@@ -1,0 +1,119 @@
+/* The type and the live product share a centre line. The four links sit outside the 3D gesture area. */
+.flight {
+ --size:min(48svh,31.5vw);
+ --spine:51svh;
+ --type-width:min(86vw,154svh);
+ --type-height:min(44svh,34vw);
+ --type-centre:calc(40svh + var(--header)*.38);
+ position:absolute;inset:0;overflow:hidden;isolation:isolate;
+ background:#0d3acd;color:#fff;font-family:var(--title)
+}
+.flight-aside {
+ position:absolute;z-index:0;left:50%;top:var(--type-centre);
+ width:var(--type-width);height:var(--type-height);
+ transform:translate(-50%,-50%);pointer-events:none
+}
+#cover .flight-aside h1 {
+ width:100%;height:100%;font-family:var(--title);font-weight:1000;
+ line-height:1;letter-spacing:-.044em;animation:reveal-labels .8s var(--ease) both
+}
+.flight-kicker {
+ position:absolute;bottom:calc(100% + 1.6svh);left:0;width:100%;
+ text-align:center;white-space:nowrap;font:550 min(1.5vw,2.4svh)/1.2 var(--sans);
+ letter-spacing:.22em;text-indent:.22em
+}
+.flight-title {width:100%;height:100%;fill:currentColor;overflow:visible}
+.flight-title text{font-family:Grotesk,Arial,sans-serif;font-weight:1000;letter-spacing:-.035em;font-variation-settings:"wght" 1000;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+.flight-studio {
+ position:absolute;inset:0;z-index:1;pointer-events:none;
+ transform-origin:50% var(--spine);animation:reveal-hardware 1.7s cubic-bezier(.19,.82,.21,1) both
+}
+.flight-shell {
+ position:absolute;left:calc(50% - var(--size)*.24);top:calc(var(--spine) - var(--size)*.50);
+ height:var(--size);width:calc(var(--size)*.84)
+}
+.flight-necklace {
+ position:absolute;left:calc(50% - var(--size)*.27);
+ top:max(var(--type-centre) - var(--type-height)*.5, var(--spine) - var(--size)*.61);
+ width:calc(var(--size)*.616);transform:translate(-50%,-8%);transform-origin:50% 16%;
+ animation:pendulum 9s ease-in-out infinite alternate
+}
+.flight-necklace img{display:block;width:100%;height:auto}
+.flight-shell:before,.flight-studio:before{
+ content:"";position:absolute;pointer-events:none;z-index:-1
+}
+.flight-studio:before {
+ width:calc(var(--size)*.66);height:calc(var(--size)*.085);
+ top:calc(var(--spine) + var(--size)*.418);left:calc(50% - var(--size)*.59);
+ background:radial-gradient(ellipse,#00134b60,transparent 70%);filter:blur(6px)
+}
+.flight-shell:before{
+ left:-4%;width:108%;height:12%;bottom:-2%;background:radial-gradient(ellipse,#010f46b0 0%,#00174f66 45%,transparent 78%);filter:blur(5px)
+}
+.flight-necklace:after{content:'';position:absolute;top:68.4%;left:27.6%;width:44.8%;aspect-ratio:1;border-radius:50%;background:linear-gradient(140deg,#cbd5e044,transparent 41%),linear-gradient(36deg,transparent 57%,#d8e5fb2e 57.5%,#fff1 74%,#fff0);pointer-events:none}
+.flight-shell:after{content:'';position:absolute;z-index:-1;left:26%;width:48%;bottom:3%;height:2.15%;border-radius:50%;background:#0a07198a;filter:blur(4px)}
+.flight-film,.flight-poster,.flight-track {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flight-film{opacity:0}.flight-poster{object-fit:contain}
+.flight-film.is-rendered{opacity:1}.flight-shell:has(.is-rendered) .flight-poster{visibility:hidden}
+.flight-track{cursor:grab;touch-action:pan-y pinch-zoom;pointer-events:auto}
+.flight-track.dragging{cursor:grabbing}
+.flight-track:focus-visible{outline-color:#fff}
+.flight-math{
+ position:absolute;z-index:0;left:7%;right:7%;bottom:5.5svh;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ border-top:1px solid rgb(255 255 255 / calc(.41 * var(--rule,1)));padding-top:3.1svh;
+ animation:reveal-labels .85s .45s both
+}
+.flight .flight-math a{
+ display:grid;gap:.88svh;align-content:center;justify-items:center;
+ min-width:0;white-space:nowrap
+}
+.flight-math a+a{border-left:1px solid rgb(255 255 255 / calc(.31 * var(--rule,1)))}
+#cover .flight-math span{color:white;font:510 min(1.28vw,2.2svh)/1.2 var(--sans);letter-spacing:.065em}
+#cover .flight-math strong{font:620 min(3.08vw,5.4svh)/1.12 var(--figures);letter-spacing:-.048em;color:white;font-variant-numeric:lining-nums proportional-nums}
+@media(hover:hover){.flight .flight-math a:hover strong{text-decoration:underline;text-underline-offset:.1em;text-decoration-thickness:.04em}}
+html:is([data-section=cover],[data-section=overview]) #mast,html:is([data-section=cover],[data-section=overview]) #mast :is(.mast-brand,.mast-report,.mast-mobile,.mast-last,.mast-quick a){background:#0d3acd;color:#fff}
+html:is([data-section=cover],[data-section=overview]) #mast .mast-brand img{filter:brightness(0) invert(1)}
+html:is([data-section=cover],[data-section=overview]) #mast .mast-progress{background:#fff}
+html:is([data-section=cover],[data-section=overview]) #mast :is(.mast-last,.mast-report,.mast-quick a):hover{color:#d9e5ff}
+@keyframes reveal-hardware{from{transform:scale(2.15) translate(-3%,6%)}to{transform:scale(1)}}
+@keyframes reveal-labels{from{opacity:0;transform:translateY(1svh)}to{opacity:1;transform:none}}
+@keyframes pendulum{from{rotate:-.65deg}to{rotate:.65deg}}
+@media(max-aspect-ratio:11/10){
+ .flight{--type-width:90vw;--type-height:36vw;--size:min(46svh,31vw);--spine:53svh;--type-centre:41svh}
+ .flight-kicker{font-size:clamp(14px,2.6vw,23px)}
+ .flight-math{left:3%;right:3%;bottom:7svh}
+ #cover .flight-math span{font-size:clamp(12px,1.85vw,18px)}
+ #cover .flight-math strong{font-size:3.65vw}
+}
+@media(max-aspect-ratio:11/10) and (min-aspect-ratio:4/5){
+ .flight-title .flight-dtc{transform-origin:left top;transform:scaleX(.94)}
+ .flight-title .flight-plan{transform-origin:right top;transform:scaleX(.94)}
+}
+@media(max-aspect-ratio:4/5){
+ .flight{--type-width:91vw;--type-height:min(46vw,27svh);--size:min(40svh,74vw);--spine:min(58svh,51svh + 12vw);--type-centre:clamp(30svh,43svh - 20vw,34svh)}
+ .flight-necklace{top:39.3svh;width:min(21.8svh,var(--size)*.63)}
+ .flight-math{left:2%;right:2%;bottom:max(7svh,env(safe-area-inset-bottom));padding-top:3svh}
+ #cover .flight-math span{font-size:clamp(10px,2.9vw,15px);letter-spacing:0}
+ #cover .flight-math strong{font-size:3.77vw}
+ .flight-title .flight-dtc{transform-origin:left top;transform:scaleX(1.15)}
+ .flight-title .flight-plan{transform-origin:right top;transform:scaleX(1.43)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .flight{--type-centre:calc(38svh + var(--header)*.58);--type-height:40svh;--size:44svh;--spine:55svh}
+ .flight-kicker{font-size:clamp(10px,2.6svh,15px);bottom:calc(100% + .9svh)}
+ .flight-math{bottom:3.9svh;padding-top:2.3svh}
+ #cover .flight-math span{font-size:min(1.7vw,3.2svh)}
+}
+@media(prefers-reduced-motion:reduce){.flight *{animation:none!important}}
+
+/* Both anchors use one physical product stage. Its bottom coincides with the
+   overview's bottom, so the third chapter keeps its original scroll position. */
+#overview.track{margin-top:calc(-100svh - var(--run));pointer-events:none;background:transparent}
+@media(max-width:760px){#overview.track{margin-top:calc(-100svh - var(--mrun))}}
+#cover .flight-math a{position:relative}
+#cover .flight-math :is(span,strong){display:block;transform-origin:50% 50%}
+#cover .flight-math a:focus-visible strong{outline:2px solid white;outline-offset:3px}
+#cover .flight-math a:focus-visible{outline:0}
+#cover .flight-math{pointer-events:none}
+#cover .flight-math a{pointer-events:auto}

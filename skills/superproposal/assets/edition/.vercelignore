@@ -1,0 +1,10 @@
+node_modules
+public
+distribution
+blender
+documentation
+*.md
+.venv
+**/.DS_Store
+.env*
+.git

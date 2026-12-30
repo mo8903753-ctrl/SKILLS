@@ -1,0 +1,302 @@
+/* Reader hierarchy. The print, shader, ticket and cover components own
+   their physical sizes. The scale below governs the information around them.
+   Larger room displays use the same design units as the build's rem pass. */
+:root {
+  --type-chapter:clamp(28px,min(2.54vw,4.15svh),56px);
+  --type-display:clamp(64px,min(7.4vw,12.55svh),160px);
+  --type-page:clamp(42px,min(4.83vw,7.85svh),106px);
+  --type-panel:clamp(34px,min(3.76vw,6.1svh),82px);
+  --type-lead:clamp(24px,min(2.24vw,3.65svh),46px);
+  --type-text:clamp(17px,min(1.425vw,2.33svh),29px);
+  --type-data:clamp(16px,min(1.31vw,2.2svh),27px);
+  --type-meta:clamp(15px,min(1.165vw,1.97svh),23px);
+  --type-table:clamp(15px,min(1.15vw,1.89svh),22px);
+  --type-page-weight:640;
+  --type-strong:625;
+  --type-ink:460;
+  --type-fit:-.038em;
+  --type-numbers:-.042em;
+}
+@media(max-aspect-ratio:1/1),(max-width:760px) {
+ :root {
+  --type-chapter:clamp(17px,min(5.1vw,3.12svh),31px);
+  --type-display:min(11.32vw,6.45svh);
+  --type-page:clamp(25px,min(8.42vw,4.8svh),60px);
+  --type-panel:clamp(21px,min(6.44vw,3.72svh),46px);
+  --type-lead:clamp(17px,4.56vw,31px);
+  --type-text:clamp(15px,min(3.92vw,2.3svh),23px);
+  --type-data:clamp(14px,3.74vw,22px);
+  --type-meta:clamp(13px,3.42vw,19px);
+  --type-table:clamp(12px,3.42vw,18px);
+  --type-fit:-.028em;
+ }
+}
+
+/* Editorial text and the two forms of number setting. The large figures
+   use proportional spacing, ledgers and switching figures keep tabular widths. */
+main :is(.banner-caption p,.pf-copy p,.fw-notes p,.pt-note p,.cost-purpose p,
+ .ksrc-note,.ld-list p,.ld-foot,.ld-steps p,.act-rows p,.mkt-copy p,.ppl-index-rows p,
+ .kt-trial p,.kt-role p,.prf-note,.pbk-credit p,.ho-use,.logic p,.last-view p) {
+ font-family:var(--sans);font-weight:var(--type-ink);letter-spacing:0;text-wrap:pretty
+}
+main :is(.fw-notes h2,.pf-copy h2,.ed-bench h2,.pt-summary h2,.cost-title h2,
+ .ksrc-head h2,.kfc-head h2,.ld-page h2,.ld-steps h2,.lib-pitch h2,.csp-head h2,
+ .chx-bills h2,.mkt-title h2,.ppl-index h2,.kmn-head h2,.kt-title h2,.kbc-top h2,
+ .pbk-spine h2,.ho-title h2,.logics-head h2,.last-view h2) {
+ font-family:var(--title);font-weight:var(--type-page-weight);letter-spacing:var(--type-fit);line-height:1.12
+}
+main :is(.flight-math strong,.br-focus h2,.ed-brand strong,.cost-title strong,.ksrc-total strong,
+ .ld-page h2 strong,.ld-list strong,.act-amount strong,.csp-phases strong,.chx-metric strong,
+ .mkt-title h2 strong,.kmn-reading .kmn-goal,.kt-goal strong,.kbc-view-count strong,
+ .delta-bill strong,.prf-result strong,.end-line strong){
+ font-family:var(--figures);font-weight:var(--type-strong);
+ font-variant-numeric:lining-nums proportional-nums;letter-spacing:var(--type-numbers)
+}
+main :is(.br-terms strong,.br-terms em,.ed-list button b,.pt-ledger td,
+ .cost-line b,.cost-line>span:not(.cost-name),.ksrc-row b,.ksrc-row span:not(:first-child),
+ .kfc-read strong,.kfc-line strong,.ld-slip dd,.csp-book,.lib-channels strong,.chx-line strong,
+ .mkt-detail td,.kmn-table td b,.ksg-chart,.kt-run b,.kbc-facts dd,.delta-bill dd){
+ font-family:var(--figures);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.018em
+}
+main :is(.pt-ledger thead,.ksrc-cols,.cost-label,.mkt-detail thead,.kmn-table thead,.csp-labels){
+ font-weight:560;letter-spacing:.01em
+}
+main :is(.pt-ledger tfoot,.cost-entry[aria-pressed=true] b,.ksrc-row[aria-pressed=true] span,
+ .kmn-picked td b,.mkt-detail tr:has([aria-pressed=true]) td,.delta-bill dd){font-weight:660}
+main :is(.br-focus p,.ed-gain,.ed-path,.pt-actions,.pt-note,.pf-number,.act-top,.act-rows,.kbc-links,.ksrc-detail){font-variant-numeric:tabular-nums}
+main :is(.banner-caption h2,.prf-heading h2,.art-select h2,.ks-warp-copy h2,.lib-intro h2){font-family:var(--title);font-weight:605;letter-spacing:-.046em}
+main .ed-summary .br-terms strong{font-weight:610}
+main .ed-summary .br-terms em{font-weight:560}
+main .ed-gain b{font-weight:655}
+main .ed-summary .br-focus h2{letter-spacing:-.059em}
+main .ed-summary .br-focus p{font-weight:510}
+main .flight-math span{color:#d2d6dc}
+main .flight-math strong{font-weight:540}
+main .ed-list button b,.pt-ledger .picked td,.lib-shell .act-reader .act-amount strong{font-weight:650}
+main .pt-paper .pt-price{font-family:var(--figures);font-weight:602;letter-spacing:-.053em}
+main .pt-paper p{letter-spacing:0}
+main .kfc-read strong,.kfc-page .kfc-line strong,.ksrc-row b,.ed-path button[aria-pressed=true]{font-weight:630}
+main .kc-range,.ksg-lead button time,.date-transfer time{font-family:var(--figures);font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+main .logic h3,.ho-job b,.ho-record span>b,.ppl-actions h3,.kt-role h4,.kt-total h3,.kt-trial h3,.prf-story h3,.pbk-credit h3{font-weight:625;letter-spacing:var(--type-fit)}
+main .pbk-credit h3,.kbc-detail h3{text-wrap:balance}
+main .kbc-detail h3{line-height:1.2;letter-spacing:-.018em}
+main .kbc-facts dt,.kbc-links time{color:#d2def0}
+main .ho-record .ho-use{line-height:1.48}
+main .last-view h3,main .last-view h4{font-weight:635;letter-spacing:var(--type-fit)}
+main .last-view h2{line-height:1.18}
+main .delta-plan h4{color:var(--blue)}
+main .delta-bill strong{font-size:1.9em}
+main .end-line strong{letter-spacing:-.057em;font-weight:555}
+
+/* Conference landscape: consistent reading baselines. A title with a
+   companion metric or a narrow text column uses the panel scale. */
+@media(min-width:961px) and (min-height:630px) and (min-aspect-ratio:11/10){
+ :root{--small:var(--type-meta);--body:var(--type-data)}
+ .mast-report .mast-ch{font-family:var(--sans);letter-spacing:-.01em}
+ main .flight-aside h1{letter-spacing:-.056em;line-height:1.04}
+ main .flight-math strong{font-size:min(3.45vw,5.9svh)}
+ #overview .ed-summary .brief-result header{font-size:var(--type-chapter);font-weight:640}
+ #overview .ed-summary .br-focus h2{font-size:min(9.18vw,14.1svh)}
+ .ed-summary .ed-path,.ed-summary .br-focus p,.ed-summary .ed-gain{font-size:var(--type-data)}
+ .ed-summary .br-terms a{font-size:var(--type-text);padding-block:1.32svh 1.82svh}
+ .ed-summary .br-terms strong{font-size:min(2.79vw,4.55svh)}
+ .ed-summary .br-terms em{font-size:.98em}
+ .ed-summary .brief-result nav a{font-size:var(--type-meta)}
+ main :is(.fw-notes h2,.cost-title h2,.ksrc-head h2,.kfc-head h2,.pbk-spine h2){font-size:var(--type-panel)}
+ main :is(.pf-copy h2,.pt-summary h2,.ld-page h2,.ld-steps h2,.csp-head h2,.chx-bills h2,
+ .kmn-head h2,.kt-title h2,.kbc-top h2,.ho-title h2,.logics-head h2,.last-view h2){font-size:var(--type-page)}
+ main .pf-copy h2{font-size:min(6.18vw,10.14svh)}
+ main .chx-metric strong{font-size:min(9.45vw,15.1svh);line-height:1.16}
+ main .pt-summary h2,main .ld-steps h2,main .kmn-head h2{line-height:1.19}
+ main .pt-summary h2{margin-block:2svh 2.55svh}
+ .ed-bench header{padding-bottom:2.45svh}
+ .ed-list button{letter-spacing:-.025em}
+ .ksrc-head h2{letter-spacing:var(--type-fit)}
+ main .ksrc-row span:last-child{font-weight:580}
+ main .ksrc-cols{color:#3c485f}
+ .report-chapter .chapter-contents{left:3.55vw;right:3.55vw}
+ .report-chapter .chapter-contents ul a{font-size:var(--type-text)}
+ .report-chapter .chapter-contents>div .chapter-label{font-size:var(--type-data)}
+ .kmn-stage .kmn-head>div>span:first-child{font-size:min(2.15vw,3.55svh)}
+ .kfc-scene .kfc-range,.kfc-scene .kfc-period{font-size:var(--type-meta)}
+ .csp .csp-labels{font-weight:620}
+ .csp-rows button>span:nth-child(2),.csp-rows button>span:nth-child(3):not(:last-child){font-family:var(--figures);font-weight:595;letter-spacing:-.025em}
+ #gantt .ksg-scroll table,#gantt .ksg-scroll small{font-size:var(--type-table)}
+ #gantt .ksg-scroll th[scope="row"]{font-weight:540}
+ #gantt .ksg-scroll .ksg-flag{font-weight:670}
+ .kt-title h2{white-space:nowrap}
+ .kt-trial p{line-height:1.53}
+ main .kbc-top h2{font-size:var(--type-page)}
+ main .pbk-spine h2{font-size:min(3.35vw,5.55svh)}
+ main .pbk-credit h3{font-size:min(3.55vw,5.8svh);line-height:1.16}
+ main .pbk-credit p{margin-top:.43em}
+ main .ho-record>span:first-child b{font-size:min(1.85vw,3svh)}
+ main .ho-record .ho-use{color:#e1e9f6}
+ main .pf-copy p,.fw-area .fw-notes p{font-size:var(--type-text);line-height:1.6}
+ main .pf-copy h3,.fw-deck.fw-expanded h3{font-weight:615;letter-spacing:-.025em}
+ .pf-stage .pf-number{font-size:var(--type-data);font-weight:600;letter-spacing:.01em}
+ main .fw-deck figcaption>span{font-size:var(--type-data);line-height:1.28}
+ main .fw-deck figcaption p{font-size:var(--type-data);line-height:1.48}
+ main .ed-bench h2,main .ppl-index h2,main .art-select h2,main .ks-warp-copy h2{font-size:min(6.4vw,10.25svh)}
+ .ed-bench header div,.pt-super>span,.art-select .chapter-label,.ld-head>span,.chx-bills header b,
+ #execution .banner-caption .chapter-label,.report-chapter .chapter-banner .chapter-label,.kmn-head>div>span:first-child{
+   font:590 var(--type-chapter)/1.16 var(--title);letter-spacing:-.024em
+ }
+ .ed-bench .ed-terms,.ed-brand p,.pt-summary .pt-note p{font-size:var(--type-data);line-height:1.48}
+ .pt-summary .pt-ledger thead{font-size:var(--type-meta)}
+ .pt-ledger .picked th button,.pt-ledger tfoot th{font-weight:630}
+ .pt-summary h2 span{font-size:.37em;letter-spacing:-.012em;font-weight:515}
+ .pt-summary .pt-note p+p{font-size:var(--type-meta);color:#e2ebff;margin-top:.32em}
+ .pt-ledger :is(th,td){padding-block:1.3svh}
+ .report-chapter .chapter-banner .chapter-label,#execution .banner-caption .chapter-label{margin-bottom:.61em}
+ .report-chapter .banner-caption{padding-inline:3.55vw;padding-bottom:2.7svh}
+ .report-chapter .banner-caption h2{font-size:var(--type-display);line-height:1.045}
+ .report-chapter .banner-caption p{right:3.55vw;bottom:3.05svh;width:28%;font-size:var(--type-text);line-height:1.58}
+ .report-chapter .chapter-contents strong{font-weight:620;letter-spacing:-.04em}
+ .chapter-contents .ed-chapter-value{font-size:var(--type-data)}
+ .cost-stage{--co-small:var(--type-data)}
+ .ksrc{--ksrc-small:var(--type-data);--ksrc-body:var(--type-text)}
+ .ksrc-head h2{white-space:nowrap}
+ .ksrc-stage .ksrc-total strong{font-size:min(5.6vw,10svh)}
+ .kfc-scene .kfc-read strong{letter-spacing:-.036em}
+ .kfc-scene .kfc-line strong{letter-spacing:-.025em}
+ .ld-page .ld-list p,.ld-page .ld-foot,.ld-list small:not(strong small){font-size:var(--type-data);line-height:1.42}
+ .ld-steps ol b{font-size:var(--type-lead);font-weight:620}
+ .lib-shell .lib-actions{--body-copy:var(--type-data)}
+ .lib-shell .act-reader .act-amount strong{font-size:min(3.35vw,5.95svh);letter-spacing:-.047em;line-height:1.13}
+ .lib-shell .act-reader .act-amount{gap:.6svh}
+ .lib-shell .act-reader .act-amount small{font-weight:550}
+ .lib-shell .act-reader .act-result small{letter-spacing:.02em}
+ .lib-shell .act-reader .act-rows>div{grid-template-columns:4.3em minmax(0,1fr)}
+ .lib-shell .act-reader .act-amount time{font-size:min(1.78vw,2.7svh);font-weight:600}
+ .lib-shell .act-reader .act-result h3{font-size:min(2.49vw,4.06svh);font-weight:640;line-height:1.27}
+ .lib-shell .act-reader .act-rows>div{padding-block:1.16svh;gap:.7em;line-height:1.49}
+ .lib-shell .act-reader .act-top,.lib-shell .act-reader .act-result small,.lib-shell .act-reader .act-top>span,
+ .act-channel-rule,.lib-pitch .lib-channel-rule,.journey-chrome,.journey-steps button{font-size:var(--type-meta)}
+ .lib-shell .act-reader .act-rows b{font-weight:610}
+ .lib-shell .lib-list button[aria-pressed=true] b{font-weight:630}
+ .pw-bar button,.pw-head span,.ks-warp-foot p{font-size:var(--type-meta)}
+ .csp{--csp-type:var(--type-table)}
+ .csp .csp-phases strong{font-size:min(4vw,6.9svh)}
+ .mkt-stage{--mkt-small:var(--type-meta);--mkt-body:var(--type-data)}
+ .mkt-detail .mkt-copy p,.ppl-scene p,.ppl-actions dd{line-height:1.49}
+ .ppl-index-rows h3{font-weight:605;letter-spacing:-.034em}
+ .kmn-stage{--kmn-note:var(--type-table);--kmn-body:var(--type-data)}
+ .kmn-table td,.kmn-table th{line-height:1.36}
+ .kmn-head h2{margin-block:.9svh}
+ #gantt .gantt-label h2{font-weight:630;letter-spacing:-.042em;font-size:var(--type-page)}
+ .ksg-chart,.ksg-timeline{font-size:var(--type-table)}
+ .ksg-lead button time{font-weight:560}
+ .kc-open .kc-range{line-height:1.14}
+ .kc-open .kc-title{font-weight:620;letter-spacing:var(--type-fit)}
+ .kc-open .kc-line{font-size:var(--type-text);line-height:1.48}
+ .kc-open .kc-ledger,.kc-tabs button,.kbc-bottom{font-size:var(--type-meta)}
+ .kt-title p,.kt-trial p,.kt-role p,.kt-batches p,.kbc-top p,.ho-record .ho-use{font-size:var(--type-data)}
+ .kt-goal .kt-mix,.kt-target,.kbc-links,.pbk-byline{font-size:var(--type-meta)}
+ .pbk-credit p,.prf-story .prf-note{font-size:var(--type-text);line-height:1.52}
+ .ho-stage .ho-title h2{font-size:min(var(--type-page),4.33vw)}
+ .ho-job b{font-size:var(--type-lead)}
+ .ho-job span{font-family:var(--figures);font-variant-numeric:tabular-nums}
+ .logics .logic p{font-size:var(--type-data);margin-top:.82em;line-height:1.52;min-height:5.3em}
+ .logics .logic h3{font-size:var(--type-lead)}
+ .logics .logic aside,.verdict .strap,.decision-ladder div span{font-size:var(--type-meta)}
+ .verdict,.logics{padding-inline:4vw}
+ .last-view{margin-top:6.3svh;gap:5.5vw;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+ .last-view section{width:100%}
+ .verdict .last-view p,.verdict .delta-bill dl>div,.decision-ladder>b{font-size:var(--type-text);line-height:1.53}
+ .verdict .delta-plan h3{font-size:min(2.8vw,4.6svh);margin-bottom:2.5svh}
+ .delta-plan .delta-bill dl>div{padding-block:.53em}
+ .delta-plan .delta-bill>div:first-child{font-size:var(--type-text)}
+ .last-view .decision-ladder{margin-top:5svh}
+ .end-main nav a,.end-line span{font-size:var(--type-data)}
+}
+
+/* Dense pages share an aligned numeric gutter. Preserve the original narrow
+   table modes and full-size text on the fronts of the moving paper objects. */
+@media(min-width:961px) and (max-height:790px) and (min-height:630px){
+ #overview .ed-summary .brief-result{padding-block:calc(var(--header) + 2svh) 2.4svh;gap:1svh}
+ .ed-summary .br-terms a{padding-block:1.14svh 1.68svh}
+ .report-chapter .banner-caption{padding-bottom:2.2svh}
+ .report-chapter .banner-caption h2{font-size:min(7.2vw,11.82svh)}
+ .lib-shell .act-reader .act-rows>div{padding-block:.95svh}
+ .kt-title p,.kt-trial p,.kt-role p,.kt-batches p,.kbc-top p,.ho-record .ho-use{font-size:var(--type-meta)}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #overview .ed-summary .brief-result header{font-size:var(--type-chapter);font-weight:620}
+ #overview .ed-summary .ed-path,#overview .ed-summary .ed-gain,
+ #overview .ed-summary .br-focus p,#overview .ed-summary .brief-result nav{font-size:var(--type-meta)}
+ #overview .ed-summary .br-terms strong{font-size:min(5.34vw,3.16svh)}
+ #overview .ed-summary .br-terms a{font-size:var(--type-data);padding-block:1.18svh 1.78svh}
+ .ed-summary .br-terms i{left:34%}
+ main .ed-brand strong{letter-spacing:-.055em}
+ .ed-brand p{line-height:1.38}
+ .ed-list button b{font-size:1.13em}
+ .ed-rivals .ed-terms{font-size:var(--type-meta);line-height:1.46}
+ .report-chapter .chapter-banner .banner-caption .chapter-label,
+ #execution .report-chapter .banner-caption .chapter-label,.pt-super>span,.ed-bench header div,
+ .art-theatre .art-select .chapter-label,.ld-stage .ld-head>span{font:610 var(--type-chapter)/1.2 var(--title);letter-spacing:var(--type-fit)}
+ .report-chapter .banner-caption{padding-inline:5vw;padding-bottom:2.9svh}
+ .report-chapter .banner-caption h2{font-size:var(--type-display);line-height:1.07;letter-spacing:-.04em}
+ .report-chapter .banner-caption p{margin-top:1.95svh;font-size:var(--type-text);line-height:1.54}
+ main .fw-notes p,main .pf-copy p{font-size:var(--type-text);line-height:1.48}
+ main .fw-deck figcaption p{letter-spacing:0}
+ main .fw-deck.fw-expanded h3{font-size:min(5.1vw,3.24svh);font-weight:620}
+ .pt-stage .pt-ledger{font-size:min(3.57vw,2.07svh)}
+ .pt-ledger thead{font-size:min(3.24vw,1.93svh)}
+ .pt-ledger tbody th{font-size:min(3.48vw,2svh)}
+ .pt-ledger :is(td,th):not(:first-child){padding-left:1.22vw}
+ .pt-ledger tr>:first-child{padding-left:.23em}
+ .pt-ledger tr>:last-child{padding-right:.21em}
+ .pt-summary .pt-ledger td{letter-spacing:-.028em}
+ .pt-ledger th small{font-size:2.87vw}
+ .pt-note p{font-size:var(--type-meta)}
+ .pt-actions button{font-weight:570}
+ .chx-bills header b,.kmn-head>div>span,.csp-labels,.ksrc-cols,.kfc-period,.csp-phases button,.kt-head p,.kbc-bottom{letter-spacing:0}
+ main .ksrc-row span:last-child{font-weight:585}
+ main .chx-metric strong{font-size:min(10.8vw,6svh)}
+ .chx .chx-metric p{font-size:.94em}
+ .ksg-lead button time{letter-spacing:-.07em}
+ .kc-open .kc-range{font-size:min(12.9vw,9.4svh)}
+ .kc-open .kc-title{font-size:min(8.4vw,5.2svh);font-weight:620;letter-spacing:-.035em}
+ .kbc-top h2,.kt-title h2,.ho-stage .ho-title h2,.kmn-paged .kmn-head h2,.ppl-index h2{font-size:var(--type-page)}
+ .ho-record .ho-use{letter-spacing:0}
+ .logic h3{font-size:var(--type-lead)}
+ .verdict{padding-inline:5vw}
+ .verdict .last-view h2{font-size:var(--type-page);line-height:1.2}
+ .verdict .last-view p,.decision-ladder>b,.verdict .delta-bill dl>div{font-size:var(--type-text)}
+ .verdict .delta-plan h3{font-size:var(--type-panel)}
+ .verdict .delta-bill strong{font-size:6.7vw}
+}
+@media(max-width:760px) and (orientation:portrait) and (min-height:750px){
+ main .lib-shell .act-reader .act-amount small,main .lib-shell .act-reader .act-amount time{font-size:var(--type-data)}
+ main .lib-shell .act-reader .act-amount strong{font-size:min(7.65vw,4svh);line-height:1.12}
+ .lib-shell .act-reader .act-result h3{font-size:min(5.05vw,2.7svh)}
+ .lib-shell .act-reader .act-rows>div{line-height:1.45}
+ .journey-steps button{font-size:12px}
+ .kt-head p,.kbc-top p{font-size:var(--type-meta)}
+ .kt-trial p,.kt-role p,.ho-stage .ho-record .ho-use{font-size:var(--type-data)}
+ main .pbk-credit h3{font-size:min(6.2vw,3.35svh)}
+ .kt-options .kt-goal strong{font-size:min(6.42vw,3.5svh)}
+}
+@media(max-width:375px) and (max-height:735px){
+ .ed-summary .ed-gain,.ed-summary .br-focus p,.ed-summary .ed-path{letter-spacing:-.04em}
+ .lib-shell .act-reader .act-rows>div,.lib-shell .act-reader .act-result p{line-height:1.34}
+ .kt-head p{font-size:12px}
+}
+
+/* Let the number, section name and key figure occupy separate columns on
+   a narrow screen. Navigation rows share only the remaining vertical space. */
+@media(max-width:760px) and (orientation:portrait){
+ .report-chapter .chapter-contents{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:0;padding-top:1.15svh}
+ .chapter-contents>div{gap:2.4vw}
+ .chapter-contents>div .chapter-label{font-size:clamp(12px,3.12vw,16px);white-space:nowrap}
+ .report-chapter .chapter-contents>div strong{font:630 min(6.5vw,3.6svh)/1.12 var(--title);letter-spacing:-.04em}
+ .chapter-contents .ed-chapter-value{position:static;margin:0 0 0 auto;align-items:flex-end;background:none;color:inherit;font-size:12px;gap:0;padding:0}
+ .chapter-contents .ed-chapter-value b{font:610 min(5.35vw,3svh)/1.13 var(--figures);letter-spacing:-.036em}
+ .chapter-contents section{min-height:0}
+ .chapter-contents section ul{display:grid;grid-auto-rows:minmax(0,1fr);flex:1;min-height:0;margin:1.25svh 0 1.6svh}
+ .chapter-contents li a{padding:0;height:100%;font:540 min(4.7vw,2.5svh)/1.2 var(--sans);letter-spacing:0}
+ .chapter-contents .next-button{font-size:var(--type-text);padding:.6em .85em;min-height:min(46px,6svh)}
+ .kc-open .kc-range{line-height:1.14}
+ .pf-stage .pf-copy article h2{line-height:1.14}
+}

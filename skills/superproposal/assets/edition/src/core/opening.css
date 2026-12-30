@@ -1,0 +1,31 @@
+/* Keep the renderer and its hand-off plate aligned within the same projection. */
+.publication[inert]{visibility:hidden}
+html:not([data-ready]) .publication,html:not([data-ready]) #overview{visibility:hidden}
+html:not([data-ready]) .mast-short{display:none}
+@media(min-width:761px) and (max-width:980px){
+ #mast .mast-ch{display:none}
+ #mast .mast-report{justify-content:flex-end}
+ #mast .mast-quick a,#mast .mast-last{padding-inline:6px;font-size:14px}
+}
+@media (max-width:760px){
+ #mast .mast-quick{min-width:0;padding-inline:0;overscroll-behavior-x:contain}
+ #mast .mast-quick a{padding:0;justify-content:center;flex:1 0 auto}
+}
+@media (max-width:510px){
+ #mast .mast-quick a{min-width:0;flex:0 0 26%}
+ #mast .mast-quick a:nth-child(3){flex-basis:48%}
+ #mast .mast-quick a:nth-child(n+4){flex-basis:calc(100% / 3)}
+}
+@media(max-width:410px){
+ #mast .mast-brand{width:94px}#mast .mast-brand img{width:78px}
+ #mast .mast-mobile{padding-inline:9px}
+}
+@media(max-width:360px){
+ #mast .mast-brand{width:82px}#mast .mast-brand img{width:70px}
+ #mast .mast-mobile .plus{display:none}
+}
+html:root{font-size:16px}
+@media(min-width:1921px) and (min-height:1081px){html:root{font-size:min(.833333333vw,1.481481481svh)}}
+.track:not(.warmed)>.screen{content-visibility:hidden}
+#cover>.screen,#overview>.screen{content-visibility:visible}
+@media print{.track:not(.warmed)>.screen{content-visibility:visible}}

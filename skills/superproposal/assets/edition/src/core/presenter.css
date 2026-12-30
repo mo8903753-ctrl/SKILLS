@@ -1,0 +1,89 @@
+:root{--blue:#0D3ACD;--gap:clamp(16px,2.4vw,36px);font:16px/1.4 Book,Hans,"PingFang SC","Microsoft YaHei",sans-serif;color:#000;background:#fff;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p,ul{margin:0}
+body{display:grid;height:100vh;height:100dvh;grid-template-rows:auto auto minmax(0,1fr) auto}
+button,select,input{font:inherit;color:inherit;border:0;border-radius:0;background:none;min-width:0}
+button,select{cursor:pointer;touch-action:manipulation}
+button{min-height:44px;padding:0 16px;font-weight:600}
+button:disabled{cursor:default;text-decoration:line-through}
+:focus-visible,.pages:focus-within{outline:3px double currentColor;outline-offset:-4px}
+header,footer,.timer,.timer>div,.row,form,.panel,.pages,#toggle{display:flex;align-items:center}
+header{border-bottom:1px solid;font-size:14px}
+strong{background:#000;color:white;font-size:clamp(21px,3vw,34px);letter-spacing:-.04em;line-height:1;padding:10px 16px;align-self:stretch;display:flex;align-items:center}
+#follow{align-self:stretch;border-right:1px solid #000}
+#follow[aria-pressed=true],#next,#apply,.over{background:var(--blue);color:white}
+#status{margin-left:16px}
+#status:before{content:"";display:inline-block;width:8px;height:8px;border:1px solid;border-radius:50%;margin-right:7px}
+#status.live:before{border-color:var(--blue);background:var(--blue)}
+time{margin-left:auto;padding:0 16px;font:550 16px Book,sans-serif;font-variant-numeric:tabular-nums}
+.panel{background:#000;color:white;justify-content:space-between}
+.timer{flex:1;justify-content:space-between}
+.timer>div{flex-direction:column;padding:8px var(--gap) 0;font-size:14px;white-space:nowrap}
+#toggle{padding:0 var(--gap);gap:1rem;align-self:stretch}
+#elapsed{font-size:clamp(52px,8vw,108px);letter-spacing:-.04em;line-height:1.25}
+form{align-self:stretch;flex:1;gap:16px;border-left:1px solid;padding-left:var(--gap);font-size:14px}
+form label{flex:1;min-width:114px}
+form label+label{min-width:56px;flex:.5}
+input{display:block;width:100%;border-bottom:1px solid;padding:2px 0;font-size:clamp(18px,2.4vw,30px);appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+#apply{align-self:stretch;white-space:nowrap;font-size:16px}
+main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);min-height:0;overflow:hidden}
+article,aside{overflow:auto;overflow-wrap:anywhere;padding:var(--gap);overscroll-behavior:contain}
+aside{border-left:1px solid}
+.row{justify-content:space-between;gap:10px;color:var(--blue);font-size:14px;font-weight:600}
+h1,h2{font-family:Grotesk,Hans,"PingFang SC",sans-serif;font-weight:640;font-size:clamp(30px,4.2vw,64px);line-height:1.15;letter-spacing:-.04em;margin:18px 0 24px}
+h2{font-size:clamp(22px,2.4vw,36px)}
+p{white-space:pre-line;line-height:1.62;font-weight:450}
+#nextText{font-size:clamp(17px,1.7vw,23px)}
+ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin-top:24px}
+li{padding:6px 14px;border:1px solid;border-radius:99px;color:var(--blue);font-weight:600;max-width:100%}
+footer{border-top:1px solid;font-size:18px}
+footer button{min-height:54px;min-width:60px;border-left:1px solid #000}
+#prev,#next{font-size:32px;line-height:1;min-width:12vw}
+#prev{background:black;color:white}
+.pages{justify-content:center;align-self:stretch;position:relative;padding:0 20px;font-weight:700}
+.pages select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#model select{display:block;min-width:80px;width:100%;border-bottom:1px solid;font-size:clamp(17px,2.32vw,29px);padding:3px 15px 4px 0;background:transparent;cursor:pointer;font-variant-numeric:tabular-nums}
+@media(max-width:520px){#model select{min-width:65px;font-size:17px;padding-right:3px}}
+.keys{font-size:14px;margin:0 16px}
+#smaller{margin-left:auto}
+button:active{box-shadow:inset 0 0 0 3px currentColor}
+@media(max-width:760px){
+  .panel{display:block}
+  .timer>div{flex-direction:row;padding:0}
+  form{border:0;border-top:1px solid;gap:10px;padding-left:14px}
+  form label{padding:5px 0}
+  #toggle{gap:12px;padding:0 14px}
+  #elapsed{font-size:42px}
+  .keys{display:none}
+  main{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) minmax(76px,26%)}
+  aside{border-left:0;border-top:1px solid;padding:10px var(--gap)}
+  h2{font-size:20px;margin:5px 0}
+  h1{margin:10px 0 16px}
+  footer button,#prev,#next{min-height:48px;min-width:48px;padding:0 10px}
+  .pages{padding:0 12px;font-size:16px}
+}
+@media(max-width:520px){
+  strong{font-size:19px;padding:8px;white-space:nowrap}
+  #follow{padding:0 8px}
+  #status{margin-left:auto;padding-right:8px}
+  time{padding:0 8px 0 0;font-size:14px;margin-left:0}
+  .timer>div{margin-left:auto}
+  #reset{padding:0 10px}
+  #apply{padding:0 12px}
+}
+@media(max-height:540px){
+  body{height:auto;min-height:100dvh}
+  main{min-height:350px;overflow:visible}
+  article,aside{overflow:visible}
+  footer{position:sticky;bottom:0;background:white}
+}
+@media(max-height:540px) and (max-width:760px){main{display:block}}
+@media(max-width:384px){
+  time{display:none}
+}
+
+#short{align-self:stretch;min-width:6em;border-right:1px solid #151515}
+#short[aria-pressed=true]{background:#d2defc;color:#0d3acd}
+@media(max-width:720px){header #short{padding-inline:9px;min-width:0;white-space:nowrap}header #follow{padding-inline:9px;white-space:nowrap}header time{display:none}}
+@media(max-width:465px){header strong{display:none}header #status{margin-left:auto;padding-inline:10px}}

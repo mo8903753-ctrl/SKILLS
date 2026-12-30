@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%BRAND%% · 演讲者窗口</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<header>
+  <strong>%%BRAND%%</strong>
+  <button id="follow" aria-pressed="true" title="F 切换跟随">跟随主屏</button>
+  <button id="short" type="button" aria-pressed="false" disabled>重点讲解</button>
+  <span id="status" role="status">等待连接</span>
+  <time id="clock"></time>
+</header>
+<section class="panel" aria-label="演讲控制">
+  <div class="timer">
+    <button id="toggle" title="单击开始或暂停，双击归零"><b id="elapsed">00:00</b><span id="action">开始</span></button>
+    <div><span id="budget">预计 00:00</span><button id="reset">归零</button></div>
+  </div>
+  <form id="model">
+    <label>目标金额（美元）<select id="target" disabled>%%GOALS%%</select></label>
+    <label %%HIDE%%>%%VARIABLE%%<select id="days" disabled>%%OPTIONS%%</select></label>
+    <button id="apply" disabled>应用</button>
+  </form>
+</section>
+<main>
+  <article tabindex="0" id="reading" aria-label="当前讲稿">
+    <div class="row"><span id="chapter"></span><span id="pace"></span></div>
+    <h1 id="title">等待主屏</h1>
+    <p id="speech">请在方案窗口按 P 打开演讲者窗口。</p>
+    <ul id="cues" aria-label="提词"></ul>
+  </article>
+  <aside tabindex="0" id="preview">
+    <div class="row"><b id="upcoming">下一屏</b><span id="nextTime"></span></div>
+    <h2 id="nextTitle"></h2>
+    <p id="nextText"></p>
+  </aside>
+</main>
+<footer>
+  <button id="prev" disabled aria-label="上一屏">←</button>
+  <label class="pages"><span id="counter">00 / 00</span><select id="jump" aria-label="跳转到指定屏" disabled></select></label>
+  <button id="next" disabled aria-label="下一屏">→</button>
+  <span class="keys">← → 翻页　B 重点　F 跟随</span>
+  <button id="smaller" aria-label="缩小字号">A−</button>
+  <button id="larger" aria-label="放大字号">A+</button>
+</footer>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

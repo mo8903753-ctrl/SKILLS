@@ -1,0 +1,79 @@
+.fw-area{
+ --edge:3.6vw;--note:clamp(148px,22svh,340px);--head:calc(var(--header) + 3svh);
+ position:relative;height:100%;isolation:isolate;font-family:var(--tech);background:#faf9f4;color:#071631;overflow:hidden
+}
+.fw-cut,.fw-deck,.fw-press,.fw-press>.printing,.fw-research,.fw-notes{position:absolute}
+.fw-cut,.fw-press>.printing{inset:0}
+.fw-press{inset:46% 0 0;transform-origin:50% 0}
+.fw-press>.printing{background:#eef0fb}
+.fw-research{inset:var(--head) 4.6vw 54%;display:flex;flex-direction:column;justify-content:center;gap:1svh}
+.fw-research>div{display:flex;align-items:center;justify-content:space-between;line-height:1.25}
+.fw-research>div>span{font:590 min(3.7vw,5.8svh)/1.2 var(--tech);letter-spacing:-.04em}
+.fw-research em,.fw-research a:hover{color:var(--blue)}
+.fw-area .fw-research .source-link{font-size:clamp(15px,min(1.5vw,2.4svh),30px);white-space:nowrap}
+.fw-research h2{font:535 min(23svh,17vw)/1 var(--title);letter-spacing:-.068em;margin:0 0 0 -.04em;white-space:nowrap}
+.fw-research h2 small{font:530 .58em/1 var(--tech);letter-spacing:-.065em;margin-left:.18em}
+.fw-deck{inset:calc(var(--header) + min(.65vw,1svh)) .65vw var(--note);overflow:clip}
+.fw-deck figure{position:absolute;left:0;top:0;overflow:hidden;background:#344052;isolation:isolate}
+.fw-deck figure>img{width:100%;height:100%;object-fit:cover;object-position:50% 39%}
+.fw-deck .portrait-0 img{object-position:50% 57%}
+.fw-deck .portrait-1 img{object-position:50% 32%}
+.fw-area .fw-deck figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#020d22ed,#03122c8a 27%,transparent 66%);z-index:1;pointer-events:none}
+.fw-area .fw-deck figcaption{position:absolute;bottom:6%;left:6%;right:6%;color:white;z-index:2;text-shadow:0 1px .55em #0005}
+.fw-area .fw-deck figcaption>span{display:inline-block;background:#eef4ff;color:#071631;text-shadow:none;padding:.23em .6em;font-size:clamp(16px,min(1.47vw,2.4svh),34px);font-weight:570}
+.fw-deck .portrait-0 figcaption>span,.fw-deck .portrait-2 figcaption>span{background:#204ddc;color:white}
+.fw-deck h3{font:580 min(3.75vw,6.9svh)/1.14 var(--tech);letter-spacing:-.046em;margin:.28em 0 .22em;text-wrap:balance}
+.fw-area .fw-deck p{font:470 clamp(16px,min(1.52vw,2.56svh),36px)/1.48 var(--sans);max-width:24em;text-wrap:pretty}
+.fw-deck.fw-expanded h3{font-size:min(2.68vw,5.2svh)}
+.fw-area .fw-deck.fw-expanded p{font-size:clamp(15px,min(1.39vw,2.41svh),32px);min-height:3em}
+.fw-divider{position:absolute;inset:0;pointer-events:none}
+.fw-divider input{position:absolute;top:calc(39% - 38px);left:36%;margin:0;width:28%;height:76px;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y;pointer-events:auto}
+.fw-divider>div{position:absolute;top:39%;left:var(--split,50%);display:flex;justify-content:center;align-items:center;color:white;background:var(--blue);width:clamp(44px,4.4vw,98px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 .4em 2em #0003;gap:.22em}
+.fw-divider input:focus-visible+div{outline:3px solid var(--orange);outline-offset:3px}
+.fw-divider .dir{width:max(16px,1.5vw);height:auto}
+.fw-notes{bottom:0;height:var(--note);left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+.fw-notes>div:not(.fw-controls){width:78%;display:grid;grid-template-columns:48% auto;align-items:center;row-gap:.8svh}
+.fw-notes>div>span{font:580 clamp(15px,min(1.33vw,2.4svh),30px)/1.3 var(--tech);color:var(--blue)}
+.fw-notes h2{grid-column:1;font:570 min(4.12vw,7svh)/1.16 var(--tech);letter-spacing:-.052em}
+.fw-area .fw-notes p{grid-area:1/2/3/3;font-size:clamp(16px,min(1.49vw,2.44svh),35px);line-height:1.46;max-width:28em;text-wrap:pretty}
+.fw-controls{display:flex;gap:2px}
+.fw-area .fw-controls button{padding:.73em .92em;background:#e6eaf2;font-size:clamp(15px,min(1.32vw,2.5svh),32px);white-space:nowrap}
+.fw-controls button[aria-pressed=true]{color:white;background:var(--blue)}
+.fw-controls button:not([aria-pressed=true]):hover{background:#ccdafc}
+@media(max-aspect-ratio:102/100){
+ .fw-cut{--head:calc(var(--header) + 1svh)}
+ .fw-area .fw-research{bottom:62%;gap:1.7svh}
+ .fw-area .fw-research>div>span{font-size:min(6.7vw,5.4svh)}
+ .fw-area .fw-research .source-link{font-size:clamp(12px,3.24vw,22px)}
+ .fw-research h2{font-size:min(23vw,16.2svh)}
+ .fw-press{top:38%}
+ .fw-area .fw-deck,.fw-area .fw-notes{--note:clamp(152px,22svh,286px)}
+ .fw-deck{inset:calc(var(--header) + 1.2vw) 1.2vw var(--note)}
+ .fw-notes>div:not(.fw-controls){display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:1.05svh}
+ .fw-notes>div>span{display:none}
+ .fw-area .fw-notes h2{font-size:min(7vw,4.6svh)}
+ .fw-area .fw-notes p{font-size:clamp(14px,min(3.94vw,2.05svh),23px);max-width:none;line-height:1.42}
+ .fw-area .fw-controls{position:absolute;top:1.2svh;right:0}
+ .fw-area .fw-controls button{font-size:clamp(12px,3vw,20px);padding:.49em .55em}
+ .fw-area .fw-deck figcaption{bottom:5%}
+ .fw-deck h3,.fw-deck.fw-expanded h3{font-size:min(5.74vw,3.72svh);line-height:1.2}
+ .fw-area .fw-deck figcaption>span{font-size:clamp(12px,min(3.32vw,2.1svh),20px)}
+ .fw-area .fw-deck p,.fw-area .fw-deck.fw-expanded p{font-size:clamp(13px,min(3.56vw,2svh),20px);line-height:1.37;min-height:0}
+ .fw-area .fw-deck.fw-expanded figure:after{background:linear-gradient(0deg,#020d22f5,#03122ca3 40%,transparent 92%)}
+}
+@media(max-width:600px) and (orientation:portrait){
+ .fw-area .fw-notes{align-items:flex-start;padding-top:1.45svh}
+ .fw-area .fw-notes h2{font-size:6.55vw}
+ .fw-area .fw-notes p{margin-top:.55svh}
+ .fw-area .fw-deck.fw-expanded p{font-size:clamp(12px,3.4vw,16px)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .fw-area .fw-deck,.fw-area .fw-notes{--note:26svh}
+ .fw-research{top:var(--header)}.fw-research h2{font-size:18svh}
+ .fw-area .fw-deck p,.fw-area .fw-deck.fw-expanded p,.fw-area .fw-deck figcaption>span{font-size:12px}
+ .fw-area .fw-deck figure:after{background:linear-gradient(0deg,#020d22ed,transparent 100%)}
+ .fw-area .fw-notes p{font-size:12px;line-height:1.27}
+ .fw-notes>div>span{display:none}
+ .fw-notes h2{font-size:5.4svh}
+ .fw-area .fw-controls button{font-size:12px;padding:.55em}
+}

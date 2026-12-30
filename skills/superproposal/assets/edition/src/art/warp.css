@@ -1,0 +1,83 @@
+.ks-warp {
+  position:absolute; inset:0; overflow:clip; isolation:isolate;
+  background:#030303; color:white; font-family:var(--sans);
+  --wx:clamp(22px,4.45vw,92px);
+}
+.ks-warp canvas,.ks-warp-wall,.ks-warp::after {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.ks-warp canvas {opacity:0}
+.ks-warp.is-gl canvas {opacity:1}
+.ks-warp.is-gl .ks-warp-wall {display:none}
+.ks-warp-wall {perspective:95vmax; transform-style:preserve-3d}
+.ks-warp-tile {
+  position:absolute; left:50%; top:50%; overflow:hidden;
+  backface-visibility:hidden; background:#0c0c0c;
+}
+.ks-warp-tile img {width:100%; height:100%; object-fit:cover}
+.ks-warp-tile strong {
+  display:flex; align-items:center; justify-content:center;
+  width:100%; height:100%; letter-spacing:-.06em; font-weight:700;
+}
+.ks-warp::after {
+  content:""; z-index:1;
+  background:radial-gradient(ellipse 60% 53% at 2% 9%,#000b,transparent 85%),
+             radial-gradient(ellipse 67% 37% at 10% 100%,#000b,transparent 96%);
+}
+.ks-warp-copy,.ks-warp-foot {position:absolute; left:var(--wx); right:var(--wx); z-index:2}
+.ks-warp-copy {
+  top:max(calc(var(--header,56px) + 20px),8.6%);
+  pointer-events:none; text-shadow:0 2px 20px #0003;
+}
+.ks-warp-copy h2 {
+  font:500 clamp(64px,min(6.8vw,11vh),140px)/1.08 var(--sans);
+  letter-spacing:-.055em; margin-left:-.035em;
+}
+.ks-warp-copy p {
+  margin-top:clamp(12px,1.3vw,24px);
+  font:500 clamp(18px,1.7vw,32px)/1.45 var(--sans);
+  letter-spacing:-.03em;
+}
+.ks-warp-foot {
+  bottom:max(6.8%,calc(env(safe-area-inset-bottom) + 18px));
+  display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px;
+  pointer-events:none;
+}
+.ks-warp-switch {
+  display:flex; padding:5px; border-radius:100px; background:white; color:#171719;
+  box-shadow:0 3px 18px #0002; pointer-events:auto;
+}
+.ks-warp-switch button {
+  font:500 clamp(17px,1.55vw,27px)/1 var(--sans);
+  min-height:44px; padding:.73em 1.12em; border-radius:100px;
+  transition:background-color .22s,color .22s;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.ks-warp-switch button:hover {background:#edefef}
+.ks-warp-switch button[aria-pressed=true] {background:#19191c; color:white}
+.ks-warp-switch button:focus-visible {outline:3px solid #5276ff; outline-offset:1px}
+.ks-warp-foot p {
+  font:500 clamp(15px,1.22vw,22px)/1.5 var(--sans);
+  color:white; text-shadow:0 1px 5px #000b,0 1px 18px #000a;
+}
+@media (max-width:900px) {
+  .ks-warp::after {
+    background:linear-gradient(#0009, #0006 19%, transparent 40% 63%, #0009 90%);
+  }
+  .ks-warp-copy h2 {font-size:clamp(46px,10vw,72px)}
+  .ks-warp-copy p {font-size:clamp(16px,4.15vw,22px)}
+  .ks-warp-foot {flex-direction:column-reverse; align-items:flex-start; gap:12px}
+  .ks-warp-switch {width:min(100%,394px); padding:4px}
+  .ks-warp-switch button {flex:1; padding:0; font-size:17px}
+  .ks-warp-foot p {font-size:clamp(14px,3.7vw,17px); text-wrap:balance}
+}
+@media (max-height:540px) {
+  .ks-warp-copy {top:calc(var(--header,48px) + 8px)}
+  .ks-warp-copy h2 {font-size:34px}
+  .ks-warp-copy p {font-size:16px; margin-top:6px}
+  .ks-warp-foot {bottom:12px; gap:6px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ks-warp-switch button {transition:none}
+}
+.ks-warp-copy p,.ks-warp-foot p{text-shadow:0 2px 5px #000b}

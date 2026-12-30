@@ -1,0 +1,332 @@
+.ks-sheet .kol-ledger { --ks-choice:#e7efff }
+.ks-sheet .kol-ledger tbody tr { background-color:var(--ks-paper, transparent) }
+.ks-sheet .kol-ledger tbody tr:hover { background-color:#dbe7ff }
+.ks-sheet .reward-ledger tbody tr {
+  --ks-ink:#ff845d;
+  background-image:linear-gradient(var(--ks-ink),var(--ks-ink));
+  background-repeat:no-repeat;
+  background-size:var(--ks-portion,0%) 2px;
+  background-position:left bottom
+}
+.ks-sheet .reward-ledger tr.focus-row { --ks-ink:#8cafff }
+.ks-sheet .reward-ledger tr:nth-child(3) { --ks-ink:#c7b2ff }
+.ks-sheet .reward-ledger tr:nth-child(4) { --ks-ink:#d8e8ff }
+.ks-sheet .bs-ledger tbody tr {
+  background-image:linear-gradient(90deg,#0d3acd10,#0d3acd08);
+  background-repeat:no-repeat;
+  background-size:var(--ks-portion,0%) 100%
+}
+.ks-sheet .bs-ledger tr.bs-sum { background-color:#f1f5ff }
+.ks-sheet .pm-table td:nth-child(3) { font-variant-numeric:tabular-nums }
+.ks-sheet .agenda-list small { color:var(--blue) }
+
+
+.ks-sheet .pm-page .pm-bars.pm-draw button b::before,
+.ks-sheet .pm-page .pm-strip.pm-draw,
+.ks-sheet .pm-page .pm-geo.pm-draw>div:not(:first-child)>span:first-child::before,
+.ks-sheet .pm-page .pm-wheel.pm-draw circle { animation:none }
+.ks-sheet .delta-plan .delta-tape b { transform:none;transition:none }
+
+
+.ks-sheet .dp-stubs .bs-paper { translate:14% 0 }
+.ks-sheet .dp-stubs .bs-paper.green { translate:-14% 0 }
+@media(max-width:760px) {
+  .ks-sheet .dp-stubs .bs-paper {
+    width:min(47%,max(148px,31svh));padding-inline:clamp(5px,1.5vw,13px);
+    font-size:clamp(12px,3.5vw,14px)
+  }
+  .ks-sheet .dp-stubs .bs-amount { font-size:clamp(21px,6vw,25px) }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+
+  .ks-sheet .ks-fold {
+    --ks-m:max(var(--ks-turn,0),calc(-1 * var(--ks-turn,0)));
+    --ks-flip:1;
+    --ks-pale:#dce9ff
+  }
+  .ks-sheet :is(.reward-top,.bs-title,.dp-copy,.pm-head,.net-table,.network-title,.agenda-heading) h2.ks-fold {
+    transform-origin:left center;
+    transform:perspective(2400px) rotateY(calc(47deg * var(--ks-m))) scaleX(calc(1 - .16 * var(--ks-m)))
+  }
+  .ks-sheet :is(.reward-top,.pm-head) h2.ks-fold {
+    transform-origin:right center;
+    transform:perspective(2400px) rotateY(calc(-42deg * var(--ks-m))) scaleX(calc(1 - .24 * var(--ks-m)))
+  }
+
+
+  .ks-sheet .reward-slice>.ks-fold b {
+    transform:translateY(calc(var(--ks-step,0) * var(--ks-turn) * 70%))
+              scaleY(calc(1 + 1.45 * var(--ks-m))) skewX(calc(-28deg * var(--ks-turn)))
+  }
+  .ks-sheet .reward-slice b:nth-child(1) { --ks-step:-1 }
+  .ks-sheet .reward-slice b:nth-child(3) { --ks-step:.66 }
+  .ks-sheet .reward-slice b:nth-child(4) { --ks-step:1.15 }
+  .ks-sheet .reward-ledger tr.ks-fold {
+    transform-origin:46% center;
+    transform:scaleX(calc(1 - .25 * var(--ks-m))) rotateX(calc(54deg * var(--ks-turn)));
+    background-image:linear-gradient(var(--ks-ink),var(--ks-ink)),
+      linear-gradient(108deg,transparent 22%,rgb(255 255 255 / calc(.16 * var(--ks-m))) 43%,transparent 68%),
+      linear-gradient(var(--ks-focus,transparent),var(--ks-focus,transparent));
+    background-size:var(--ks-portion,0%) 2px,170% 100%,100% 100%;
+    background-position:left bottom,calc(100% - 100% * var(--ks-m)) center
+  }
+  .ks-sheet .reward-ledger tr.ks-fold td:nth-child(2) {
+    transform-origin:right;
+    transform:perspective(900px) rotateY(calc(-52deg * var(--ks-m)))
+  }
+  .ks-sheet .reward-ledger tr.focus-row.ks-fold { --ks-focus:rgb(74 120 211 / calc(.3 * var(--ks-m))) }
+  .ks-sheet .reward-notes p.ks-fold { transform-origin:left top;transform:rotateX(calc(48deg * var(--ks-turn))) }
+
+
+  .ks-sheet .bs-hbar.ks-fold {
+    --ks-stack:clamp(0,calc((var(--ks-m) - .34) * 1.52),1);
+    --ks-band:min(1,calc(var(--ks-m) * 2.95));
+    overflow:clip
+  }
+  .ks-sheet .bs-hbar.ks-fold i {
+    transform-origin:left center;
+    transform:translate(calc(var(--ks-offset) * var(--ks-stack)),calc(var(--ks-level) * var(--ks-band)))
+              scale(calc(1 + var(--ks-stretch) * var(--ks-stack)),calc(1 - var(--ks-squash) * var(--ks-band)))
+  }
+  .ks-sheet .bs-ledger tr.ks-fold {
+    transform-origin:left;
+    transform:scaleX(calc(1 - .34 * var(--ks-m))) rotateX(calc(41deg * var(--ks-turn)));
+    background-size:var(--ks-portion,0%) 100%
+  }
+  .ks-sheet .bs-ledger tr:nth-child(even).ks-fold { transform-origin:right }
+  .ks-sheet .bs-ledger tr.ks-fold .bs-swatch {
+    transform-origin:left center;
+    transform:scaleY(calc(1 + var(--ks-m) * 2.2))
+  }
+  .ks-sheet .bs-ledger tr.bs-sum.ks-fold { transform-origin:center }
+
+
+  .ks-sheet .dp-stubs :is(.bs-amount,dl>div).ks-fold {
+    transform-origin:center bottom;
+    transform:rotateX(calc(65deg * var(--ks-turn)))
+  }
+  .ks-sheet .dp-stubs .bs-code.ks-fold {
+    transform-origin:left center;
+    transform:scaleX(calc(1 - .9 * var(--ks-m)))
+  }
+  .ks-sheet .dp-dates>.ks-fold b {
+    transform-origin:left center;
+    transform:rotateY(calc(60deg * var(--ks-turn)));
+    color:color-mix(in srgb,#075e39 calc(100% * var(--ks-m)),#081525)
+  }
+  .ks-sheet .dp-dates>.ks-fold span {
+    transform-origin:right;
+    transform:rotateY(calc(-48deg * var(--ks-turn)))
+  }
+  .ks-sheet .lead-audit aside.ks-fold,
+  .ks-sheet .kol-grid-notes p.ks-fold,
+  .ks-sheet .pm-metrics>.ks-fold {
+    transform-origin:right;
+    transform:rotateY(calc(52deg * var(--ks-flip) * var(--ks-turn)));
+    background:linear-gradient(to left,var(--ks-pale) calc(99% * var(--ks-m)),transparent 0)
+  }
+  .ks-sheet .lead-audit aside.ks-fold { --ks-pale:#c6f3d5 }
+  .ks-sheet :is(.lead-audit,.kol-grid-notes,.pm-metrics)>.ks-fold:last-child {
+    --ks-flip:-1;transform-origin:left;
+    background:linear-gradient(to right,var(--ks-pale) calc(99% * var(--ks-m)),transparent 0)
+  }
+
+
+  .ks-sheet .pm-chart figcaption.ks-fold strong {
+    transform-origin:left;
+    transform:rotateY(calc(57deg * var(--ks-turn)))
+  }
+  .ks-sheet .pm-chart figcaption.ks-fold {
+    background:linear-gradient(180deg,color-mix(in srgb,var(--pm-fill) 28%,transparent)
+               calc(100% * var(--ks-m)),transparent 0)
+  }
+  .ks-sheet .pm-bars button:not(:hover):not(:focus-visible) b.ks-fold::before {
+    clip-path:var(--ks-wave)
+  }
+  .ks-sheet .pm-task.ks-fold strong {
+    transform-origin:left center;
+    transform:scaleX(calc(1 - .22 * var(--ks-m))) rotateX(calc(46deg * var(--ks-turn)))
+  }
+
+
+  .ks-sheet .pm-allocation .pm-split>.ks-fold:first-child {
+    transform-origin:right center;
+    transform:rotateY(calc(39deg * var(--ks-turn)))
+  }
+  .ks-sheet .pm-strip b.ks-fold {
+    transform-origin:center bottom;
+    transform:perspective(1050px) rotateX(calc(68deg * var(--ks-m)))
+  }
+  .ks-sheet .pm-list>.ks-fold {
+    transform-origin:right;
+    transform:scaleX(calc(1 - .3 * var(--ks-m)))
+  }
+  .ks-sheet .pm-geo>.ks-fold>span:first-child::before {
+    transform-origin:left;
+    transform:scaleX(calc(1 - .85 * var(--ks-m))) scaleY(calc(1 - .72 * var(--ks-m)))
+  }
+  .ks-sheet .pm-geo>.ks-fold>span:nth-last-child(2),
+  .ks-sheet .pm-geo>.ks-fold>span:last-child {
+    transform-origin:right;
+    transform:rotateY(calc(58deg * var(--ks-turn)))
+  }
+  .ks-sheet .pm-geo>.ks-fold>span:last-child { transform-origin:left }
+  .ks-sheet .pm-wheel.ks-fold {
+    transform:perspective(1250px) scale(calc(1 - .19 * var(--ks-m)))
+              rotateY(calc(57deg * var(--ks-flip) * var(--ks-turn)))
+  }
+  .ks-sheet .pm-ring+.pm-ring .pm-wheel.ks-fold { --ks-flip:-1 }
+  .ks-sheet .pm-wheel.ks-fold circle {
+    stroke-width:calc(22px - 17px * var(--ks-m))
+  }
+
+
+  .ks-sheet .pm-grid>.ks-fold {
+    transform-origin:left center;
+    transform:perspective(1800px) scale(calc(1 - .15 * var(--ks-m))) rotateY(calc(54deg * var(--ks-m)));
+    background-image:linear-gradient(110deg,#87aafa42 calc(var(--ks-m) * 99%),transparent 0)
+  }
+  .ks-sheet .pm-grid>.ks-fold:nth-child(even) {
+    transform-origin:right center;
+    transform:perspective(1800px) scale(calc(1 - .15 * var(--ks-m))) rotateY(calc(-54deg * var(--ks-m)))
+  }
+  .ks-sheet .pm-grid>.ks-fold>span { position:relative }
+  @supports (mask-image:linear-gradient(black,black)) {
+    .ks-sheet .pm-grid>.ks-fold>span::after {
+      content:"";position:absolute;pointer-events:none;inset:0 0 0 1.34em;
+      background:var(--blue);opacity:min(.82,calc(2.5 * var(--ks-m)));
+      mask:var(--ks-threads) center/100% 100% no-repeat;
+      transform-origin:left;transform:scaleY(calc(.18 + var(--ks-m) * .82))
+    }
+  }
+  .ks-sheet .pm-audiences .pm-split>h3.ks-fold { transform-origin:left;transform:rotateY(calc(52deg * var(--ks-turn))) }
+  .ks-sheet .pm-follow p.ks-fold {
+    transform-origin:right;
+    transform:scaleX(calc(1 - .24 * var(--ks-m)));
+    background:linear-gradient(90deg,#e6eeff calc(var(--ks-m) * 100%),transparent 0)
+  }
+  .ks-sheet .pm-follow p.ks-fold b { transform-origin:left;transform:rotateY(calc(46deg * var(--ks-turn))) }
+
+
+  .ks-sheet .pm-table tr.ks-fold td:nth-child(2),
+  .ks-sheet .pm-table tr.ks-fold td:nth-child(3) {
+    transform-origin:right center;
+    transform:rotateY(calc(59deg * var(--ks-turn)));
+    background-image:linear-gradient(90deg,transparent,rgb(152 188 255 / calc(.42 * var(--ks-m))))
+  }
+  .ks-sheet .pm-table tr.ks-fold td:nth-child(3) {
+    transform-origin:left center;
+    background-image:linear-gradient(90deg,rgb(255 173 131 / calc(.42 * var(--ks-m))),transparent)
+  }
+  .ks-sheet .pm-table tr.ks-fold td:last-child {
+    transform-origin:right;
+    transform:rotateX(calc(52deg * var(--ks-turn))) scaleX(calc(1 - .18 * var(--ks-m)))
+  }
+
+
+  .ks-sheet .kol-ledger td.ks-fold {
+    transform-origin:left center;
+    transform:rotateY(calc(65deg * var(--ks-turn)));
+    background:linear-gradient(to bottom,#a7c7fc66 calc(var(--ks-m) * 100%),transparent 0)
+  }
+  .ks-sheet .kol-ledger tbody tr:last-child td.ks-fold {
+    transform-origin:right center;
+    background:linear-gradient(to top,#bcb2fa66 calc(var(--ks-m) * 100%),transparent 0)
+  }
+  .ks-sheet .kol-ledger tbody td:last-child { color:var(--blue) }
+
+
+  .ks-sheet .creator:not(:is(:hover,:focus-within)) .creator-media.ks-fold {
+    transform-origin:center bottom;
+    transform:perspective(1250px) scaleX(calc(1 - .22 * var(--ks-m)))
+              rotateX(calc(70deg * var(--ks-m))) rotateZ(calc(2deg * var(--ks-turn)));
+    box-shadow:0 calc(11px * var(--ks-m)) calc(24px * var(--ks-m)) #11254635
+  }
+  .ks-sheet .creator:nth-child(even):not(:is(:hover,:focus-within)) .creator-media.ks-fold {
+    transform-origin:center top;
+    transform:perspective(1250px) scaleX(calc(1 - .22 * var(--ks-m)))
+              rotateX(calc(-70deg * var(--ks-m))) rotateZ(calc(-2deg * var(--ks-turn)))
+  }
+  .ks-sheet .creator:not(:is(:hover,:focus-within)) .creator-name.ks-fold {
+    transform-origin:left;transform:rotateY(calc(47deg * var(--ks-turn)))
+  }
+  .ks-sheet .creator:not(:is(:hover,:focus-within)) .creator-meta.ks-fold {
+    transform-origin:right;transform:scaleX(calc(1 - .32 * var(--ks-m)));
+    background:linear-gradient(90deg,#dce9ff calc(100% * var(--ks-m)),transparent 0)
+  }
+
+
+  .ks-sheet .agenda-list article.ks-fold {
+    background:linear-gradient(to right,#e5efff calc(100% * var(--ks-m)),transparent 0)
+  }
+  .ks-sheet .agenda-list article.ks-fold>span {
+    transform-origin:left top;
+    transform:scale(calc(1 + .55 * var(--ks-m)));color:color-mix(in srgb,var(--blue) calc(100% * var(--ks-m)),#163761)
+  }
+  .ks-sheet .agenda-list article.ks-fold>div:nth-child(2) {
+    transform-origin:left;
+    transform:rotateY(calc(47deg * var(--ks-turn)))
+  }
+  .ks-sheet .agenda-list article.ks-fold>div:last-child {
+    transform-origin:right;
+    transform:rotateX(calc(57deg * var(--ks-turn)))
+  }
+
+
+  .ks-sheet .last-view h2.ks-fold,.ks-sheet .decision-ladder.ks-fold {
+    transform-origin:right;
+    transform:perspective(2400px) rotateY(calc(-51deg * var(--ks-m)))
+  }
+  .ks-sheet .decision-ladder.ks-fold i {
+    transform-origin:left center;
+    transform:scaleY(calc(1 + .7 * var(--ks-m))) scaleX(calc(1 - .65 * var(--ks-m)))
+  }
+  .ks-sheet .delta-plan :is(h3,h4).ks-fold,
+  .ks-sheet .delta-bill>div:first-child.ks-fold {
+    transform-origin:left;
+    transform:perspective(2200px) rotateY(calc(53deg * var(--ks-m)))
+  }
+  .ks-sheet .delta-bill .delta-tape.ks-fold b {
+    transform-origin:center;
+    transform:translateY(calc(var(--ks-rank,0) * var(--ks-turn) * 58%))
+              scaleY(calc(1 - .53 * var(--ks-m)))
+  }
+  .ks-sheet .delta-tape b:first-child { --ks-rank:-1 }
+  .ks-sheet .delta-tape b:last-child { --ks-rank:1 }
+  .ks-sheet .delta-bill dl>.ks-fold {
+    transform-origin:right;
+    transform:scaleX(calc(1 - .22 * var(--ks-m))) rotateX(calc(48deg * var(--ks-turn)))
+  }
+  .ks-sheet .delta-bill dl>.ks-fold dd {
+    transform-origin:right;
+    transform:rotateY(calc(42deg * var(--ks-turn)))
+  }
+
+  @media(max-width:950px) {
+
+    .ks-sheet .bs-ledger tbody tr.ks-fold { transform:none }
+    .ks-sheet .bs-ledger tr.ks-fold td {
+      transform-origin:left;transform:rotateX(calc(46deg * var(--ks-turn)))
+    }
+  }
+  @media(max-width:760px) {
+    .ks-sheet .reward-slice>.ks-fold b { transform:scaleY(calc(1 + .75 * var(--ks-m))) }
+    .ks-sheet .reward-ledger tr.ks-fold {
+      transform-origin:left;transform:rotateY(calc(36deg * var(--ks-turn)))
+    }
+    .ks-sheet .reward-ledger tr.ks-fold td:nth-child(2) { transform:none }
+    .ks-sheet .agenda-list article.ks-fold>span { transform:scale(calc(1 + .3 * var(--ks-m))) }
+    .ks-sheet .pm-chart figcaption.ks-fold strong { transform-origin:right }
+    .ks-sheet .pm-grid>.ks-fold:nth-child(n) {
+      transform-origin:left;
+      transform:rotateY(calc(36deg * var(--ks-turn))) scaleY(calc(1 - .15 * var(--ks-m)))
+    }
+  }
+  @media(max-width:600px) {
+    .ks-sheet .pm-grid>.ks-fold>span::after {
+      inset:1.2em .4em 0 0;mask-size:100% 100%;
+      transform-origin:center;transform:scaleX(var(--ks-m))
+    }
+  }
+}

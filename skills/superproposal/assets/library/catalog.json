@@ -1,0 +1,3191 @@
+{
+  "schema_version": 2,
+  "source_document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+  "source_note": "User-provided 2026 company introduction; public project links verify identity, not agency attribution or all amounts.",
+  "historical_conversion": {
+    "JPY_per_USD": 160,
+    "TWD_per_USD": 32
+  },
+  "cases": [
+    {
+      "id": "rokid-glasses-us",
+      "product": "rokid-glasses",
+      "name": "Rokid · Rokid Glasses",
+      "category": "AI/AR 智能眼镜",
+      "tags": [
+        "XR眼镜",
+        "AI硬件",
+        "穿戴"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/rokid-glasses.jpg",
+      "amount_display": "$3,633,205",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 58,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/rokid/new-rokid-glassesworlds-lighest-full-function-ai-glasses",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/rokid/new-rokid-glassesworlds-lighest-full-function-ai-glasses",
+      "gallery": [
+        "proof/rokid-glasses.png",
+        "proof/rokid-glasses-result.jpg",
+        "proof/archive-rokid-glasses.jpg",
+        "proof/project-3.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "众筹母版"
+      ]
+    },
+    {
+      "id": "allpowers-monster-x-us",
+      "product": "allpowers-monster-x",
+      "name": "ALLPOWERS · Monster X",
+      "category": "大容量户外电源",
+      "tags": [
+        "储能",
+        "户外"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/allpowers-monster-x.jpg",
+      "amount_display": "$2,051,250",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 58,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.indiegogo.com/en/projects/allpowersteam/monster-x-the-future-of-portable-power-stations",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #10",
+      "gallery": [
+        "proof/caselist_allpowers.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #10"
+      ],
+      "ledger": {
+        "row": 10,
+        "amount": "US$2,051,250",
+        "role": "全案运营",
+        "period": "2020年5月20日 - 2020年7月19日"
+      }
+    },
+    {
+      "id": "walkingpad-r1-pro-us",
+      "product": "walkingpad-r1-pro",
+      "name": "WalkingPad · R1 Pro",
+      "category": "折叠跑步机",
+      "tags": [
+        "健身",
+        "家居"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/walkingpad-r1-pro.jpg",
+      "amount_display": "$1,522,699",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 58,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "Forbes/Digital Trends/Gear Patrol 报道",
+      "project_url": "https://www.indiegogo.com/en/projects/xiaomicrowdfunding/walkingpad-r1-pro-the-best-gym-alternative",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.indiegogo.com/en/projects/xiaomicrowdfunding/walkingpad-r1-pro-the-best-gym-alternative",
+      "gallery": [
+        "proof/caselist_walkingpad.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #11"
+      ],
+      "ledger": {
+        "row": 11,
+        "amount": "US$1,522,699",
+        "role": "全案运营",
+        "period": "2019年10月24日 - 2019年12月23日"
+      }
+    },
+    {
+      "id": "dnsys-x1-us",
+      "product": "dnsys-x1",
+      "name": "dnsys · X1",
+      "category": "髋部助力外骨骼",
+      "tags": [
+        "健身",
+        "户外",
+        "穿戴"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/dnsys-x1.jpg",
+      "amount_display": "$1,188,887",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 58,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/dnsys/dnsys-x1-exoskeleton-unleash-superhuman-athletic-potential",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/dnsys/dnsys-x1-exoskeleton-unleash-superhuman-athletic-potential",
+      "gallery": [
+        "proof/caselist_dnsys.jpg",
+        "proof/dnsys-x1.png",
+        "proof/dnsys-x1-result.jpg",
+        "proof/archive-dnsys-x1.jpg",
+        "proof/project-5.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #9",
+        "众筹母版"
+      ],
+      "ledger": {
+        "row": 9,
+        "amount": "US$1,188,887",
+        "role": "页面策划与制作 广告创意与优化 KOL与公关协助",
+        "period": "2024年4月16日 - 2024年5月31日"
+      }
+    },
+    {
+      "id": "rokid-ar-lite-us",
+      "product": "rokid-ar-lite",
+      "name": "Rokid · AR lite",
+      "category": "AR 空间计算眼镜",
+      "tags": [
+        "XR眼镜",
+        "穿戴"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/rokid-ar-lite.jpg",
+      "amount_display": "$1,158,200",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 58,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/rokid/rokid-ar-lite",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/rokid/rokid-ar-lite",
+      "gallery": [
+        "proof/case_rokid.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #8"
+      ],
+      "ledger": {
+        "row": 8,
+        "amount": "US$1,158,200",
+        "role": "Pepcom媒体展会 时代广场用户访谈 邮件营销",
+        "period": "2024年5月27日 - 2024年7月11日"
+      }
+    },
+    {
+      "id": "irmo-m1-us",
+      "product": "irmo-m1",
+      "name": "IRMO · M1 Exoskeleton",
+      "category": "髋部外骨骼",
+      "tags": [
+        "健身",
+        "户外",
+        "穿戴"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/irmo-m1.jpg",
+      "amount_display": "$1,112,581",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 59,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/irmoglobal/irmo-m1-worlds-first-vision-navigate-exoskeleton",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/irmoglobal/irmo-m1-worlds-first-vision-navigate-exoskeleton",
+      "gallery": [
+        "proof/caselist_irmo.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #1"
+      ],
+      "ledger": {
+        "row": 1,
+        "amount": "US$1,112,581",
+        "role": "全案运营",
+        "period": "2025年11月20日 - 2026年1月4日"
+      }
+    },
+    {
+      "id": "feiyu-pocket3-us",
+      "product": "feiyu-pocket3",
+      "name": "FeiyuTech · Pocket 3",
+      "category": "分体式口袋云台相机",
+      "tags": [
+        "影像",
+        "创作者"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/feiyu-pocket3.jpg",
+      "amount_display": "$1,090,214",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 59,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/feiyutech/feiyu-pocket-3-compact-and-versatile-3-axis-gimbal-camera",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/feiyutech/feiyu-pocket-3-compact-and-versatile-3-axis-gimbal-camera",
+      "gallery": [
+        "proof/caselist_feiyu.jpg",
+        "proof/feiyu-pocket3.png",
+        "proof/feiyu-pocket3-result.jpg",
+        "proof/archive-feiyu-pocket3.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #12",
+        "众筹母版"
+      ],
+      "ledger": {
+        "row": 12,
+        "amount": "US$1,090,214",
+        "role": "全案运营",
+        "period": "2023年4月11日 - 2023年5月12日"
+      }
+    },
+    {
+      "id": "leoch-powerstation-us",
+      "product": "leoch-powerstation",
+      "name": "LEOCH · Leoch",
+      "category": "户外储能电源",
+      "tags": [
+        "储能",
+        "户外"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/leoch-powerstation.jpg",
+      "amount_display": "$1,059,294",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 59,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.indiegogo.com/en/projects/leoch/leoch-the-next-generation-battery-power-station",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #13",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #13"
+      ],
+      "ledger": {
+        "row": 13,
+        "amount": "US$1,059,294",
+        "role": "全案运营",
+        "period": "2021年1月19日 - 2021年3月18日"
+      }
+    },
+    {
+      "id": "mokacam-moka4k-us",
+      "product": "mokacam-moka4k",
+      "name": "Mokacam · Moka 4K",
+      "category": "4K 运动相机",
+      "tags": [
+        "影像"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/mokacam-moka4k.jpg",
+      "amount_display": "$1,053,550",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 59,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.indiegogo.com/en/projects/mokacam/the-world-s-smallest-4k-camera-mokacam",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.indiegogo.com/en/projects/mokacam/the-world-s-smallest-4k-camera-mokacam",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #14"
+      ],
+      "ledger": {
+        "row": 14,
+        "amount": "US$1,053,550",
+        "role": "全案运营",
+        "period": "2015年12月16日 - 2016年2月15日"
+      }
+    },
+    {
+      "id": "inmo-go3-us",
+      "product": "inmo-go3",
+      "name": "INMO · GO3",
+      "category": "AI 智能眼镜",
+      "tags": [
+        "XR眼镜",
+        "AI硬件",
+        "穿戴"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/inmo-go3.jpg",
+      "amount_display": "$1,035,332",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 59,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/inmo-go3-ai-glasses/everyday-wear-ai-glasses",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/inmo-go3-ai-glasses/everyday-wear-ai-glasses",
+      "gallery": [
+        "proof/case_inmo.jpg",
+        "proof/inmo-go3.png",
+        "proof/inmo-go3-result.jpg",
+        "proof/archive-inmo-go3.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #6",
+        "众筹母版"
+      ],
+      "ledger": {
+        "row": 6,
+        "amount": "US$1,041,892",
+        "role": "页面策划与制作 广告规划与执行 广告创意与优化",
+        "period": "2026年4月28日 - 2026年6月12日"
+      },
+      "note": "公司介绍与案例清单金额不同。保留各自历史值，采用前须核对统计时间和原币。"
+    },
+    {
+      "id": "hengbot-sirius-us",
+      "product": "hengbot-sirius",
+      "name": "HENGBOT · Sirius",
+      "category": "桌面机器狗",
+      "tags": [
+        "机器人",
+        "AI陪伴"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/hengbot-sirius.jpg",
+      "amount_display": "$880,612",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 60,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/hengbot/sirius-the-worlds-most-dynamic-robotic-dog-for-endless-fun",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #7",
+      "gallery": [
+        "proof/hengbot-sirius.png",
+        "proof/hengbot-sirius-result.jpg",
+        "proof/archive-hengbot-sirius.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #7",
+        "众筹母版"
+      ],
+      "ledger": {
+        "row": 7,
+        "amount": "US$880,612",
+        "role": "广告规划与执行 广告创意与优化",
+        "period": "2025年7月11日 - 2025年8月25日"
+      }
+    },
+    {
+      "id": "hyperdisk-us",
+      "product": "hyperdisk",
+      "name": "HYPER DISK · Hyperdisk",
+      "category": "便携高速固态存储",
+      "tags": [
+        "存储计算",
+        "创作者"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/hyperdisk.jpg",
+      "amount_display": "$782,343",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 60,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/hyperdisk/hyperdisk-probably-the-smallest-and-fastest-portable-ssd",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/hyperdisk/hyperdisk-probably-the-smallest-and-fastest-portable-ssd",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #15"
+      ],
+      "ledger": {
+        "row": 15,
+        "amount": "US$782,343",
+        "role": "全案运营",
+        "period": "2019年10月22日 - 2019年12月6日"
+      }
+    },
+    {
+      "id": "3dmakerpro-whale-us",
+      "product": "3dmakerpro-whale",
+      "name": "3DMakerpro · Whale",
+      "category": "3D 扫描仪",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "platform": "Shopify 独立站",
+      "market": "US",
+      "image": "cards/3dmakerpro-whale.jpg",
+      "amount_display": "$752,034",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 60,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://store.3dmakerpro.com/products/whale",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #16",
+      "gallery": [],
+      "business": "presale",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #16"
+      ],
+      "ledger": {
+        "row": 16,
+        "amount": "US$752,034",
+        "role": "全案运营",
+        "period": ""
+      }
+    },
+    {
+      "id": "yashica-fx-d-us",
+      "product": "yashica-fx-d",
+      "name": "YASHICA · FX-D",
+      "category": "复古数码相机",
+      "tags": [
+        "影像"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/yashica-fx-d.jpg",
+      "amount_display": "$745,175",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 60,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/1940283777/yashica-fx-d-camera-blending-film-aesthetics-and-digital-ease",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/1940283777/yashica-fx-d-camera-blending-film-aesthetics-and-digital-ease",
+      "gallery": [
+        "proof/case_yashica.jpg",
+        "proof/caselist_yashica.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #2"
+      ],
+      "ledger": {
+        "row": 2,
+        "amount": "US$745,175",
+        "role": "全案运营",
+        "period": "2025年5月27日 - 2025年6月30日"
+      }
+    },
+    {
+      "id": "petkit-purobot-ultra-us",
+      "product": "petkit-purobot-ultra",
+      "name": "PETKIT · PUROBOT ULTRA",
+      "category": "智能猫砂盆",
+      "tags": [
+        "宠物",
+        "家居"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/petkit-purobot-ultra.jpg",
+      "amount_display": "$618,706",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 60,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.indiegogo.com/en/projects/petkit/petkit-purobot-ultra-the-ai-powered-litter-box",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #17",
+      "gallery": [
+        "proof/petkit-purobot-ultra.png",
+        "proof/petkit-purobot-ultra-result.jpg",
+        "proof/archive-petkit-purobot-ultra.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #17",
+        "众筹母版"
+      ],
+      "ledger": {
+        "row": 17,
+        "amount": "US$618,706",
+        "role": "广告规划与执行 广告创意与优化",
+        "period": "2024年6月- 2024年8月"
+      }
+    },
+    {
+      "id": "hoorii-clawstage-us",
+      "product": "hoorii-clawstage",
+      "name": "HooRii · ClawStage",
+      "category": "AI 桌面全息陪伴",
+      "tags": [
+        "AI陪伴",
+        "AI硬件"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/hoorii-clawstage.jpg",
+      "amount_display": "$608,372",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 61,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/hoorii/hoorii-stage-your-proactive-smart-personalized-companion-hub",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/hoorii/hoorii-stage-your-proactive-smart-personalized-companion-hub",
+      "gallery": [
+        "proof/caselist_hoorii.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #3"
+      ],
+      "ledger": {
+        "row": 3,
+        "amount": "US$610,000",
+        "role": "全案运营",
+        "period": "2026年3月17日 - 2026年5月1日"
+      },
+      "note": "公司介绍与案例清单金额不同。保留各自历史值，采用前须核对统计时间和原币。"
+    },
+    {
+      "id": "allpowers-monster-pro-us",
+      "product": "allpowers-monster-pro",
+      "name": "ALLPOWERS · Monster Pro",
+      "category": "户外电源",
+      "tags": [
+        "储能",
+        "户外"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/allpowers-monster-pro.jpg",
+      "amount_display": "$578,882",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 61,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": null,
+      "link_status": "conflict",
+      "checked_at": null,
+      "link_source": null,
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #18"
+      ],
+      "ledger": {
+        "row": 18,
+        "amount": "US$578,882",
+        "role": "全案运营",
+        "period": "2021年4月 - 2021年6月"
+      },
+      "note": "清单链接指向 S5000，不能作为 Monster Pro 的项目页。"
+    },
+    {
+      "id": "nagualep-us",
+      "product": "nagualep",
+      "name": "NAGUALEP · Nagualep",
+      "category": "厨余垃圾处理机",
+      "tags": [
+        "家居"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/nagualep.jpg",
+      "amount_display": "$493,601",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 61,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "Indiegogo 年度最佳文案奖 2021",
+      "project_url": "https://www.indiegogo.com/en/projects/nagualep-27346668/nagual-turn-home-waste-into-fertilizer-in-1-5hrs",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #19",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #19"
+      ],
+      "ledger": {
+        "row": 19,
+        "amount": "US$493,601",
+        "role": "全案运营",
+        "period": "2021年3月 - 2021年5月"
+      }
+    },
+    {
+      "id": "mokacam-alpha4k-us",
+      "product": "mokacam-alpha4k",
+      "name": "Mokacam · Alpha 4K",
+      "category": "运动相机",
+      "tags": [
+        "影像"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/mokacam-alpha4k.jpg",
+      "amount_display": "$468,638",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 61,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.indiegogo.com/en/projects/mokacam/alpha-the-world-s-smallest-4k-action-camera",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #20",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #20"
+      ],
+      "ledger": {
+        "row": 20,
+        "amount": "US$468,638",
+        "role": "全案运营",
+        "period": "2017年5月 - 2017年7月"
+      }
+    },
+    {
+      "id": "feiyu-scorp-mini-us",
+      "product": "feiyu-scorp-mini",
+      "name": "FeiyuTech · Scorp mini",
+      "category": "相机稳定器",
+      "tags": [
+        "影像",
+        "创作者"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/feiyu-scorp-mini.jpg",
+      "amount_display": "$460,318",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 61,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/feiyutech/feiyutech-scorp-mini-4-in-1-gimbal-to-meet-all-your-needs",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/feiyutech/feiyutech-scorp-mini-4-in-1-gimbal-to-meet-all-your-needs",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #21"
+      ],
+      "ledger": {
+        "row": 21,
+        "amount": "US$460,318",
+        "role": "全案运营",
+        "period": "2022年7月20日- 2022年8月24日"
+      }
+    },
+    {
+      "id": "ortur-h20-us",
+      "product": "ortur-h20",
+      "name": "ORTUR · H20",
+      "category": "桌面激光雕刻机",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/ortur-h20.jpg",
+      "amount_display": "$441,605",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 62,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/ortur/ortur-h20-the-worlds-most-powerful-laser-engraver",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/ortur/ortur-h20-the-worlds-most-powerful-laser-engraver",
+      "gallery": [
+        "proof/caselist_ortur.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #4"
+      ],
+      "ledger": {
+        "row": 4,
+        "amount": "US$441,605",
+        "role": "全案运营",
+        "period": "2024年10月24日- 2024年12月23日"
+      }
+    },
+    {
+      "id": "inkjoy-frame-us",
+      "product": "inkjoy-frame",
+      "name": "InkJoy · InkJoy Frame",
+      "category": "彩色电子墨水画框",
+      "tags": [
+        "家居",
+        "AI硬件"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/inkjoy-frame.jpg",
+      "amount_display": "$413,574",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 62,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.kickstarter.com/projects/inkjoy/inkjoy-finally-a-true-paper-like-matte-finish-epaper-canvas",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #5",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #5"
+      ],
+      "ledger": {
+        "row": 5,
+        "amount": "US$413,574",
+        "role": "全案运营",
+        "period": "2025年11月25日 - 2026年1月9日"
+      }
+    },
+    {
+      "id": "tecno-pocket-go-us",
+      "product": "tecno-pocket-go",
+      "name": "TECNO · Pocket GO",
+      "category": "AR 眼镜 + 掌机 PC",
+      "tags": [
+        "XR眼镜",
+        "存储计算",
+        "游戏"
+      ],
+      "platform": "Kickstarter",
+      "market": "US",
+      "image": "cards/tecno-pocket-go.jpg",
+      "amount_display": "$400,288",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 62,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "ETA PRIME / ShortCircuit 评测；IFA 2024 Best of",
+      "project_url": "https://www.kickstarter.com/projects/tecno-pocketgo/worlds-first-ar-windows-11-gaming-handheld-computer",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.kickstarter.com/projects/tecno-pocketgo/worlds-first-ar-windows-11-gaming-handheld-computer",
+      "gallery": [
+        "proof/case_tecno.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #22"
+      ],
+      "ledger": {
+        "row": 22,
+        "amount": "US$400,288",
+        "role": "全案运营",
+        "period": "2024年10月15日- 2024年12月14日"
+      }
+    },
+    {
+      "id": "litheli-w1-pro-us",
+      "product": "litheli-w1-pro",
+      "name": "Litheli · W1 PRO",
+      "category": "电动露营推车",
+      "tags": [
+        "户外"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/litheli-w1-pro.jpg",
+      "amount_display": "$373,109",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 62,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "Indiegogo 年度最佳文案奖 2023",
+      "project_url": "https://www.indiegogo.com/en/projects/litheli/litheli-electric-utility-wagon-with-power-bank",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.indiegogo.com/en/projects/litheli/litheli-electric-utility-wagon-with-power-bank",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #23"
+      ],
+      "ledger": {
+        "row": 23,
+        "amount": "US$373,109",
+        "role": "全案运营",
+        "period": "2023年9月- 2023年11月"
+      }
+    },
+    {
+      "id": "smartmi-p1-us",
+      "product": "smartmi-p1",
+      "name": "smartmi · P1",
+      "category": "空气净化器",
+      "tags": [
+        "家居"
+      ],
+      "platform": "Indiegogo",
+      "market": "US",
+      "image": "cards/smartmi-p1.jpg",
+      "amount_display": "$354,084",
+      "original_amount": "—",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 62,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.indiegogo.com/en/projects/smartmi-25638554/smartmi-p1-purifier-cleaner-freshen-air-in-10-mins",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.indiegogo.com/en/projects/smartmi-25638554/smartmi-p1-purifier-cleaner-freshen-air-in-10-mins",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #24"
+      ],
+      "ledger": {
+        "row": 24,
+        "amount": "US$354,084",
+        "role": "全案运营",
+        "period": "2021年3月- 2021年4月"
+      }
+    },
+    {
+      "id": "ugreen-nasync-jp",
+      "product": "ugreen-nasync",
+      "name": "UGREEN · NASync",
+      "category": "多盘位私有云 NAS",
+      "tags": [
+        "存储计算",
+        "AI硬件"
+      ],
+      "platform": "GREEN FUNDING",
+      "market": "JP",
+      "image": "cards/ugreen-nasync.jpg",
+      "amount_display": "$6.39M",
+      "original_amount": "¥1,022,589,620",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 63,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "日本 Funded 历史纪录；韩国 Wadiz 科技类第 1（₩2,386,783,550）",
+      "project_url": "https://greenfunding.jp/focal/projects/8650",
+      "link_status": "page_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://greenfunding.jp/focal/projects/8650",
+      "page_title": "大容量、安全、私だけのクラウド。 デジタルライフをアップデート！UGREEN NASyncシリーズがいよいよ日本上陸！ | FOCAL GADGET",
+      "gallery": [
+        "proof/case_nasync.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #36"
+      ],
+      "ledger": {
+        "row": 36,
+        "amount": "1,022,589,620円",
+        "role": "广告规划与执行 广告创意与优化",
+        "period": "2025年2月14日- 2025年3月中下旬"
+      },
+      "note": "清单平台误标，按项目页更正为 GREEN FUNDING。"
+    },
+    {
+      "id": "allpowers-monster-x-jp",
+      "product": "allpowers-monster-x",
+      "name": "ALLPOWERS · Monster X",
+      "category": "大容量户外电源",
+      "tags": [
+        "储能",
+        "户外"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/allpowers-monster-x.jpg",
+      "amount_display": "$2.33M",
+      "original_amount": "¥373,325,800",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 63,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "日本 Funded 历史纪录",
+      "project_url": "https://www.makuake.com/project/monster_x/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/monster_x/",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #26"
+      ],
+      "ledger": {
+        "row": 26,
+        "amount": "373,325,800円",
+        "role": "全案运营",
+        "period": "2020年7月20日- 2020年9月18日"
+      }
+    },
+    {
+      "id": "code27-jp",
+      "product": "code27",
+      "name": "CODE27 · CODE27",
+      "category": "AI 桌面全息陪伴",
+      "tags": [
+        "AI陪伴",
+        "AI硬件"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/code27.jpg",
+      "amount_display": "$1.35M",
+      "original_amount": "¥215,524,600",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 63,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/code27",
+      "link_status": "page_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/code27",
+      "page_title": "北米で大ヒット！共に暮らす「AIパートナー」、推しが会話と記憶で進化し続ける｜マクアケ - アタラシイものや体験の応援購入サービス",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #28"
+      ],
+      "ledger": {
+        "row": 28,
+        "amount": "215,524,600円",
+        "role": "全案运营",
+        "period": "2026年2月13日- 2026年5月30日"
+      }
+    },
+    {
+      "id": "hoverair-x1-smart-jp",
+      "product": "hoverair-x1-smart",
+      "name": "HOVERAir · X1 SMART",
+      "category": "AI 跟拍飞行相机",
+      "tags": [
+        "影像",
+        "AI硬件",
+        "创作者"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/hoverair-x1-smart.jpg",
+      "amount_display": "$1.33M",
+      "original_amount": "¥212,410,602",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 63,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "Makuake 相机类历史销售额第 1；Makuake Of The Year 2024",
+      "project_url": "https://www.makuake.com/project/hover/",
+      "link_status": "page_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/hover/",
+      "page_title": "シネマティックな瞬間をすべて記録してくれる『HOVERAir』AI飛行カメラ｜マクアケ - アタラシイものや体験の応援購入サービス",
+      "gallery": [
+        "proof/jcard_hoverair.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #27"
+      ],
+      "ledger": {
+        "row": 27,
+        "amount": "212,410,602円",
+        "role": "全案运营",
+        "period": "2024年3月7日- 2024年4月20日"
+      }
+    },
+    {
+      "id": "tcl-note-a1-jp",
+      "product": "tcl-note-a1",
+      "name": "TCL · Note A1",
+      "category": "AI 电子纸笔记本",
+      "tags": [
+        "AI办公",
+        "AI硬件"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/tcl-note-a1.jpg",
+      "amount_display": "$1.18M",
+      "original_amount": "¥188,052,430",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 63,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/tclnotea1/",
+      "link_status": "page_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/tclnotea1/",
+      "page_title": "紙の質感に、AIの知性を。スマートノートTCL Note A1 NXTPAPER｜マクアケ - アタラシイものや体験の応援購入サービス",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #29"
+      ],
+      "ledger": {
+        "row": 29,
+        "amount": "188,052,430円",
+        "role": "全案运营",
+        "period": "2026年2月10日- 2026年4月10日"
+      }
+    },
+    {
+      "id": "neabot-nomo-q11-jp",
+      "product": "neabot-nomo-q11",
+      "name": "neabot · NoMo Q11",
+      "category": "扫地机器人",
+      "tags": [
+        "清洁家电",
+        "家居"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/neabot-nomo-q11.jpg",
+      "amount_display": "$1.15M",
+      "original_amount": "¥183,885,780",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 64,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/neabot_q11/",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #30",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #30"
+      ],
+      "ledger": {
+        "row": 30,
+        "amount": "183,885,780円",
+        "role": "全案运营",
+        "period": "2021年6月11日-2021年7月30日"
+      }
+    },
+    {
+      "id": "iflytek-aiwatch-jp",
+      "product": "iflytek-aiwatch",
+      "name": "iFLYTEK · AIWATCH",
+      "category": "AI 智能手表",
+      "tags": [
+        "穿戴",
+        "AI硬件",
+        "AI办公"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/iflytek-aiwatch.jpg",
+      "amount_display": "$1.07M",
+      "original_amount": "¥170,927,660",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 64,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "Makuake 智能穿戴历史销售额第 1",
+      "project_url": "https://www.makuake.com/project/iflytek_aiwtch/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/iflytek_aiwtch/",
+      "gallery": [
+        "proof/jcard_aiwatch.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #31"
+      ],
+      "ledger": {
+        "row": 31,
+        "amount": "170,927,660円",
+        "role": "全案运营",
+        "period": "2025年12月18日-2026年2月27日"
+      }
+    },
+    {
+      "id": "halliday-ai-glass-jp",
+      "product": "halliday-ai-glass",
+      "name": "Halliday · AI Glass",
+      "category": "AI 智能眼镜",
+      "tags": [
+        "XR眼镜",
+        "AI硬件",
+        "穿戴"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/halliday-ai-glass.jpg",
+      "amount_display": "$1.01M",
+      "original_amount": "¥161,308,420",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 64,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "Makuake 智能眼镜历史销售额第 1",
+      "project_url": "https://www.makuake.com/project/halliday/",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #32",
+      "gallery": [
+        "proof/jcard_halliday.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #32"
+      ],
+      "ledger": {
+        "row": 32,
+        "amount": "161,308,420円",
+        "role": "全案运营",
+        "period": "2025年10月30日-2026年1月13日"
+      }
+    },
+    {
+      "id": "iflytek-ainote-air2-jp",
+      "product": "iflytek-ainote-air2",
+      "name": "iFLYTEK · AINOTE Air2",
+      "category": "AI 办公电子纸",
+      "tags": [
+        "AI办公",
+        "AI硬件"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/iflytek-ainote-air2.jpg",
+      "amount_display": "$810K",
+      "original_amount": "¥129,557,650",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 64,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/ainote_air2/",
+      "link_status": "page_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/ainote_air2/",
+      "page_title": "音声文字起こし×手書きノート！アイデアを逃さないiFLYTEK AINOTE｜マクアケ - アタラシイものや体験の応援購入サービス",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #33"
+      ],
+      "ledger": {
+        "row": 33,
+        "amount": "129,557,650円",
+        "role": "全案运营",
+        "period": "2025年1月23日-2025年3月27日"
+      }
+    },
+    {
+      "id": "hidock-p1-jp",
+      "product": "hidock-p1",
+      "name": "HiDock · P1",
+      "category": "AI 录音与会议纪要",
+      "tags": [
+        "AI办公",
+        "AI硬件"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/hidock-p1.jpg",
+      "amount_display": "$758K",
+      "original_amount": "¥121,346,380",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 64,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/hidock_p1/",
+      "link_status": "page_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/hidock_p1/",
+      "page_title": "ChatGPT連携で要約も！ワイヤレスイヤホンをつけたまま録音できるHiDock｜マクアケ - アタラシイものや体験の応援購入サービス",
+      "gallery": [
+        "proof/jcard_hidock.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #34"
+      ],
+      "ledger": {
+        "row": 34,
+        "amount": "121,346,380円",
+        "role": "全案运营",
+        "period": "2025年6月19日-2025年8月21日"
+      }
+    },
+    {
+      "id": "makera-carvera-air-jp",
+      "product": "makera-carvera-air",
+      "name": "MAKERA · Carvera Air",
+      "category": "桌面 CNC",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/makera-carvera-air.jpg",
+      "amount_display": "$582K",
+      "original_amount": "¥93,085,800",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 65,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/carvera_air/",
+      "link_status": "page_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/carvera_air/",
+      "page_title": "プロ品質のモノづくりを自宅で。Carvera Airがあなたの創造力を解き放つ｜マクアケ - アタラシイものや体験の応援購入サービス",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #35"
+      ],
+      "ledger": {
+        "row": 35,
+        "amount": "93,085,800円",
+        "role": "全案运营",
+        "period": "2025年7月24日- 2025年9月25日"
+      }
+    },
+    {
+      "id": "feiyu-pocket2s-jp",
+      "product": "feiyu-pocket2s",
+      "name": "FeiyuTech · Pocket 2S",
+      "category": "口袋云台相机",
+      "tags": [
+        "影像",
+        "创作者"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/feiyu-pocket2s.jpg",
+      "amount_display": "$518K",
+      "original_amount": "¥82,892,723",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 65,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/feiyutech/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/feiyutech/",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #37"
+      ],
+      "ledger": {
+        "row": 37,
+        "amount": "82,892,723円",
+        "role": "全案运营",
+        "period": "2021年8月20日-2021年10月30日"
+      }
+    },
+    {
+      "id": "looi-jp",
+      "product": "looi",
+      "name": "LOOI Robot · LOOI",
+      "category": "AI 桌面机器人",
+      "tags": [
+        "机器人",
+        "AI陪伴",
+        "AI硬件"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/looi.jpg",
+      "amount_display": "$495K",
+      "original_amount": "¥79,177,200",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 65,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "Makuake 机器人类历史销售额第 1",
+      "project_url": "https://www.makuake.com/project/looirobot/",
+      "link_status": "page_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/looirobot/",
+      "page_title": "スマホにココロをインストール。お喋りで物知りなAIロボット LOOI（ルーイ）｜マクアケ - アタラシイものや体験の応援購入サービス",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #40"
+      ],
+      "ledger": {
+        "row": 40,
+        "amount": "68,424,600円",
+        "role": "全案运营",
+        "period": "正在募资中"
+      }
+    },
+    {
+      "id": "ropet-lopeto-jp",
+      "product": "ropet-lopeto",
+      "name": "ropet · lopeto",
+      "category": "AI 情感陪伴机器人",
+      "tags": [
+        "机器人",
+        "AI陪伴"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/ropet-lopeto.jpg",
+      "amount_display": "$475K",
+      "original_amount": "¥76,075,420",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 65,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/lopeto/",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #38",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #38"
+      ],
+      "ledger": {
+        "row": 38,
+        "amount": "76,075,420円",
+        "role": "全案运营",
+        "period": "2025年8月7日-2025年10月9日"
+      }
+    },
+    {
+      "id": "creality-crscan-lizard-jp",
+      "product": "creality-crscan-lizard",
+      "name": "CREALITY · CR-Scan Lizard",
+      "category": "3D 扫描仪",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/creality-crscan-lizard.jpg",
+      "amount_display": "$454K",
+      "original_amount": "¥72,578,940",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 65,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/creality/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/creality/",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #39"
+      ],
+      "ledger": {
+        "row": 39,
+        "amount": "72,578,940円",
+        "role": "全案运营 线下活动策划与执行",
+        "period": "2022年4月1日-2022年5月30日"
+      }
+    },
+    {
+      "id": "mirror-fit-jp",
+      "product": "mirror-fit",
+      "name": "MIRROR FIT · MIRROR FIT",
+      "category": "智能健身镜",
+      "tags": [
+        "健身",
+        "家居"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/mirror-fit.jpg",
+      "amount_display": "$419K",
+      "original_amount": "¥67,016,215",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 66,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/mirrorfit/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/mirrorfit/",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #41"
+      ],
+      "ledger": {
+        "row": 41,
+        "amount": "67,016,215円",
+        "role": "全案运营",
+        "period": "2022年2月21日-2022年4月29日"
+      }
+    },
+    {
+      "id": "loona-jp",
+      "product": "loona",
+      "name": "KEYi Tech · Loona",
+      "category": "AI 宠物机器人",
+      "tags": [
+        "机器人",
+        "AI陪伴"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/loona.jpg",
+      "amount_display": "$353K",
+      "original_amount": "¥56,466,983",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 66,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/loona/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/loona/",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #42"
+      ],
+      "ledger": {
+        "row": 42,
+        "amount": "56,466,983円",
+        "role": "全案运营",
+        "period": "2023年3月8日-2023年5月17日"
+      }
+    },
+    {
+      "id": "goovis-g3-max-jp",
+      "product": "goovis-g3-max",
+      "name": "GOOVIS · G3 MAX",
+      "category": "头戴影院",
+      "tags": [
+        "XR眼镜",
+        "影音"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/goovis-g3-max.jpg",
+      "amount_display": "$351K",
+      "original_amount": "¥56,089,000",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 66,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/goovis/",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #43",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #43"
+      ],
+      "ledger": {
+        "row": 43,
+        "amount": "56,089,000円",
+        "role": "全案运营",
+        "period": "2023年11月1日-2023年12月19日"
+      }
+    },
+    {
+      "id": "litheli-frozenpack-jp",
+      "product": "litheli-frozenpack",
+      "name": "Litheli · FrozenPack",
+      "category": "电池供电车载冰箱",
+      "tags": [
+        "户外",
+        "储能"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/litheli-frozenpack.jpg",
+      "amount_display": "$335K",
+      "original_amount": "¥53,567,480",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 66,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/frozenpack/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/frozenpack/",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #44"
+      ],
+      "ledger": {
+        "row": 44,
+        "amount": "53,567,480円",
+        "role": "全案运营",
+        "period": "2024年8月1日-2024年9月29日"
+      }
+    },
+    {
+      "id": "litheli-frozenpack-wild-jp",
+      "product": "litheli-frozenpack-wild",
+      "name": "Litheli · FrozenPack Wild",
+      "category": "背负式电动冰箱",
+      "tags": [
+        "户外",
+        "储能"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/litheli-frozenpack-wild.jpg",
+      "amount_display": "$285K",
+      "original_amount": "¥45,622,040",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 66,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/frozenpackwild/",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #45",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #45"
+      ],
+      "ledger": {
+        "row": 45,
+        "amount": "45,622,040円",
+        "role": "全案运营",
+        "period": "2025年6月17日-2025年8月29日"
+      }
+    },
+    {
+      "id": "dreame-x30-ultra-jp",
+      "product": "dreame-x30-ultra",
+      "name": "Dreame · X30 ULTRA",
+      "category": "扫地机器人",
+      "tags": [
+        "清洁家电",
+        "家居"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/dreame-x30-ultra.jpg",
+      "amount_display": "$268K",
+      "original_amount": "¥42,902,408",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 67,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": null,
+      "link_status": "needs_link_verification",
+      "checked_at": null,
+      "link_source": null,
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026"
+      ]
+    },
+    {
+      "id": "udcap-vr-glove-jp",
+      "product": "udcap-vr-glove",
+      "name": "UDCAP · VR Glove",
+      "category": "VR 动捕手套",
+      "tags": [
+        "XR眼镜",
+        "游戏"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/udcap-vr-glove.jpg",
+      "amount_display": "$261K",
+      "original_amount": "¥41,798,251",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 67,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/udcap/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/udcap/",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026"
+      ]
+    },
+    {
+      "id": "3dmakerpro-whale-jp",
+      "product": "3dmakerpro-whale",
+      "name": "3DMakerpro · Whale",
+      "category": "3D 扫描仪",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/3dmakerpro-whale.jpg",
+      "amount_display": "$259K",
+      "original_amount": "¥41,510,240",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 67,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": null,
+      "link_status": "needs_link_verification",
+      "checked_at": null,
+      "link_source": null,
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026"
+      ]
+    },
+    {
+      "id": "nagualep-jp",
+      "product": "nagualep",
+      "name": "NAGUALEP · Nagualep",
+      "category": "厨余垃圾处理机",
+      "tags": [
+        "家居"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/nagualep.jpg",
+      "amount_display": "$259K",
+      "original_amount": "¥41,463,330",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 67,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.makuake.com/project/nagualep/",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.makuake.com/project/nagualep/",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026"
+      ]
+    },
+    {
+      "id": "segway-cube1000-jp",
+      "product": "segway-cube1000",
+      "name": "Segway-Ninebot · Cube 1000",
+      "category": "户外储能",
+      "tags": [
+        "储能",
+        "户外"
+      ],
+      "platform": "Makuake",
+      "market": "JP",
+      "image": "cards/segway-cube1000.jpg",
+      "amount_display": "$255K",
+      "original_amount": "¥40,771,920",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 67,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "东京线下媒体实机体验会",
+      "project_url": null,
+      "link_status": "needs_link_verification",
+      "checked_at": null,
+      "link_source": null,
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026"
+      ]
+    },
+    {
+      "id": "ecovacs-deebot-x1-tw",
+      "product": "ecovacs-deebot-x1",
+      "name": "ECOVACS · DEEBOT X1",
+      "category": "扫地机器人",
+      "tags": [
+        "清洁家电",
+        "家居"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/ecovacs-deebot-x1.jpg",
+      "amount_display": "$3.53M",
+      "original_amount": "NT$112,885,672",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 68,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "2022 台湾募资金额第 1",
+      "project_url": "https://www.flyingv.cc/projects/31447",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #46",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #46"
+      ],
+      "ledger": {
+        "row": 46,
+        "amount": "NT$112,885,672",
+        "role": "全案运营",
+        "period": "2022年2月15日 - 2022 年4月1日"
+      }
+    },
+    {
+      "id": "ecovacs-deebot-t8-tw",
+      "product": "ecovacs-deebot-t8",
+      "name": "ECOVACS · DEEBOT T8",
+      "category": "扫地机器人",
+      "tags": [
+        "清洁家电",
+        "家居"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/ecovacs-deebot-t8.jpg",
+      "amount_display": "$1.66M",
+      "original_amount": "NT$53,120,464",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 68,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "2020 台湾募资金额第 1",
+      "project_url": "https://www.flyingv.cc/projects/26166",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #47",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #47"
+      ],
+      "ledger": {
+        "row": 47,
+        "amount": "NT$53,120,464",
+        "role": "全案运营 线下活动策划与执行",
+        "period": "2020年7月21日 - 2020年9月25日"
+      }
+    },
+    {
+      "id": "hoverair-x1-smart-tw",
+      "product": "hoverair-x1-smart",
+      "name": "HOVERAir · X1 SMART",
+      "category": "AI 跟拍飞行相机",
+      "tags": [
+        "影像",
+        "AI硬件",
+        "创作者"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/hoverair-x1-smart.jpg",
+      "amount_display": "$1.05M",
+      "original_amount": "NT$33,536,825",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 68,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/35365",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #48",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #48"
+      ],
+      "ledger": {
+        "row": 48,
+        "amount": "NT$33,536,825",
+        "role": "全案运营 线下活动策划与执行",
+        "period": "2024年7月17日 - 2024年9月19日"
+      }
+    },
+    {
+      "id": "petsnowy-snow-plus-tw",
+      "product": "petsnowy-snow-plus",
+      "name": "PetSnowy · SNOW+",
+      "category": "智能猫砂盆",
+      "tags": [
+        "宠物",
+        "家居"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/petsnowy-snow-plus.jpg",
+      "amount_display": "$986K",
+      "original_amount": "NT$31,557,152",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 68,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "台湾宠物类募资金额第 1",
+      "project_url": "https://www.flyingv.cc/projects/34163",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.flyingv.cc/projects/34163",
+      "gallery": [
+        "proof/petsnowy-snow-plus.png",
+        "proof/petsnowy-snow-plus-result.jpg",
+        "proof/archive-petsnowy-snow-plus.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #49",
+        "众筹母版"
+      ],
+      "ledger": {
+        "row": 49,
+        "amount": "NT$31,557,152",
+        "role": "全案运营 线下活动策划与执行",
+        "period": "2023年10月3日 - 2024年1月14日"
+      }
+    },
+    {
+      "id": "mokacam-alpha3-tw",
+      "product": "mokacam-alpha3",
+      "name": "Mokacam · Alpha3",
+      "category": "运动相机",
+      "tags": [
+        "影像"
+      ],
+      "platform": "嘖嘖",
+      "market": "TW",
+      "image": "cards/mokacam-alpha3.jpg",
+      "amount_display": "$777K",
+      "original_amount": "NT$24,870,280",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 68,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.zeczec.com/projects/mokacam-alpha3-flip",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #50",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #50"
+      ],
+      "ledger": {
+        "row": 50,
+        "amount": "NT$24,870,280",
+        "role": "全案运营 线下活动策划与执行",
+        "period": "2020年6月9日-2020年8月28日"
+      }
+    },
+    {
+      "id": "furbulous-box-tw",
+      "product": "furbulous-box",
+      "name": "FURBULOUS · Furbulous BOX",
+      "category": "智能猫砂盆",
+      "tags": [
+        "宠物",
+        "家居"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/furbulous-box.jpg",
+      "amount_display": "$628K",
+      "original_amount": "NT$20,103,845",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 69,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/33473",
+      "link_status": "search_match",
+      "checked_at": "2026-11-13",
+      "link_source": "https://www.flyingv.cc/projects/33473",
+      "gallery": [
+        "proof/furbulous-box.png",
+        "proof/furbulous-box-result.jpg",
+        "proof/archive-furbulous-box.jpg"
+      ],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #51",
+        "众筹母版"
+      ],
+      "ledger": {
+        "row": 51,
+        "amount": "NT$20,103,845",
+        "role": "全案运营",
+        "period": "2023年4月13日 - 2023年7月12日"
+      }
+    },
+    {
+      "id": "neabot-nomo-q11-tw",
+      "product": "neabot-nomo-q11",
+      "name": "neabot · NoMo Q11",
+      "category": "扫地机器人",
+      "tags": [
+        "清洁家电",
+        "家居"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/neabot-nomo-q11.jpg",
+      "amount_display": "$411K",
+      "original_amount": "NT$13,161,170",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 69,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/29706",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #52",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #52"
+      ],
+      "ledger": {
+        "row": 52,
+        "amount": "NT$13,161,170",
+        "role": "全案运营",
+        "period": "2021年9月28日 - 2021年12月27日"
+      }
+    },
+    {
+      "id": "feiyu-pocket3-tw",
+      "product": "feiyu-pocket3",
+      "name": "FeiyuTech · Pocket 3",
+      "category": "分体式口袋云台相机",
+      "tags": [
+        "影像",
+        "创作者"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/feiyu-pocket3.jpg",
+      "amount_display": "$328K",
+      "original_amount": "NT$10,500,351",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 69,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/35864",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #53",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #53"
+      ],
+      "ledger": {
+        "row": 53,
+        "amount": "NT$10,500,351",
+        "role": "全案运营 线下活动策划与执行",
+        "period": "2024年11月26日 - 2024年12月26日"
+      }
+    },
+    {
+      "id": "makera-carvera-air-tw",
+      "product": "makera-carvera-air",
+      "name": "MAKERA · Carvera Air",
+      "category": "桌面 CNC",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "platform": "嘖嘖",
+      "market": "TW",
+      "image": "cards/makera-carvera-air.jpg",
+      "amount_display": "$318K",
+      "original_amount": "NT$10,174,040",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 69,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.zeczec.com/projects/makera-carvera-air-cnc",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #54",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #54"
+      ],
+      "ledger": {
+        "row": 54,
+        "amount": "NT$10,174,040",
+        "role": "全案运营",
+        "period": "2025年8月13日-2025年9月20日"
+      }
+    },
+    {
+      "id": "iflytek-ainote-air2-tw",
+      "product": "iflytek-ainote-air2",
+      "name": "iFLYTEK · AINOTE Air 2",
+      "category": "AI 办公电子纸",
+      "tags": [
+        "AI办公",
+        "AI硬件"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/iflytek-ainote-air2.jpg",
+      "amount_display": "$254K",
+      "original_amount": "NT$8,140,628",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 69,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/36630",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #55",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #55"
+      ],
+      "ledger": {
+        "row": 55,
+        "amount": "NT$8,140,628",
+        "role": "全案运营",
+        "period": "2025年8月20日 - 2025年9月19日"
+      }
+    },
+    {
+      "id": "lava-genie-tw",
+      "product": "lava-genie",
+      "name": "LAVA MUSIC · GENIE",
+      "category": "智能吉他",
+      "tags": [
+        "乐器",
+        "创作者"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/lava-genie.jpg",
+      "amount_display": "$249K",
+      "original_amount": "NT$7,983,471",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 70,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/35979",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #56",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #56"
+      ],
+      "ledger": {
+        "row": 56,
+        "amount": "NT$7,983,471",
+        "role": "全案运营",
+        "period": "2025年1月7日 - 2025年2月6日"
+      }
+    },
+    {
+      "id": "lalahome-realscooper-tw",
+      "product": "lalahome-realscooper",
+      "name": "LALAHOME · RealScooper",
+      "category": "智能猫砂盆",
+      "tags": [
+        "宠物",
+        "家居"
+      ],
+      "platform": "嘖嘖",
+      "market": "TW",
+      "image": "cards/lalahome-realscooper.jpg",
+      "amount_display": "$223K",
+      "original_amount": "NT$7,145,044",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 70,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.zeczec.com/projects/lalahome-realscooper",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #57",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #57"
+      ],
+      "ledger": {
+        "row": 57,
+        "amount": "NT$7,145,044",
+        "role": "全案运营",
+        "period": "2024年4月23日-2024年6月30日"
+      }
+    },
+    {
+      "id": "ecovacs-n8-tw",
+      "product": "ecovacs-n8",
+      "name": "ECOVACS · ECOVACS N8",
+      "category": "扫地机器人",
+      "tags": [
+        "清洁家电",
+        "家居"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/ecovacs-n8.jpg",
+      "amount_display": "$165K",
+      "original_amount": "NT$5,293,366",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 70,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/27162",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #58",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #58"
+      ],
+      "ledger": {
+        "row": 58,
+        "amount": "NT$5,293,366",
+        "role": "全案运营",
+        "period": "2020年11月3日 - 2021年1月15日"
+      }
+    },
+    {
+      "id": "creality-crscan-lizard-tw",
+      "product": "creality-crscan-lizard",
+      "name": "CREALITY · CR-Scan Lizard",
+      "category": "3D 扫描仪",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/creality-crscan-lizard.jpg",
+      "amount_display": "$148K",
+      "original_amount": "NT$4,725,000",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 70,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/31506",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #59",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #59"
+      ],
+      "ledger": {
+        "row": 59,
+        "amount": "NT$4,725,000",
+        "role": "全案运营",
+        "period": "2022年4月7日 - 2022年7月6日"
+      }
+    },
+    {
+      "id": "lava-me4-tw",
+      "product": "lava-me4",
+      "name": "LAVA MUSIC · LAVA ME 4",
+      "category": "智能吉他",
+      "tags": [
+        "乐器",
+        "创作者"
+      ],
+      "platform": "flyingV",
+      "market": "TW",
+      "image": "cards/lava-me4.jpg",
+      "amount_display": "$130K",
+      "original_amount": "NT$4,156,663",
+      "amount_source": {
+        "document": "(CN)MadSpace公司介绍2026_compressed (1).pdf",
+        "page": 70,
+        "kind": "company_material_snapshot"
+      },
+      "historic_badge": "",
+      "project_url": "https://www.flyingv.cc/projects/34502",
+      "link_status": "ledger_match",
+      "checked_at": null,
+      "link_source": "案例与职责清单 #60",
+      "gallery": [],
+      "business": "crowdfunding",
+      "sources": [
+        "公司介绍 2026",
+        "案例与职责清单 #60"
+      ],
+      "ledger": {
+        "row": 60,
+        "amount": "NT$4,156,663",
+        "role": "全案运营",
+        "period": "2023年12月5日 - 2024年1月7日"
+      }
+    },
+    {
+      "name": "Mokacam · Alpha3",
+      "image": "cards/mokacam-alpha3.jpg",
+      "product": "mokacam-alpha3",
+      "tags": [
+        "影像"
+      ],
+      "category": "运动相机",
+      "business": "crowdfunding",
+      "id": "mokacam-alpha3-us",
+      "platform": "Indiegogo",
+      "market": "US",
+      "amount_display": "$351,185",
+      "original_amount": "US$351,185",
+      "amount_source": {
+        "document": "案例与职责清单",
+        "row": 25
+      },
+      "gallery": [],
+      "sources": [
+        "案例与职责清单 #25"
+      ],
+      "checked_at": null,
+      "ledger": {
+        "row": 25,
+        "amount": "US$351,185",
+        "role": "全案运营",
+        "period": "2019年5月29日 - 2019年7月30日"
+      },
+      "project_url": "https://www.indiegogo.com/en/projects/mokacam/alpha3-the-most-advanced-4k-action-camera-ever",
+      "link_status": "ledger_match",
+      "link_source": "案例与职责清单 #25"
+    },
+    {
+      "name": "UGREEN · NASync",
+      "image": "cards/ugreen-nasync.jpg",
+      "product": "ugreen-nasync",
+      "tags": [
+        "存储计算",
+        "AI硬件"
+      ],
+      "category": "多盘位私有云 NAS",
+      "business": "crowdfunding",
+      "id": "ugreen-nasync-kr",
+      "platform": "Wadiz",
+      "market": "KR",
+      "amount_display": "₩2,386,783,550",
+      "original_amount": "₩2,386,783,550",
+      "amount_source": {
+        "document": "案例与职责清单",
+        "row": 61
+      },
+      "gallery": [],
+      "sources": [
+        "案例与职责清单 #61"
+      ],
+      "checked_at": null,
+      "ledger": {
+        "row": 61,
+        "amount": "₩2,386,783,550",
+        "role": "广告规划与执行 广告创意与优化",
+        "period": "2025年11月- 2025年12月"
+      },
+      "project_url": "https://www.wadiz.kr/web/campaign/detail/373683",
+      "link_status": "ledger_match",
+      "link_source": "案例与职责清单 #61"
+    },
+    {
+      "id": "rayneo-dtc",
+      "product": "rayneo",
+      "business": "dtc",
+      "tags": [
+        "XR眼镜",
+        "穿戴",
+        "影音"
+      ],
+      "market": "GLOBAL",
+      "platform": "品牌独立站",
+      "project_url": "https://www.rayneo.com/",
+      "link_status": "brand_archive",
+      "amount_display": null,
+      "checked_at": null,
+      "sources": [
+        "DTC 精选案例"
+      ],
+      "gallery": [
+        "dtc/rayneo-1.png",
+        "dtc/rayneo-3.png"
+      ],
+      "name": "雷鸟创新 RayNeo",
+      "category": "消费级 AR",
+      "description": "用新品页介绍眼镜的佩戴方式和显示效果，给准备购买的用户提供亚马逊入口。",
+      "focus": "新品导购",
+      "image": "dtc/rayneo.jpg",
+      "record": "dtc/rayneo-1.png",
+      "evidence": "dtc/rayneo-3.png"
+    },
+    {
+      "id": "formovie-dtc",
+      "product": "formovie",
+      "business": "dtc",
+      "tags": [
+        "影音",
+        "家居"
+      ],
+      "market": "GLOBAL",
+      "platform": "品牌独立站",
+      "project_url": "https://www.formovie.com/",
+      "link_status": "brand_archive",
+      "amount_display": null,
+      "checked_at": null,
+      "sources": [
+        "DTC 精选案例"
+      ],
+      "gallery": [
+        "dtc/formovie-2.png",
+        "dtc/formovie-3.png"
+      ],
+      "name": "峰米 Formovie",
+      "category": "激光显示",
+      "description": "用客厅投影实景展示画面大小，再按产品系列引导海外用户选购。",
+      "focus": "场景选购",
+      "image": "dtc/formovie.jpg",
+      "record": "dtc/formovie-2.png",
+      "evidence": "dtc/formovie-3.png"
+    },
+    {
+      "id": "feiyu-dtc",
+      "product": "feiyu",
+      "business": "dtc",
+      "tags": [
+        "影像",
+        "创作者"
+      ],
+      "market": "GLOBAL",
+      "platform": "品牌独立站",
+      "project_url": "https://feiyu-tech.com/",
+      "link_status": "brand_archive",
+      "amount_display": null,
+      "checked_at": null,
+      "sources": [
+        "DTC 精选案例"
+      ],
+      "gallery": [
+        "dtc/feiyu-3.png",
+        "dtc/feiyu-2.png"
+      ],
+      "name": "飞宇 FeiyuTech",
+      "category": "影像稳定",
+      "description": "把口袋相机和稳定器放在相邻的产品入口，方便不同拍摄需求的用户选择设备。",
+      "focus": "机型对比",
+      "image": "dtc/feiyu.jpg",
+      "record": "dtc/feiyu-3.png",
+      "evidence": "dtc/feiyu-2.png"
+    },
+    {
+      "id": "3dmakerpro-dtc",
+      "product": "3dmakerpro",
+      "business": "dtc",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "market": "GLOBAL",
+      "platform": "品牌独立站",
+      "project_url": "https://store.3dmakerpro.com/",
+      "link_status": "brand_archive",
+      "amount_display": null,
+      "checked_at": null,
+      "sources": [
+        "DTC 精选案例"
+      ],
+      "gallery": [
+        "dtc/3dmakerpro-1.png",
+        "dtc/3dmakerpro-3.png"
+      ],
+      "name": "3DMakerpro",
+      "category": "3D 扫描",
+      "description": "从用户想扫描的物体出发，介绍扫描仪的适用范围和模块组合。",
+      "focus": "用途选型",
+      "image": "dtc/3dmakerpro.jpg",
+      "record": "dtc/3dmakerpro-1.png",
+      "evidence": "dtc/3dmakerpro-3.png"
+    },
+    {
+      "id": "ortur-dtc",
+      "product": "ortur",
+      "business": "dtc",
+      "tags": [
+        "创客制造",
+        "创作者"
+      ],
+      "market": "GLOBAL",
+      "platform": "品牌独立站",
+      "project_url": "https://www.orturtech.com/",
+      "link_status": "brand_archive",
+      "amount_display": null,
+      "checked_at": null,
+      "sources": [
+        "DTC 精选案例"
+      ],
+      "gallery": [
+        "dtc/ortur-1.png",
+        "dtc/ortur-2.png"
+      ],
+      "name": "昂图 Ortur",
+      "category": "激光雕刻",
+      "description": "把家用一体机与开放式机型分开介绍，让用户按空间和创作需求进入产品页。",
+      "focus": "产品分流",
+      "image": "dtc/ortur.jpg",
+      "record": "dtc/ortur-1.png",
+      "evidence": "dtc/ortur-2.png"
+    },
+    {
+      "id": "lava-dtc",
+      "product": "lava",
+      "business": "dtc",
+      "tags": [
+        "乐器",
+        "影音"
+      ],
+      "market": "GLOBAL",
+      "platform": "品牌独立站",
+      "project_url": "https://www.lavamusic.com/",
+      "link_status": "brand_archive",
+      "amount_display": null,
+      "checked_at": null,
+      "sources": [
+        "DTC 精选案例"
+      ],
+      "gallery": [
+        "dtc/lava-1.png",
+        "dtc/lava-2.png"
+      ],
+      "name": "拿火 LAVA MUSIC",
+      "category": "智能乐器",
+      "description": "用乐器外观吸引用户，再展示吉他、音箱和配套音色，让用户了解设备组合。",
+      "focus": "设计展示",
+      "image": "dtc/lava.jpg",
+      "record": "dtc/lava-1.png",
+      "evidence": "dtc/lava-2.png"
+    },
+    {
+      "id": "pintura-dtc",
+      "product": "pintura",
+      "business": "dtc",
+      "tags": [
+        "家居",
+        "影像"
+      ],
+      "market": "GLOBAL",
+      "platform": "品牌独立站",
+      "project_url": "https://pinturalife.com/",
+      "link_status": "brand_archive",
+      "amount_display": null,
+      "checked_at": null,
+      "sources": [
+        "DTC 精选案例"
+      ],
+      "gallery": [
+        "dtc/pintura-2.jpg",
+        "dtc/pintura-1.webp",
+        "dtc/pintura-1-alt.webp"
+      ],
+      "name": "Pintura",
+      "category": "数字相框",
+      "description": "通过多幅相框上墙的实景展示尺寸、搭配与摆放方式，帮助用户想象自家陈列效果。",
+      "focus": "家居陈列",
+      "image": "dtc/pintura.jpg",
+      "record": "dtc/pintura-2.jpg",
+      "evidence": "dtc/pintura-1.webp"
+    },
+    {
+      "id": "petsnowy-dtc",
+      "product": "petsnowy",
+      "business": "dtc",
+      "tags": [
+        "家居",
+        "宠物"
+      ],
+      "market": "GLOBAL",
+      "platform": "品牌独立站",
+      "project_url": "https://petsnowy.com/",
+      "link_status": "brand_archive",
+      "amount_display": null,
+      "checked_at": null,
+      "sources": [
+        "DTC 精选案例"
+      ],
+      "gallery": [
+        "dtc/petsnowy-1.png",
+        "dtc/petsnowy-3.png"
+      ],
+      "name": "糯雪 PetSnowy",
+      "category": "智能家居",
+      "description": "香港站采用粤语内容，结合本地创作者的使用体验，向当地家庭介绍产品。",
+      "focus": "地区运营",
+      "image": "dtc/petsnowy.jpg",
+      "record": "dtc/petsnowy-1.png",
+      "evidence": "dtc/petsnowy-3.png"
+    }
+  ],
+  "resources": [
+    {
+      "id": "platform-partners",
+      "image": "resources/platform-partners.jpg",
+      "source_page": 5,
+      "category": "platform",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "平台合作概览"
+    },
+    {
+      "id": "pr-walkingpad",
+      "image": "resources/pr-walkingpad.jpg",
+      "source_page": 18,
+      "category": "pr",
+      "evidence": "company_material_snapshot",
+      "gallery": [
+        "proof/archive-pr-walkingpad.jpg",
+        "proof/pr-walkingpad.png"
+      ],
+      "name": "Digital Trends 产品报道",
+      "url": "https://www.digitaltrends.com/home/walkingpad-pro-foldable-portable-treadmill/"
+    },
+    {
+      "id": "pr-ar-treadmill",
+      "image": "resources/pr-ar-treadmill.jpg",
+      "source_page": 19,
+      "category": "pr",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "AR 与跑步机报道"
+    },
+    {
+      "id": "pr-cnet-fox",
+      "image": "resources/pr-cnet-fox.jpg",
+      "source_page": 20,
+      "category": "pr",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "CNET 与 Fox 报道"
+    },
+    {
+      "id": "pr-tecno",
+      "image": "resources/pr-tecno.jpg",
+      "source_page": 21,
+      "category": "pr",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "TECNO 报道"
+    },
+    {
+      "id": "kol-wall",
+      "image": "resources/kol-wall.jpg",
+      "source_page": 22,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "创作者合作概览"
+    },
+    {
+      "id": "kol-etaprime",
+      "image": "resources/kol-etaprime.jpg",
+      "source_page": 23,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "ETA PRIME 评测"
+    },
+    {
+      "id": "kol-shortcircuit-ltt",
+      "image": "resources/kol-shortcircuit-ltt.jpg",
+      "source_page": 24,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "ShortCircuit 与 LTT 评测"
+    },
+    {
+      "id": "kol-us-reviews",
+      "image": "resources/kol-us-reviews.jpg",
+      "source_page": 25,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [
+        "proof/archive-kol-us-reviews.jpg",
+        "proof/kol-us-reviews.png"
+      ],
+      "name": "Linus Tech Tips 视频案例",
+      "url": "https://www.youtube.com/watch?v=yeWzP5VfUNM"
+    },
+    {
+      "id": "kol-selfsufficientme",
+      "image": "resources/kol-selfsufficientme.jpg",
+      "source_page": 26,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "Self Sufficient Me 评测"
+    },
+    {
+      "id": "kol-arthur-r",
+      "image": "resources/kol-arthur-r.jpg",
+      "source_page": 27,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "Arthur R 评测"
+    },
+    {
+      "id": "kol-mame-jp",
+      "image": "resources/kol-mame-jp.jpg",
+      "source_page": 28,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "日本 Mame 评测"
+    },
+    {
+      "id": "kol-us-grid-1",
+      "image": "resources/kol-us-grid-1.jpg",
+      "source_page": 29,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "美国创作者案例一"
+    },
+    {
+      "id": "kol-us-grid-2",
+      "image": "resources/kol-us-grid-2.jpg",
+      "source_page": 30,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "美国创作者案例二"
+    },
+    {
+      "id": "kol-jp-grid",
+      "image": "resources/kol-jp-grid.jpg",
+      "source_page": 31,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "日本创作者案例"
+    },
+    {
+      "id": "kol-tw-grid",
+      "image": "resources/kol-tw-grid.jpg",
+      "source_page": 32,
+      "category": "kol",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "台湾创作者案例"
+    },
+    {
+      "id": "celebrity",
+      "image": "resources/celebrity.jpg",
+      "source_page": 33,
+      "category": "celebrity",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "名人传播历史资料"
+    },
+    {
+      "id": "ad-creative-1",
+      "image": "resources/ad-creative-1.jpg",
+      "source_page": 35,
+      "category": "ad",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "广告创意一"
+    },
+    {
+      "id": "ad-creative-2",
+      "image": "resources/ad-creative-2.jpg",
+      "source_page": 36,
+      "category": "ad",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "广告创意二"
+    },
+    {
+      "id": "landing-page-1",
+      "image": "resources/landing-page-1.jpg",
+      "source_page": 37,
+      "category": "landing",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "预热落地页"
+    },
+    {
+      "id": "sns",
+      "image": "resources/sns.jpg",
+      "source_page": 40,
+      "category": "sns",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "社交媒体内容"
+    },
+    {
+      "id": "edm",
+      "image": "resources/edm.jpg",
+      "source_page": 41,
+      "category": "edm",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "邮件营销"
+    },
+    {
+      "id": "offline-pepcom",
+      "image": "resources/offline-pepcom.jpg",
+      "source_page": 45,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [
+        "proof/archive-offline-pepcom.jpg",
+        "proof/offline-pepcom.png"
+      ],
+      "name": "纽约 Pepcom 媒体活动"
+    },
+    {
+      "id": "offline-rokid-times-square",
+      "image": "resources/offline-rokid-times-square.jpg",
+      "source_page": 47,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "Rokid 纽约街头体验"
+    },
+    {
+      "id": "offline-pet-ny-ces",
+      "image": "resources/offline-pet-ny-ces.jpg",
+      "source_page": 49,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [
+        "proof/offline-pet-ny-ces.png",
+        "proof/archive-offline-pet-ny-ces.jpg"
+      ],
+      "name": "纽约宠物美容仪体验会"
+    },
+    {
+      "id": "offline-tokyo-isetan-feiyu-creality",
+      "image": "resources/offline-tokyo-isetan-feiyu-creality.jpg",
+      "source_page": 50,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "东京伊势丹飞宇与创想三维展示"
+    },
+    {
+      "id": "offline-segway-tokyo-litheli-tv",
+      "image": "resources/offline-segway-tokyo-litheli-tv.jpg",
+      "source_page": 51,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "东京 Segway 与 Litheli 电视展示"
+    },
+    {
+      "id": "offline-nojima",
+      "image": "resources/offline-nojima.jpg",
+      "source_page": 52,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "Nojima 线下展示"
+    },
+    {
+      "id": "offline-tsutaya",
+      "image": "resources/offline-tsutaya.jpg",
+      "source_page": 53,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "茑屋线下展示"
+    },
+    {
+      "id": "offline-yodobashi",
+      "image": "resources/offline-yodobashi.jpg",
+      "source_page": 54,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "友都八喜线下展示"
+    },
+    {
+      "id": "offline-tw-ecovacs-segway",
+      "image": "resources/offline-tw-ecovacs-segway.jpg",
+      "source_page": 55,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "台湾科沃斯与 Segway 活动"
+    },
+    {
+      "id": "offline-tw-hoverair-petsnowy",
+      "image": "resources/offline-tw-hoverair-petsnowy.jpg",
+      "source_page": 56,
+      "category": "offline",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "台湾 HOVERAir 与 PetSnowy 活动"
+    },
+    {
+      "id": "brand-wall",
+      "image": "resources/brand-wall.jpg",
+      "source_page": 72,
+      "category": "brand",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "品牌合作概览"
+    },
+    {
+      "id": "testimonials",
+      "image": "resources/testimonials.jpg",
+      "source_page": 73,
+      "category": "testimonials",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "客户评价存档"
+    },
+    {
+      "id": "platform-kickstarter-visit",
+      "image": "resources/platform-kickstarter-visit.jpg",
+      "source_page": 76,
+      "category": "platform",
+      "evidence": "company_material_snapshot",
+      "gallery": [
+        "proof/archive-platform-kickstarter-visit.jpg",
+        "proof/platform-kickstarter-visit.png"
+      ],
+      "name": "与 Kickstarter 走访飞宇科技"
+    },
+    {
+      "id": "platform-igg-award",
+      "image": "resources/platform-igg-award.jpg",
+      "source_page": 77,
+      "category": "platform",
+      "evidence": "company_material_snapshot",
+      "gallery": [
+        "proof/archive-platform-igg-award.jpg",
+        "proof/platform-igg-award.png"
+      ],
+      "name": "Indiegogo 年度最佳文案奖"
+    },
+    {
+      "id": "platform-makuake-talk",
+      "image": "resources/platform-makuake-talk.jpg",
+      "source_page": 78,
+      "category": "platform",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "Makuake 交流活动"
+    },
+    {
+      "id": "platform-makuake-expo",
+      "image": "resources/platform-makuake-expo.jpg",
+      "source_page": 79,
+      "category": "platform",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "Makuake 展会"
+    },
+    {
+      "id": "platform-makuake-award",
+      "image": "resources/platform-makuake-award.jpg",
+      "source_page": 80,
+      "category": "platform",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "Makuake 奖项"
+    },
+    {
+      "id": "platform-flyingv-visit",
+      "image": "resources/platform-flyingv-visit.jpg",
+      "source_page": 81,
+      "category": "platform",
+      "evidence": "company_material_snapshot",
+      "gallery": [],
+      "name": "flyingV 交流活动"
+    },
+    {
+      "id": "badge_ks",
+      "category": "platform",
+      "name": "Kickstarter 专家伙伴徽章",
+      "image": "resources/badge_ks.png",
+      "gallery": [],
+      "evidence": "公司介绍 BD"
+    },
+    {
+      "id": "badge_mk",
+      "category": "platform",
+      "name": "Makuake 合作伙伴徽章",
+      "image": "resources/badge_mk.jpg",
+      "gallery": [],
+      "evidence": "公司介绍 BD"
+    },
+    {
+      "id": "award_igg",
+      "category": "platform",
+      "name": "Indiegogo 奖项",
+      "image": "resources/award_igg.jpg",
+      "gallery": [],
+      "evidence": "公司介绍 BD"
+    },
+    {
+      "id": "award_oty",
+      "category": "platform",
+      "name": "Makuake 年度奖项",
+      "image": "resources/award_oty.jpg",
+      "gallery": [],
+      "evidence": "公司介绍 BD"
+    },
+    {
+      "id": "cover_wall",
+      "category": "brand",
+      "name": "案例墙",
+      "image": "resources/cover_wall.jpg",
+      "gallery": [],
+      "evidence": "公司介绍 BD"
+    },
+    {
+      "id": "logo_dark",
+      "category": "brand",
+      "name": "MadSpace 标志",
+      "image": "resources/logo_dark.png",
+      "gallery": [],
+      "evidence": "公司介绍 BD"
+    }
+  ]
+}

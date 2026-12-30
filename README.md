@@ -16,6 +16,7 @@ cp -R SKILLS/skills/* ~/.codex/skills/         # Codex
 
 | Skill | 用途 |
 |---|---|
+| **[superproposal](skills/superproposal/README.md)** | 固定版 v1.0.0。独立站、欧美及日本众筹互动商务提案，含完整源码、营销模型、48 位素材墙和案例库。复制整个 `skills/superproposal` 目录安装。 |
 | **crowdfunding-proposal-site** | 把众筹提案做成客户可直接看的**沉浸式 3D 滚动网站**（唯一形式，已替代原结论版 / 叙事版；3D 产品结构=章节、整屏色块切换、彩色卡片堆叠、产品自转换色 + 3D 丝带、盘位 sleeve 转场；`templates/immersive-bay/` 为可运行母版）。做方案时同步并行全量跑 `ad-flywheel-impact` 并将全量图文＋AI视频打乱混排铺满两页展示（`#adWall` + `tools/mix_ad_creatives.py`）。含**演讲稿 + 演讲者窗口**、方案图谱、时间线三件套及完整商业分析方法论。 |
 | **crowdfunding-proposal-ppt** | 众筹方案 PPT 版本 |
 | **crowdfunding-marketing-plan** | 众筹整合营销方案生成器 |

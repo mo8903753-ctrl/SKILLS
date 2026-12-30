@@ -1,0 +1,97 @@
+#overview .ed-summary .brief-result{gap:1.4svh;padding:calc(var(--header) + 3.5svh) 3.2vw 3.2svh;left:41.6667%}
+.ed-summary .brief-result header{border:0;padding:0;font:550 clamp(19px,1.95vw,39px)/1 var(--title)}
+.ed-summary .br-focus h2{font:520 min(9.55vw,14.4svh)/1 var(--title);letter-spacing:-.085em}
+.ed-summary .br-focus p,.ed-gain{font:510 clamp(14px,min(1.23vw,2.17svh),26px)/1.35 var(--sans);display:flex;justify-content:space-between}
+.ed-gain{color:var(--blue);border-top:2px solid;padding-top:.8em}
+.ed-summary .br-terms{display:grid;grid-template-columns:1fr;gap:0}
+.ed-summary .br-terms a{display:grid;grid-template-columns:32% 1fr auto;align-items:center;position:relative;padding:1.47svh 0 1.9svh;border-color:#d6dbe2;font-size:clamp(15px,min(1.38vw,2.26svh),26px)}
+.ed-summary .br-terms strong{font:540 min(2.9vw,4.35svh)/1.04 var(--title);letter-spacing:-.04em;white-space:nowrap}
+.ed-summary .br-terms em{font:550 1.04em var(--tech);color:var(--blue)}
+.ed-summary .br-terms i{position:absolute;left:32.5%;right:21%;height:4px;bottom:.72svh;background:#dbe5ff}
+.ed-summary .br-terms i b{display:block;width:100%;height:100%;background:var(--blue);transform:scaleX(var(--fill));transform-origin:left}
+.ed-summary .brief-result nav{border-top:1px solid #111;padding-top:1.6svh;justify-content:space-between}
+@media(max-aspect-ratio:97/100),(max-width:760px) and (orientation:portrait){
+#overview .ed-summary .brief-result{inset:26% 0 0;padding:2.4svh 4vw;gap:.8svh}
+.ed-summary .br-focus h2{font-size:min(17vw,9svh)}
+.ed-summary .br-terms strong{font-size:min(5vw,3.2svh)}
+.ed-summary .br-terms a{font-size:clamp(12px,3.45vw,22px);grid-template-columns:34% 1fr auto}
+.ed-summary .br-terms i{left:35%;right:23%;height:3px}
+.ed-summary .br-focus p,.ed-summary .ed-gain,.ed-summary .brief-result nav{font-size:clamp(11px,3.2vw,19px);letter-spacing:-.02em}
+}
+@media(max-height:630px){
+#overview .ed-summary .brief-result{gap:.65svh;padding-bottom:1.6svh}
+.ed-summary .br-terms a{padding-block:.9svh 1.55svh;font-size:clamp(11px,1.8vw,14px)}
+.ed-summary .br-terms i{bottom:.5svh;height:2px}
+.ed-summary .br-focus p,.ed-summary .ed-gain,.ed-summary .brief-result nav{font-size:11px}
+.ed-summary .brief-result nav{padding-top:1svh}
+.ed-summary .br-terms em{font-size:.95em}
+}
+@media(max-height:500px) and (orientation:landscape){#overview .ed-summary .brief-result{padding-top:calc(var(--header) + 1.3svh)}.ed-summary .br-focus h2{font-size:10.6svh}.ed-summary .br-focus p{display:none}.ed-summary .br-terms a{padding-block:.7svh 1.45svh}.ed-summary .ed-gain{padding-top:.4em}.ed-summary .brief-result header{font-size:16px}}
+
+.ed-summary .br-terms a:nth-child(1) em{color:#1749c9}
+@media(max-aspect-ratio:1/1){
+ .ed-summary .br-terms a{white-space:nowrap}
+ .ed-summary .br-terms a>span{letter-spacing:-.045em}
+ .ed-summary .br-terms i{right:27%}
+}
+
+.ed-summary .br-terms i{height:clamp(4px,.72svh,10px)}
+.ed-summary .br-terms i:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),#fff 0 5%);pointer-events:none}
+.ed-summary .br-terms a:hover strong{color:var(--blue)}
+.ed-summary .br-terms em{font-variant-numeric:tabular-nums}
+@media(max-height:670px){.ed-summary .br-terms i{height:3px}}
+
+/* The original launch summary remains available from the shared blue stage. */
+#overview .goal-rail{
+ position:absolute;left:7%;right:7%;bottom:5.5svh;
+ display:flex;align-items:center;justify-content:space-between;gap:1vw;
+ color:#fff;border-top:1px solid #ffffff69;padding-top:3.1svh;
+ font:510 min(1.35vw,2.45svh)/1.2 var(--sans);
+ opacity:0;white-space:nowrap;pointer-events:auto
+}
+#overview .goal-rail[inert]{pointer-events:none}
+.goal-choices,.goal-month,.goal-open,.goal-rail .span-switch{display:flex;align-items:center}
+.goal-choices,.goal-rail .span-switch{border:1px solid #ffffff75;padding:3px;gap:0;border-radius:99px}
+.goal-rail .goal-choices button,.goal-rail .span-switch button{
+ display:block;line-height:1.2;border:0;color:white;background:none;font:inherit;
+ padding:.61em 1em;border-radius:99px;transition:color .2s,background .2s
+}
+.goal-rail .goal-choices [aria-pressed=true],.goal-rail .span-switch [aria-pressed=true]{
+ background:#fff;color:var(--blue);font-weight:630
+}
+.goal-month{gap:1.1vw}
+.goal-total{min-width:10.5em;font-size:.8em;line-height:1.25}
+.goal-total strong{display:block;margin-top:.14em;font:590 1.48em/1.1 var(--figures);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.goal-rail .span-switch button{padding-inline:.8em}
+.goal-open{gap:.6em;align-self:stretch;justify-content:flex-end}
+.goal-open .dir{width:1.2em;height:1.2em}
+.goal-rail button:focus-visible{outline:2px solid white;outline-offset:5px}
+@media(hover:hover){
+ .goal-rail button[aria-pressed=false]:hover{background:#ffffff24}
+ .goal-open:hover{text-decoration:underline;text-underline-offset:.25em}
+}
+#overview dialog.goal-detail{
+ position:fixed;inset:0;width:100%;max-width:none;height:100svh;max-height:none;
+ margin:auto;padding:0;background:white;pointer-events:auto;overscroll-behavior:contain
+}
+.goal-detail::backdrop{background:var(--blue)}
+.goal-detail[open] .launch-brief{animation:openFold .4s var(--ease)}
+.goal-detail .brief-reel{width:41.67%}
+.goal-detail .opener-shot{position:absolute;inset:0}
+#overview .goal-close{font:550 var(--small)/1.25 var(--sans);color:var(--blue);padding:.4em .6em}
+@media(max-aspect-ratio:97/100),(max-width:760px) and (orientation:portrait){
+ .goal-detail .brief-reel{width:100%;height:26%}
+ #overview .goal-rail{left:4%;right:4%;bottom:max(3.6svh,env(safe-area-inset-bottom));padding-top:1.45svh;
+ display:grid;grid-template-columns:auto auto;row-gap:1.55svh;font-size:min(3.5vw,2.15svh)}
+ .goal-month{grid-column:1/-1;grid-row:2;justify-content:space-between}
+ .goal-rail .span-switch button{padding-inline:.65em}
+ .goal-total{text-align:right;min-width:9.25em}
+ .goal-total strong{font-size:1.28em}
+ .goal-open{justify-self:end}
+}
+@media(min-aspect-ratio:97/100) and (max-aspect-ratio:11/10) and (min-width:761px){
+ #overview .goal-rail{left:4%;right:4%;font-size:1.6vw}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #overview .goal-rail{bottom:3.8svh;padding-top:2svh;left:5%;right:5%;font-size:min(1.6vw,3.45svh)}
+}
