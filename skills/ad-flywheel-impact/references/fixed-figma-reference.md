@@ -10,7 +10,7 @@
 2. 按当前市场、语言、素材类型、产品与用户要求挑选适用 Frame，建立参考到新图对应表。完整首轮应包含固定库参考方向；纯局部修订沿用已核验映射，不无端扩批。
 3. 每张参考型图片记录 `reference_library_url`、`reference_frame_id`、`reference_frame_url`、`reference_checked_at`、`reference_access_status` 与 `retained_elements`。ID 必须来自真实读取，不能编造。提示词写清采用的构图、层级、留白、标签与 CTA 位置；不能照搬其他品牌的产品、Logo、优惠或宣称。
 4. 同版式任务按指定范例维持版式；其余任务分别保留所选 Frame 的差异，避免全部变成同一模板。
-5. 无访问权限或无法看清时，记录 blocked/unverified，说明需要该库权限或相关 Frame 导出图。可继续其他独立方向，但固定库参考方向不得标记完成，不用包内 PONGBOT 成图冒充已查看固定库。
+5. 优先实时核对 Figma 是否有新增/更新。无访问权限或无法看清实时文件时，可直接读取随包固化的离线范例快照 [examples/figma-library/](../examples/figma-library/) 与 [INDEX.json](../examples/figma-library/INDEX.json)（记录 `reference_access_status: "bundled_snapshot"` 及快照导出时间），并说明未核验实时更新；不用包内 PONGBOT 案例文字冒充已查看固定库。
 
 ## 参考库与交付库分开
 
@@ -18,4 +18,4 @@
 
 ## 安装包快照范围
 
-链接由用户明确指定并授权随团队包分享。此版本只固化链接和执行规则，未读取、导出或打包该库实际 Frame；接收方须在执行时检查访问能力与实时内容。包内 PONGBOT 示例是另一个历史案例，不能替代此库。
+链接由用户明确指定并授权随团队包分享。本版本已随包打包该库 `2026-12-31` 的离线范例图快照：[examples/figma-library/](../examples/figma-library/)（**56 张去重图片**，对应画布 61 个图片节点，含分类目录与 [INDEX.json](../examples/figma-library/INDEX.json) 节点映射；保留 1 张真透明 PNG，其余 55 张为最长边 ≤ 1200px JPEG q85，原 `.fig` 内 3 个视频未打包）。执行时仍优先检查实时 Figma 是否有更新；范例图仅用于版式、构图、层级与留白参考，严禁照搬其中品牌、Logo、产品外观、优惠数据或未证实宣称。包内 PONGBOT 示例是另一个历史案例，不能替代此库。

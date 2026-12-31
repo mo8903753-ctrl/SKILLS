@@ -1,0 +1,1512 @@
+{
+  "source_figma_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=0-1",
+  "source_file_id": "hkRhOHVzWHJHgEuBeliAoL",
+  "source_file_name": "投广图参考案例",
+  "exported_at": "2026-12-31T06:51:36.982Z",
+  "unique_images": 56,
+  "total_placements": 61,
+  "videos_not_bundled": 3,
+  "items": [
+    {
+      "id": "01_history_badge_01",
+      "category": "01_history_badge",
+      "category_zh": "历史高效素材 / 10%角标",
+      "file": "01_history_badge/01_190-36.png",
+      "width": 886,
+      "height": 668,
+      "orig_width": 886,
+      "orig_height": 668,
+      "bytes": 32512,
+      "sha256": "b64c7e151eaddc284ad73c9192507ccb31fb03bf7fa92f2e322a3d64336a1b8d",
+      "figma_image_hash": "bf97784b543a1214c2511449133fb19a2a00c40f",
+      "primary_node_id": "190:36",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-36",
+      "placements": [
+        {
+          "node_id": "190:36",
+          "parent_id": "190:35",
+          "parent_name": "Frame 42",
+          "category": "01_history_badge",
+          "category_zh": "历史高效素材 / 10%角标",
+          "canvas_w": 369,
+          "canvas_h": 278
+        }
+      ]
+    },
+    {
+      "id": "01_history_deposit_01",
+      "category": "01_history_deposit",
+      "category_zh": "历史高效素材 / 订金素材",
+      "file": "01_history_deposit/01_190-47.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 2048,
+      "orig_height": 2048,
+      "bytes": 198150,
+      "sha256": "6e907f132caa533aa1c7edd47d704da111964687ee1bedf0c3c9f9e501590323",
+      "figma_image_hash": "bfd479f192591d7d07494d1ab0ff50e7cf5640c8",
+      "primary_node_id": "190:47",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-47",
+      "placements": [
+        {
+          "node_id": "190:47",
+          "parent_id": "190:44",
+          "parent_name": "Frame 43",
+          "category": "01_history_deposit",
+          "category_zh": "历史高效素材 / 订金素材",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        }
+      ]
+    },
+    {
+      "id": "01_history_deposit_02",
+      "category": "01_history_deposit",
+      "category_zh": "历史高效素材 / 订金素材",
+      "file": "01_history_deposit/02_190-48.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 211767,
+      "sha256": "a06d52150750c74ce62a139c3232c0f7639ed63527a765e4703169effc2fb3f5",
+      "figma_image_hash": "852f85399e346a114895ce092fdf5accfdb87729",
+      "primary_node_id": "190:48",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-48",
+      "placements": [
+        {
+          "node_id": "190:48",
+          "parent_id": "190:44",
+          "parent_name": "Frame 43",
+          "category": "01_history_deposit",
+          "category_zh": "历史高效素材 / 订金素材",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        }
+      ]
+    },
+    {
+      "id": "01_history_deposit_03",
+      "category": "01_history_deposit",
+      "category_zh": "历史高效素材 / 订金素材",
+      "file": "01_history_deposit/03_190-46.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 268026,
+      "sha256": "c414a457da77832ed5dbbaceacb1b29f171daa7599dc9cc7084ce24bf9c7d50f",
+      "figma_image_hash": "2fbf66cc54c3fe677f41165b4d17446d8c00c8c1",
+      "primary_node_id": "190:46",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-46",
+      "placements": [
+        {
+          "node_id": "190:46",
+          "parent_id": "190:44",
+          "parent_name": "Frame 43",
+          "category": "01_history_deposit",
+          "category_zh": "历史高效素材 / 订金素材",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_01",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/01_190-39.jpg",
+      "width": 526,
+      "height": 526,
+      "orig_width": 526,
+      "orig_height": 526,
+      "bytes": 38522,
+      "sha256": "519058759c52d5606c1ccf4c0376726c16f555c5a9a85c271e9d75a1687f22c3",
+      "figma_image_hash": "6465d573c0e551dcd8211d11ceab879443948b82",
+      "primary_node_id": "190:39",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-39",
+      "placements": [
+        {
+          "node_id": "190:39",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        },
+        {
+          "node_id": "11:91",
+          "parent_id": "190:111",
+          "parent_name": "Frame 49",
+          "category": "05_competitor_ref",
+          "category_zh": "竞品参考",
+          "canvas_w": 1848,
+          "canvas_h": 1848
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_02",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/02_190-34.jpg",
+      "width": 600,
+      "height": 600,
+      "orig_width": 600,
+      "orig_height": 600,
+      "bytes": 44097,
+      "sha256": "e20b8c34ba8e26293e7f0552922d9d4ad38504c04864f78524bc46b147351fd7",
+      "figma_image_hash": "742bb7b2270522e8c0308ae414cc64a6b3708809",
+      "primary_node_id": "190:34",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-34",
+      "placements": [
+        {
+          "node_id": "190:34",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1201
+        },
+        {
+          "node_id": "11:90",
+          "parent_id": "190:111",
+          "parent_name": "Frame 49",
+          "category": "05_competitor_ref",
+          "category_zh": "竞品参考",
+          "canvas_w": 1800,
+          "canvas_h": 1801
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_03",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/03_190-33.jpg",
+      "width": 1080,
+      "height": 1080,
+      "orig_width": 1080,
+      "orig_height": 1080,
+      "bytes": 113937,
+      "sha256": "aa4261ccdbffc9f2e4ecf35c72119272a9a6746c9c22e9a9a8fa1921641ae926",
+      "figma_image_hash": "00da0b22c1561098b650ecc01e0d0094709f6f01",
+      "primary_node_id": "190:33",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-33",
+      "placements": [
+        {
+          "node_id": "190:33",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        },
+        {
+          "node_id": "11:92",
+          "parent_id": "190:111",
+          "parent_name": "Frame 49",
+          "category": "05_competitor_ref",
+          "category_zh": "竞品参考",
+          "canvas_w": 1911,
+          "canvas_h": 1911
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_04",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/04_190-38.jpg",
+      "width": 600,
+      "height": 600,
+      "orig_width": 600,
+      "orig_height": 600,
+      "bytes": 41874,
+      "sha256": "28d74609c6c0aab8e0b4e2aa173bf86736ca7df2d697a1d270f303be6c00aa8f",
+      "figma_image_hash": "13f46d50647e085dc4fca611084821071cdbf20e",
+      "primary_node_id": "190:38",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-38",
+      "placements": [
+        {
+          "node_id": "190:38",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_05",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/05_190-40.jpg",
+      "width": 960,
+      "height": 1200,
+      "orig_width": 1080,
+      "orig_height": 1350,
+      "bytes": 169069,
+      "sha256": "7f7965909fbb3eafd807fe8fc4e641d36cfe461591d22e176cec4ac57844800c",
+      "figma_image_hash": "e7da4f62bd6bdcef919b717fa096ec262c5afd73",
+      "primary_node_id": "190:40",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-40",
+      "placements": [
+        {
+          "node_id": "190:40",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1500
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_06",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/06_190-41.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 182114,
+      "sha256": "23ae3fea62ee46525da2eda0a16922bd1942ee66fa6d3ef0c60d6b31508fab75",
+      "figma_image_hash": "1be33148eabb56994180cd59ff5169efa20735bf",
+      "primary_node_id": "190:41",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-41",
+      "placements": [
+        {
+          "node_id": "190:41",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_07",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/07_190-42.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 163677,
+      "sha256": "72240e06d03849ad91c8cc2c1e82c78a86528431d78a65078b101ef88438c428",
+      "figma_image_hash": "2b95a229d8a76eedd4df149572e127dbd4b594d8",
+      "primary_node_id": "190:42",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-42",
+      "placements": [
+        {
+          "node_id": "190:42",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_08",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/08_190-43.jpg",
+      "width": 1079,
+      "height": 1080,
+      "orig_width": 1079,
+      "orig_height": 1080,
+      "bytes": 123956,
+      "sha256": "a1efbf789b1c3200dbfa4ca27628224d4c8af937a0373d3ffbfe560c17d752da",
+      "figma_image_hash": "e5638df92787ec3fbe76d65c71973e420f9b56fe",
+      "primary_node_id": "190:43",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-43",
+      "placements": [
+        {
+          "node_id": "190:43",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1201
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_09",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/09_190-32.jpg",
+      "width": 1196,
+      "height": 1190,
+      "orig_width": 1196,
+      "orig_height": 1190,
+      "bytes": 159017,
+      "sha256": "c3c429d361ee8554d7efe94232625a2cefaa6d40c339f3eb42a699f8365b2deb",
+      "figma_image_hash": "2bacb56193160d880b91d5a1ff0c13066af67504",
+      "primary_node_id": "190:32",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-32",
+      "placements": [
+        {
+          "node_id": "190:32",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1200,
+          "canvas_h": 1165
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_10",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/10_190-4.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 187127,
+      "sha256": "23697161d6f17b3649722892e0a800f0597babfa28dbb2deb05f5dbec3812588",
+      "figma_image_hash": "1ea2fe7fda958670982a981306415eedf04225e9",
+      "primary_node_id": "190:4",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-4",
+      "placements": [
+        {
+          "node_id": "190:4",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1159,
+          "canvas_h": 1159
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_11",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/11_190-8.jpg",
+      "width": 1080,
+      "height": 1080,
+      "orig_width": 1080,
+      "orig_height": 1080,
+      "bytes": 143652,
+      "sha256": "35387385b14d3cb7bbb7f13b757b70f4e747abb62ab25249a8f01b1caa8b1b90",
+      "figma_image_hash": "550b1fc50fd4c0d4d9dda816122eb31f1ca500c2",
+      "primary_node_id": "190:8",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-8",
+      "placements": [
+        {
+          "node_id": "190:8",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1342,
+          "canvas_h": 1342
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_12",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/12_190-3.jpg",
+      "width": 1080,
+      "height": 1080,
+      "orig_width": 1080,
+      "orig_height": 1080,
+      "bytes": 150526,
+      "sha256": "cae6bb12ca31f5d0d49d8a2a8f3a078a0728f3418ec8e89d72cc7bd39978a741",
+      "figma_image_hash": "52f6863b294f3612573f0808e87c9e7572cc12e4",
+      "primary_node_id": "190:3",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-3",
+      "placements": [
+        {
+          "node_id": "190:3",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1157,
+          "canvas_h": 1157
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_13",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/13_190-7.jpg",
+      "width": 865,
+      "height": 1200,
+      "orig_width": 1200,
+      "orig_height": 1665,
+      "bytes": 105085,
+      "sha256": "9840eca2265094b8634c16459a1f3d8b75e61b33f2377d33e307393e86f3657a",
+      "figma_image_hash": "edbf27a13db2e29d7ba76cd741c1ed6e9405d7c9",
+      "primary_node_id": "190:7",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-7",
+      "placements": [
+        {
+          "node_id": "190:7",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1206,
+          "canvas_h": 1673
+        }
+      ]
+    },
+    {
+      "id": "01_history_efficient_14",
+      "category": "01_history_efficient",
+      "category_zh": "历史高效素材 / 精选单图",
+      "file": "01_history_efficient/14_190-9.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 252599,
+      "sha256": "1c4008a879fe2765f28546440533dcae782e2e2951edfd77afd44ff6505d49d7",
+      "figma_image_hash": "7ff84d962fd139000e958e586d16f40ecc1c10c1",
+      "primary_node_id": "190:9",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-9",
+      "placements": [
+        {
+          "node_id": "190:9",
+          "parent_id": "0:1",
+          "parent_name": "Page 1",
+          "category": "01_history_efficient",
+          "category_zh": "历史高效素材 / 精选单图",
+          "canvas_w": 1296,
+          "canvas_h": 1296
+        }
+      ]
+    },
+    {
+      "id": "01_history_video_frame_01",
+      "category": "01_history_video_frame",
+      "category_zh": "历史高效素材 / 视频外框",
+      "file": "01_history_video_frame/01_190-15.jpg",
+      "width": 1196,
+      "height": 666,
+      "orig_width": 1196,
+      "orig_height": 666,
+      "bytes": 88574,
+      "sha256": "7018938c1c27e32d97083f1948d90a7564857d02485e422ffaa2a0a071542f83",
+      "figma_image_hash": "f556c75d352211a585b306311c9da2ba7bc38662",
+      "primary_node_id": "190:15",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-15",
+      "placements": [
+        {
+          "node_id": "190:15",
+          "parent_id": "190:14",
+          "parent_name": "Frame 17",
+          "category": "01_history_video_frame",
+          "category_zh": "历史高效素材 / 视频外框",
+          "canvas_w": 1200,
+          "canvas_h": 653
+        }
+      ]
+    },
+    {
+      "id": "01_history_video_frame_02",
+      "category": "01_history_video_frame",
+      "category_zh": "历史高效素材 / 视频外框",
+      "file": "01_history_video_frame/02_190-16.jpg",
+      "width": 697,
+      "height": 1200,
+      "orig_width": 824,
+      "orig_height": 1418,
+      "bytes": 80183,
+      "sha256": "62dbda8b45a88dbe1711c817b5a176c113aa42dd7fa9b5fa58f2010711132dda",
+      "figma_image_hash": "fb94d8cddd81b9053924e09dba5c7d6b2bed505c",
+      "primary_node_id": "190:16",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-16",
+      "placements": [
+        {
+          "node_id": "190:16",
+          "parent_id": "190:14",
+          "parent_name": "Frame 17",
+          "category": "01_history_video_frame",
+          "category_zh": "历史高效素材 / 视频外框",
+          "canvas_w": 1200,
+          "canvas_h": 2167
+        }
+      ]
+    },
+    {
+      "id": "01_history_video_frame_03",
+      "category": "01_history_video_frame",
+      "category_zh": "历史高效素材 / 视频外框",
+      "file": "01_history_video_frame/03_190-18.jpg",
+      "width": 1200,
+      "height": 1066,
+      "orig_width": 2880,
+      "orig_height": 2559,
+      "bytes": 112959,
+      "sha256": "d54fef15394f19a323709c0e9c21bae6ce5d2b6a8f8aa70dc3fe3428e98fe0e2",
+      "figma_image_hash": "e34b77a75b0a547ae6d9e0030ffaf19bfe120990",
+      "primary_node_id": "190:18",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-18",
+      "placements": [
+        {
+          "node_id": "190:18",
+          "parent_id": "190:14",
+          "parent_name": "Frame 17",
+          "category": "01_history_video_frame",
+          "category_zh": "历史高效素材 / 视频外框",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        },
+        {
+          "node_id": "3:36",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 765,
+          "canvas_h": 765
+        }
+      ]
+    },
+    {
+      "id": "01_history_video_frame_04",
+      "category": "01_history_video_frame",
+      "category_zh": "历史高效素材 / 视频外框",
+      "file": "01_history_video_frame/04_190-20.jpg",
+      "width": 1200,
+      "height": 1066,
+      "orig_width": 2880,
+      "orig_height": 2559,
+      "bytes": 99920,
+      "sha256": "057b032975be6a0b203a88f6ece158d99d959c67df20aadb3f927a4b10826ab6",
+      "figma_image_hash": "3d60b13ee1d8016768416e73a119b0563796a0c5",
+      "primary_node_id": "190:20",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-20",
+      "placements": [
+        {
+          "node_id": "190:20",
+          "parent_id": "190:14",
+          "parent_name": "Frame 17",
+          "category": "01_history_video_frame",
+          "category_zh": "历史高效素材 / 视频外框",
+          "canvas_w": 1200,
+          "canvas_h": 1207
+        },
+        {
+          "node_id": "181:44",
+          "parent_id": "190:83",
+          "parent_name": "Frame 47",
+          "category": "03_comparison",
+          "category_zh": "对比展示类",
+          "canvas_w": 1763,
+          "canvas_h": 1773
+        }
+      ]
+    },
+    {
+      "id": "01_history_video_frame_05",
+      "category": "01_history_video_frame",
+      "category_zh": "历史高效素材 / 视频外框",
+      "file": "01_history_video_frame/05_190-21.jpg",
+      "width": 600,
+      "height": 600,
+      "orig_width": 600,
+      "orig_height": 600,
+      "bytes": 49389,
+      "sha256": "96713ff486cf6cd5cf11455dde344f5dd8149c44e486a32a26e24d14c2f43b1a",
+      "figma_image_hash": "a99fdc098a282179e96de86404e1afb8370527be",
+      "primary_node_id": "190:21",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-21",
+      "placements": [
+        {
+          "node_id": "190:21",
+          "parent_id": "190:14",
+          "parent_name": "Frame 17",
+          "category": "01_history_video_frame",
+          "category_zh": "历史高效素材 / 视频外框",
+          "canvas_w": 1200,
+          "canvas_h": 1200
+        }
+      ]
+    },
+    {
+      "id": "02_brand_cool_fashion_01",
+      "category": "02_brand_cool_fashion",
+      "category_zh": "品牌调性 / 炫酷时尚",
+      "file": "02_brand_cool_fashion/01_5-50.jpg",
+      "width": 1200,
+      "height": 533,
+      "orig_width": 1881,
+      "orig_height": 836,
+      "bytes": 81306,
+      "sha256": "26c692ec6f1d888ed4b714093d17f407824cc0a6f5545c9b25f5983d36032ff9",
+      "figma_image_hash": "ffe485bafad23e4364df1983691d470705a35c00",
+      "primary_node_id": "5:50",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=5-50",
+      "placements": [
+        {
+          "node_id": "5:50",
+          "parent_id": "190:56",
+          "parent_name": "Frame 44",
+          "category": "02_brand_cool_fashion",
+          "category_zh": "品牌调性 / 炫酷时尚",
+          "canvas_w": 2355,
+          "canvas_h": 1047
+        }
+      ]
+    },
+    {
+      "id": "02_brand_cool_fashion_02",
+      "category": "02_brand_cool_fashion",
+      "category_zh": "品牌调性 / 炫酷时尚",
+      "file": "02_brand_cool_fashion/02_3-17.jpg",
+      "width": 1080,
+      "height": 1080,
+      "orig_width": 1080,
+      "orig_height": 1080,
+      "bytes": 175775,
+      "sha256": "87f3efb08a756efd09f0e95ab5e6c01b4819a6f2a5667f7c6d0c9b7af4e22372",
+      "figma_image_hash": "d1264cf1a46590c8e1f9bf86ffc7168e9bce125c",
+      "primary_node_id": "3:17",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=3-17",
+      "placements": [
+        {
+          "node_id": "3:17",
+          "parent_id": "190:56",
+          "parent_name": "Frame 44",
+          "category": "02_brand_cool_fashion",
+          "category_zh": "品牌调性 / 炫酷时尚",
+          "canvas_w": 1280,
+          "canvas_h": 1280
+        }
+      ]
+    },
+    {
+      "id": "02_brand_cool_fashion_03",
+      "category": "02_brand_cool_fashion",
+      "category_zh": "品牌调性 / 炫酷时尚",
+      "file": "02_brand_cool_fashion/03_21-54.jpg",
+      "width": 628,
+      "height": 1200,
+      "orig_width": 628,
+      "orig_height": 1200,
+      "bytes": 99042,
+      "sha256": "d91bf3136a5eac49f7d29dc557b8091151456352a8c66aa999552cffd872f5f0",
+      "figma_image_hash": "3deca02e49fb64ce56d83707e39f4b951781abbf",
+      "primary_node_id": "21:54",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-54",
+      "placements": [
+        {
+          "node_id": "21:54",
+          "parent_id": "190:56",
+          "parent_name": "Frame 44",
+          "category": "02_brand_cool_fashion",
+          "category_zh": "品牌调性 / 炫酷时尚",
+          "canvas_w": 1102,
+          "canvas_h": 2105
+        }
+      ]
+    },
+    {
+      "id": "02_brand_cool_fashion_04",
+      "category": "02_brand_cool_fashion",
+      "category_zh": "品牌调性 / 炫酷时尚",
+      "file": "02_brand_cool_fashion/04_21-57.jpg",
+      "width": 628,
+      "height": 1200,
+      "orig_width": 628,
+      "orig_height": 1200,
+      "bytes": 71906,
+      "sha256": "32a5db99375ae0b01f8ddd0b5f1bbcbff23268103a669ad5dae9a3eaeae3ab5d",
+      "figma_image_hash": "6494b9d2287c08cf737527e545c946c75bbe9611",
+      "primary_node_id": "21:57",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-57",
+      "placements": [
+        {
+          "node_id": "21:57",
+          "parent_id": "190:56",
+          "parent_name": "Frame 44",
+          "category": "02_brand_cool_fashion",
+          "category_zh": "品牌调性 / 炫酷时尚",
+          "canvas_w": 1102,
+          "canvas_h": 2105
+        }
+      ]
+    },
+    {
+      "id": "02_brand_cool_fashion_05",
+      "category": "02_brand_cool_fashion",
+      "category_zh": "品牌调性 / 炫酷时尚",
+      "file": "02_brand_cool_fashion/05_21-60.jpg",
+      "width": 628,
+      "height": 1200,
+      "orig_width": 628,
+      "orig_height": 1200,
+      "bytes": 121584,
+      "sha256": "4bd158fa3ab5b1370e21a4373b15f8cb83a2e05af2abca3a153745eb41d9a2bd",
+      "figma_image_hash": "5bef8faf1ba9c7b10e9cc10bbab7d5cf9c14bb96",
+      "primary_node_id": "21:60",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-60",
+      "placements": [
+        {
+          "node_id": "21:60",
+          "parent_id": "190:56",
+          "parent_name": "Frame 44",
+          "category": "02_brand_cool_fashion",
+          "category_zh": "品牌调性 / 炫酷时尚",
+          "canvas_w": 1159,
+          "canvas_h": 2214
+        }
+      ]
+    },
+    {
+      "id": "02_brand_lively_01",
+      "category": "02_brand_lively",
+      "category_zh": "品牌调性 / 活泼型",
+      "file": "02_brand_lively/01_21-41.jpg",
+      "width": 1080,
+      "height": 1080,
+      "orig_width": 1080,
+      "orig_height": 1080,
+      "bytes": 131027,
+      "sha256": "4272c7c072d39cd96b96dd74d96e92fa91dba480b8b57bc4f3c680fa19098893",
+      "figma_image_hash": "6ab528eda8eba06a974929fcddedbfe2c53b6769",
+      "primary_node_id": "21:41",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-41",
+      "placements": [
+        {
+          "node_id": "21:41",
+          "parent_id": "190:76",
+          "parent_name": "Frame 46",
+          "category": "02_brand_lively",
+          "category_zh": "品牌调性 / 活泼型",
+          "canvas_w": 1407,
+          "canvas_h": 1407
+        }
+      ]
+    },
+    {
+      "id": "02_brand_lively_02",
+      "category": "02_brand_lively",
+      "category_zh": "品牌调性 / 活泼型",
+      "file": "02_brand_lively/02_21-43.jpg",
+      "width": 1080,
+      "height": 1080,
+      "orig_width": 1080,
+      "orig_height": 1080,
+      "bytes": 159620,
+      "sha256": "a58b55beca6e5ce294138ff711618b0c9852d42eb55f787e83f03623cefd769e",
+      "figma_image_hash": "fb6af75bd21b14ab03ebca4caf8bd8ae09dda547",
+      "primary_node_id": "21:43",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-43",
+      "placements": [
+        {
+          "node_id": "21:43",
+          "parent_id": "190:76",
+          "parent_name": "Frame 46",
+          "category": "02_brand_lively",
+          "category_zh": "品牌调性 / 活泼型",
+          "canvas_w": 1407,
+          "canvas_h": 1407
+        }
+      ]
+    },
+    {
+      "id": "03_comparison_01",
+      "category": "03_comparison",
+      "category_zh": "对比展示类",
+      "file": "03_comparison/01_181-22.jpg",
+      "width": 1200,
+      "height": 675,
+      "orig_width": 1672,
+      "orig_height": 941,
+      "bytes": 136463,
+      "sha256": "aeef16760b1e8bde06513e61814cdca66925f7e6eba63b9d08c2d829f9d63d98",
+      "figma_image_hash": "8110098f7825b236e142f8a6c7e8c7e35cc4a9d5",
+      "primary_node_id": "181:22",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=181-22",
+      "placements": [
+        {
+          "node_id": "181:22",
+          "parent_id": "190:83",
+          "parent_name": "Frame 47",
+          "category": "03_comparison",
+          "category_zh": "对比展示类",
+          "canvas_w": 1833,
+          "canvas_h": 1568
+        }
+      ]
+    },
+    {
+      "id": "03_comparison_02",
+      "category": "03_comparison",
+      "category_zh": "对比展示类",
+      "file": "03_comparison/02_181-23.jpg",
+      "width": 360,
+      "height": 360,
+      "orig_width": 360,
+      "orig_height": 360,
+      "bytes": 14611,
+      "sha256": "6ea679557bcc838bdba3f71640aea230cf15b79e4a17d69178253b6268950f3d",
+      "figma_image_hash": "ac672e7380fd596397acb48f3db94108ae3b3bdb",
+      "primary_node_id": "181:23",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=181-23",
+      "placements": [
+        {
+          "node_id": "181:23",
+          "parent_id": "190:83",
+          "parent_name": "Frame 47",
+          "category": "03_comparison",
+          "category_zh": "对比展示类",
+          "canvas_w": 1582,
+          "canvas_h": 1582
+        }
+      ]
+    },
+    {
+      "id": "03_comparison_03",
+      "category": "03_comparison",
+      "category_zh": "对比展示类",
+      "file": "03_comparison/03_181-24.jpg",
+      "width": 768,
+      "height": 1200,
+      "orig_width": 1200,
+      "orig_height": 1876,
+      "bytes": 109588,
+      "sha256": "0e4465dfab697f2d91d7e558c42622b232f0e1ea5257a750735e7be3bb5260d4",
+      "figma_image_hash": "a55476f289d46d5ec0c7742ef4751b061fe1fd8f",
+      "primary_node_id": "181:24",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=181-24",
+      "placements": [
+        {
+          "node_id": "181:24",
+          "parent_id": "190:83",
+          "parent_name": "Frame 47",
+          "category": "03_comparison",
+          "category_zh": "对比展示类",
+          "canvas_w": 1804,
+          "canvas_h": 2820
+        }
+      ]
+    },
+    {
+      "id": "03_comparison_04",
+      "category": "03_comparison",
+      "category_zh": "对比展示类",
+      "file": "03_comparison/04_190-118.jpg",
+      "width": 402,
+      "height": 699,
+      "orig_width": 402,
+      "orig_height": 699,
+      "bytes": 35096,
+      "sha256": "54eeea4975a7c5d6dcfa38f61142de51b1d7cf8c97fe9230f20189acb1075476",
+      "figma_image_hash": "5686ff9c46f6e507c2d575cab996cbb9147497aa",
+      "primary_node_id": "190:118",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-118",
+      "placements": [
+        {
+          "node_id": "190:118",
+          "parent_id": "190:83",
+          "parent_name": "Frame 47",
+          "category": "03_comparison",
+          "category_zh": "对比展示类",
+          "canvas_w": 1667,
+          "canvas_h": 2899
+        }
+      ]
+    },
+    {
+      "id": "03_comparison_05",
+      "category": "03_comparison",
+      "category_zh": "对比展示类",
+      "file": "03_comparison/05_190-120.jpg",
+      "width": 179,
+      "height": 281,
+      "orig_width": 179,
+      "orig_height": 281,
+      "bytes": 14098,
+      "sha256": "aa2c4ffd4c75a8428388ab33737bfed6024c6ca714af02fb4a23d057c34f48f9",
+      "figma_image_hash": "a3a44843ec63867b8cffec067c176a8d7533b431",
+      "primary_node_id": "190:120",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=190-120",
+      "placements": [
+        {
+          "node_id": "190:120",
+          "parent_id": "190:83",
+          "parent_name": "Frame 47",
+          "category": "03_comparison",
+          "category_zh": "对比展示类",
+          "canvas_w": 1370,
+          "canvas_h": 2151
+        }
+      ]
+    },
+    {
+      "id": "04_no_text_logo_only_01",
+      "category": "04_no_text_logo_only",
+      "category_zh": "无压字类只有logo",
+      "file": "04_no_text_logo_only/01_181-29.jpg",
+      "width": 1200,
+      "height": 675,
+      "orig_width": 1672,
+      "orig_height": 941,
+      "bytes": 117704,
+      "sha256": "ff348ad1db6af9842587d34e12f5479be74d82ba4d211055b45090ea4bde2fee",
+      "figma_image_hash": "85b20ddd9d3762d61229275d5e6f0399bc39f438",
+      "primary_node_id": "181:29",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=181-29",
+      "placements": [
+        {
+          "node_id": "181:29",
+          "parent_id": "190:102",
+          "parent_name": "Frame 48",
+          "category": "04_no_text_logo_only",
+          "category_zh": "无压字类只有logo",
+          "canvas_w": 2598,
+          "canvas_h": 1462
+        }
+      ]
+    },
+    {
+      "id": "04_no_text_logo_only_02",
+      "category": "04_no_text_logo_only",
+      "category_zh": "无压字类只有logo",
+      "file": "04_no_text_logo_only/02_177-303.jpg",
+      "width": 366,
+      "height": 366,
+      "orig_width": 366,
+      "orig_height": 366,
+      "bytes": 26249,
+      "sha256": "a5413fdbc08f851dd3a6b293a1b4a1c959fbd1d3c0a4a1c1756d3bda50c4c80c",
+      "figma_image_hash": "179a44fe16d63cf87279a96330f89a04eab4637a",
+      "primary_node_id": "177:303",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=177-303",
+      "placements": [
+        {
+          "node_id": "177:303",
+          "parent_id": "190:102",
+          "parent_name": "Frame 48",
+          "category": "04_no_text_logo_only",
+          "category_zh": "无压字类只有logo",
+          "canvas_w": 2615,
+          "canvas_h": 2615
+        }
+      ]
+    },
+    {
+      "id": "05_competitor_ref_01",
+      "category": "05_competitor_ref",
+      "category_zh": "竞品参考",
+      "file": "05_competitor_ref/01_22-81.jpg",
+      "width": 902,
+      "height": 902,
+      "orig_width": 902,
+      "orig_height": 902,
+      "bytes": 88335,
+      "sha256": "4091e066a783e4e64546c3a9f68091d5c8412591e4175598c21808006110e40f",
+      "figma_image_hash": "cf90d752bda6da8b64147147e76770d765dba2ca",
+      "primary_node_id": "22:81",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=22-81",
+      "placements": [
+        {
+          "node_id": "22:81",
+          "parent_id": "190:111",
+          "parent_name": "Frame 49",
+          "category": "05_competitor_ref",
+          "category_zh": "竞品参考",
+          "canvas_w": 1848,
+          "canvas_h": 1848
+        }
+      ]
+    },
+    {
+      "id": "05_competitor_ref_02",
+      "category": "05_competitor_ref",
+      "category_zh": "竞品参考",
+      "file": "05_competitor_ref/02_21-33.jpg",
+      "width": 674,
+      "height": 1200,
+      "orig_width": 727,
+      "orig_height": 1294,
+      "bytes": 86595,
+      "sha256": "4a757422615adb1bb4e36c9823c0bcb1926dd1eacae9f2568148f9e7e2184a8b",
+      "figma_image_hash": "3a5806284741cbb8cb6674e20fbfff5b8682d56f",
+      "primary_node_id": "21:33",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-33",
+      "placements": [
+        {
+          "node_id": "21:33",
+          "parent_id": "190:111",
+          "parent_name": "Frame 49",
+          "category": "05_competitor_ref",
+          "category_zh": "竞品参考",
+          "canvas_w": 1319,
+          "canvas_h": 2347
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_01",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/01_21-18.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 266348,
+      "sha256": "aab62d4cc51061bdc3f88a3bfea1e6a7c28a91e03204a53c972ce15a07953de8",
+      "figma_image_hash": "27ae75d1b5c28c011ea6eed804833c27ececfeab",
+      "primary_node_id": "21:18",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-18",
+      "placements": [
+        {
+          "node_id": "21:18",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 1163,
+          "canvas_h": 1163
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_02",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/02_21-20.jpg",
+      "width": 957,
+      "height": 1200,
+      "orig_width": 1021,
+      "orig_height": 1280,
+      "bytes": 147276,
+      "sha256": "d12539f5d3b41560a4d9615e5883531decfc255affac180f72b4c36a6ac255fb",
+      "figma_image_hash": "1246fbbc3a216df9d307edf2ba9b6c13b7e6394c",
+      "primary_node_id": "21:20",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-20",
+      "placements": [
+        {
+          "node_id": "21:20",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 910,
+          "canvas_h": 1141
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_03",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/03_21-19.jpg",
+      "width": 767,
+      "height": 1200,
+      "orig_width": 818,
+      "orig_height": 1280,
+      "bytes": 136625,
+      "sha256": "30f01a1b6e58fb03de254d614e8e3d6cfb9cab31f0cb0c10a6943c27979eac27",
+      "figma_image_hash": "d135d3d162193dfe8428c90c653d9aee925abf84",
+      "primary_node_id": "21:19",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-19",
+      "placements": [
+        {
+          "node_id": "21:19",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 714,
+          "canvas_h": 1118
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_04",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/04_21-51.jpg",
+      "width": 1200,
+      "height": 604,
+      "orig_width": 1832,
+      "orig_height": 922,
+      "bytes": 143185,
+      "sha256": "b985e0c57c681e5d83656fa07af5aa680ba8435589696934f59ed172d9fcb35f",
+      "figma_image_hash": "195a0ac0d6cc8bed28c5e7cd3ca6884dabc5cf32",
+      "primary_node_id": "21:51",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-51",
+      "placements": [
+        {
+          "node_id": "21:51",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 2700,
+          "canvas_h": 1359
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_05",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/05_21-48.jpg",
+      "width": 1200,
+      "height": 585,
+      "orig_width": 1280,
+      "orig_height": 624,
+      "bytes": 107628,
+      "sha256": "bed42e7dcf3a1fc9595136c350b555dbaab0766e3612b59b49c2d25d30386ba8",
+      "figma_image_hash": "6389b1ea8e7749ca7acf44d67147cb5840f1d1df",
+      "primary_node_id": "21:48",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-48",
+      "placements": [
+        {
+          "node_id": "21:48",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 2634,
+          "canvas_h": 1284
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_06",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/06_5-44.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 195144,
+      "sha256": "41752137897de69af9c021847dd51bee8df2a8b86822cf59a78effd0ddcec378",
+      "figma_image_hash": "bdc4d484f9dd7edce427dddcaba8d70a241f545e",
+      "primary_node_id": "5:44",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=5-44",
+      "placements": [
+        {
+          "node_id": "5:44",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 826,
+          "canvas_h": 826
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_07",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/07_5-45.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 195876,
+      "sha256": "f76bcc47b9842e404518649e11cbe2a726254e22454648c5aa382d1761842df0",
+      "figma_image_hash": "53699437c65246b8ebb5d9bece07b29cd1f4deea",
+      "primary_node_id": "5:45",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=5-45",
+      "placements": [
+        {
+          "node_id": "5:45",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 826,
+          "canvas_h": 826
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_08",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/08_5-41.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1262,
+      "orig_height": 1262,
+      "bytes": 194075,
+      "sha256": "af3575b8ca50b524d2a766bc01df075b25d46e74e717918c38407715b67d4f3b",
+      "figma_image_hash": "e169d0ae2248fc7b639c29cf9f5e3d37cfcc11ef",
+      "primary_node_id": "5:41",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=5-41",
+      "placements": [
+        {
+          "node_id": "5:41",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 737,
+          "canvas_h": 737
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_09",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/09_5-52.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1200,
+      "orig_height": 1200,
+      "bytes": 109853,
+      "sha256": "763614f71a8c3a718c172836576b0ba92a317889681291d9c5656bb389a6dc89",
+      "figma_image_hash": "e25857262dcef1f33dfd1d19f7eadf5508cc7552",
+      "primary_node_id": "5:52",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=5-52",
+      "placements": [
+        {
+          "node_id": "5:52",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 735,
+          "canvas_h": 735
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_10",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/10_3-11.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 165434,
+      "sha256": "fa08ec44a01c84474b5e6170d8703df29c86956f65ba3b69b124703c221055ce",
+      "figma_image_hash": "491b847e6049380a99d7c06e541df492ea2e969c",
+      "primary_node_id": "3:11",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=3-11",
+      "placements": [
+        {
+          "node_id": "3:11",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 735,
+          "canvas_h": 735
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_11",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/11_3-13.jpg",
+      "width": 1080,
+      "height": 1080,
+      "orig_width": 1080,
+      "orig_height": 1080,
+      "bytes": 139338,
+      "sha256": "772a10416f885086d3d77b151adb40e2439079cb526d9cb9adb5f020e48bb08e",
+      "figma_image_hash": "bc2679cab0fa74071c0c75303bdb04cc952bb1ea",
+      "primary_node_id": "3:13",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=3-13",
+      "placements": [
+        {
+          "node_id": "3:13",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 721,
+          "canvas_h": 721
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_12",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/12_3-12.jpg",
+      "width": 685,
+      "height": 694,
+      "orig_width": 685,
+      "orig_height": 694,
+      "bytes": 70695,
+      "sha256": "c241188284ae5318fe0c7d4ddbe976a376b0494b40f4f918c7b49083393b913f",
+      "figma_image_hash": "3dbc55f83ccb6d7d2263d527d3d327ed5630f5d3",
+      "primary_node_id": "3:12",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=3-12",
+      "placements": [
+        {
+          "node_id": "3:12",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 693,
+          "canvas_h": 702
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_13",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/13_21-28.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 143793,
+      "sha256": "a88cfc3cdf610de65fa5e5f36205be1d491d3f7567c1d3c7b85452d29659d349",
+      "figma_image_hash": "a4fbbac1a674f1666a2b743274f23a0a03b786ef",
+      "primary_node_id": "21:28",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-28",
+      "placements": [
+        {
+          "node_id": "21:28",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 656,
+          "canvas_h": 656
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_14",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/14_21-27.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 124984,
+      "sha256": "e818525ae699171a35c723b031131f6af902c27ba5962c4ea467c76e4e1e6df1",
+      "figma_image_hash": "ba5054171fa59af24483e3bad1daa437cd7ec725",
+      "primary_node_id": "21:27",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-27",
+      "placements": [
+        {
+          "node_id": "21:27",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 648,
+          "canvas_h": 648
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_15",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/15_21-23.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 96305,
+      "sha256": "6b1ed04d90647e69ad99c1cb3d6f4e82d508cd09c3bdbb8c8d93efe91253ed3d",
+      "figma_image_hash": "84a691dc80d5590cd6c3632550e17abd6d116095",
+      "primary_node_id": "21:23",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-23",
+      "placements": [
+        {
+          "node_id": "21:23",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 637,
+          "canvas_h": 637
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_16",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/16_21-24.jpg",
+      "width": 1200,
+      "height": 1200,
+      "orig_width": 1254,
+      "orig_height": 1254,
+      "bytes": 127616,
+      "sha256": "2803ae85c9a4081f69a103f03c59cb9eb92fcdd6b5bbb0b02539c0b30ddd6a91",
+      "figma_image_hash": "06307a838fd3e464ea921d2362dae9287d479312",
+      "primary_node_id": "21:24",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-24",
+      "placements": [
+        {
+          "node_id": "21:24",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 630,
+          "canvas_h": 630
+        }
+      ]
+    },
+    {
+      "id": "06_product_features_17",
+      "category": "06_product_features",
+      "category_zh": "功能搭配受众人群",
+      "file": "06_product_features/17_21-74.jpg",
+      "width": 1080,
+      "height": 1080,
+      "orig_width": 1080,
+      "orig_height": 1080,
+      "bytes": 144069,
+      "sha256": "377baba3f4711eb3d00f0680e4dd2fed831532dd69144873cdb9824f8ba1f2ac",
+      "figma_image_hash": "bc853e4f10b503295b0c9a40d1544e23c2526618",
+      "primary_node_id": "21:74",
+      "reference_frame_url": "https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=21-74",
+      "placements": [
+        {
+          "node_id": "21:74",
+          "parent_id": "176:2",
+          "parent_name": "Frame 15",
+          "category": "06_product_features",
+          "category_zh": "功能搭配受众人群",
+          "canvas_w": 865,
+          "canvas_h": 865
+        }
+      ]
+    }
+  ]
+}

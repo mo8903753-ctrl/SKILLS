@@ -52,7 +52,7 @@ metadata:
 
 ## 固定范例库（制作前必读）
 
-先读 [固定 Figma 范例库](references/fixed-figma-reference.md)。团队固定参考源为 [投广图参考案例](https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=0-1)，与成品交付文件分开。涉及范例参考的图片必须实际查看并记录对应 Frame；无法访问不得声称已参考。用户明确替换时才更换固定来源。
+先读 [固定 Figma 范例库](references/fixed-figma-reference.md)。团队固定参考源为 [投广图参考案例](https://www.figma.com/design/hkRhOHVzWHJHgEuBeliAoL/?node-id=0-1)，与成品交付文件分开；包内已附 `2026-12-31` 离线范例图快照（[examples/figma-library/](examples/figma-library/)，56 张去重图 + `INDEX.json` 分类/节点映射）。优先核对实时 Figma，无权限或离线时可直接读取该快照并标注 `bundled_snapshot`。涉及范例参考的图片必须实际查看并记录对应 Frame。用户明确替换时才更换固定来源。
 
 ## 默认交付
 
